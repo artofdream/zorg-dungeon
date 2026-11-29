@@ -1023,3 +1023,5 @@ footer .footer-links { margin-bottom: 0.6rem; }
 @media (max-width: 360px) {
   .btn-play { display: none; }
 }
+
+.badge { white-space: nowrap; }
