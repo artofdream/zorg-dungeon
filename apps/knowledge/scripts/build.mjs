@@ -487,6 +487,7 @@ function slugify(text) {
 function stripTags(html) {
   return html
     .replace(/<pre class="mermaid">[\s\S]*?<\/pre>/g, " ")
+    .replace(/<video[\s\S]*?<\/video>/g, " ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#039;/g, "'")
     .replace(/\s+/g, " ")
@@ -771,13 +772,22 @@ if (!howToMd.trim()) {
   throw new Error("knowledge build: missing docs/HOW_TO_PLAY.md");
 }
 const howToVideos = {
-  web: { file: "guide-web-en", label: "How to play — web Maker (captioned walkthrough)" },
-  godot: { file: "guide-godot-en", label: "How to play — Godot version (captioned walkthrough)" },
+  web: { file: "guide-web-en", short: "Web Maker", length: "5:14", label: "How to play — web Maker (captioned walkthrough)" },
+  godot: { file: "guide-godot-en", short: "Godot version", length: "6:03", label: "How to play — Godot version (captioned walkthrough)" },
 };
+// Both players live once, in the "Video walkthroughs" section near the top
+// (::videos web godot); later sections link back instead of embedding again.
+if (!/^## Video walkthroughs$/m.test(howToMd)) {
+  throw new Error("knowledge build: HOW_TO_PLAY.md must keep a '## Video walkthroughs' section");
+}
+const videosLine = howToMd.match(/^::videos ([\w ]+)$/m);
 for (const key of Object.keys(howToVideos)) {
-  if (!howToMd.includes(`::video ${key}`)) {
-    throw new Error(`knowledge build: HOW_TO_PLAY.md must embed ::video ${key}`);
+  if (!videosLine || !videosLine[1].split(/\s+/).includes(key)) {
+    throw new Error(`knowledge build: HOW_TO_PLAY.md must embed ${key} in the ::videos line`);
   }
+}
+if (/^::video /m.test(howToMd)) {
+  throw new Error("knowledge build: HOW_TO_PLAY.md embeds a video twice — link back to #video-walkthroughs instead");
 }
 for (const id of ["FR-5", "FR-31", "NFR-1"]) {
   if (!howToMd.includes(`[[${id}]]`)) {
@@ -785,22 +795,23 @@ for (const id of ["FR-5", "FR-31", "NFR-1"]) {
   }
 }
 const howToMediaSrc = join(__dirname, "..", "media", "how-to-play");
-let howToHtml = markdownToHtml(
-  howToMd.replace(/^::video (\w+)$/gm, (_, key) => `HOWTOVIDEO${key.toUpperCase()}`),
-);
-for (const [key, v] of Object.entries(howToVideos)) {
+let howToHtml = markdownToHtml(howToMd.replace(/^::videos ([\w ]+)$/m, "HOWTOVIDEOS"));
+const videoFigures = [];
+for (const key of videosLine[1].split(/\s+/)) {
+  const v = howToVideos[key];
+  if (!v) throw new Error(`knowledge build: unknown video "${key}" in HOW_TO_PLAY.md`);
   for (const ext of [".mp4", ".vtt", "-poster.jpg"]) {
     if (!existsSync(join(howToMediaSrc, v.file + ext))) {
       throw new Error(`knowledge build: missing media/how-to-play/${v.file}${ext}`);
     }
   }
-  const tag = `<figure class="doc-video"><video controls preload="metadata" playsinline poster="media/how-to-play/${v.file}-poster.jpg" aria-label="${escapeHtml(v.label)}">
+  videoFigures.push(`<figure class="doc-video" id="video-${key}"><video controls preload="metadata" playsinline poster="media/how-to-play/${v.file}-poster.jpg" aria-label="${escapeHtml(v.label)}">
   <source src="media/how-to-play/${v.file}.mp4" type="video/mp4">
   <track kind="captions" srclang="en" label="English" src="media/how-to-play/${v.file}.vtt" default>
   <p>Your browser cannot play this video. <a href="media/how-to-play/${v.file}.mp4">Download the MP4</a>.</p>
-</video><figcaption>${escapeHtml(v.label)} · <a href="media/how-to-play/${v.file}.mp4">MP4</a> · <a href="media/how-to-play/${v.file}.vtt">captions</a></figcaption></figure>`;
-  howToHtml = howToHtml.replace(`<p>HOWTOVIDEO${key.toUpperCase()}</p>`, tag);
+</video><figcaption><strong>${escapeHtml(v.short)} (${v.length})</strong> · <a href="media/how-to-play/${v.file}.mp4">MP4</a> · <a href="media/how-to-play/${v.file}.vtt">captions</a></figcaption></figure>`);
 }
+howToHtml = howToHtml.replace("<p>HOWTOVIDEOS</p>", `<div class="video-grid">\n${videoFigures.join("\n")}\n</div>`);
 if (/HOWTOVIDEO/.test(howToHtml)) {
   throw new Error("knowledge build: HOW_TO_PLAY.md video placeholder not replaced");
 }
