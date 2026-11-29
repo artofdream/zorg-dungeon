@@ -987,7 +987,11 @@ const journalDir = join(repoRoot, "docs/journal");
 const journalSections = [];
 for (const file of readdirSync(journalDir).sort().reverse()) {
   if (file.endsWith(".md") && file !== "README.md") {
-    journalSections.push(`<section class="doc-section" id="${file.replace(/\.md$/, "")}">${markdownToHtml(readDoc(join("docs/journal", file)))}</section>`);
+    const day = file.replace(/\.md$/, "");
+    let dayMd = readDoc(join("docs/journal", file));
+    // Entries without their own "# date" title get one so the page TOC lists every day.
+    if (!/^\s*# /.test(dayMd)) dayMd = `# ${day}\n\n${dayMd}`;
+    journalSections.push(`<section class="doc-section" id="${day}">${markdownToHtml(dayMd)}</section>`);
   }
 }
 writePage("journal.html", { title: "Dev Journal", current: "journal", content: markdownToHtml("# Development Journal (Second Brain)") + journalSections.join("\n<hr>\n") });

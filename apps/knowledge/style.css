@@ -1005,7 +1005,7 @@ footer .footer-links { margin-bottom: 0.6rem; }
   .header-actions { margin-left: auto; }
   .mobile-menu { display: block; }
   .site-header { flex-wrap: nowrap; gap: 0.6rem; padding-left: max(1rem, env(safe-area-inset-left, 0px)); padding-right: max(1rem, env(safe-area-inset-right, 0px)); }
-  .mobile-menu-panel .locale-switcher { display: inline-flex; }
+  .mobile-menu-panel .locale-switcher { display: inline-flex; align-self: flex-start; }
 }
 
 @media (max-width: 480px) {
