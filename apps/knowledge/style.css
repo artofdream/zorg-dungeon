@@ -1031,3 +1031,13 @@ footer .footer-links { margin-bottom: 0.6rem; }
   color: var(--text-muted);
 }
 footer p { max-width: 72ch; margin-left: auto; margin-right: auto; }
+
+/* How to play — both walkthroughs side by side on wide screens, stacked on phones */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+  margin: 1.25rem 0 2rem;
+}
+.video-grid .doc-video { margin: 0; }
+.video-grid figcaption strong { color: var(--text); }

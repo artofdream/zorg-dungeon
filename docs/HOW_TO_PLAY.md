@@ -5,6 +5,12 @@ This is a plain-English guide to the two versions of the game: the **web Maker**
 > [!NOTE]
 > The videos and screenshots are real gameplay recorded from `main` at `63d0d7e`. The web Maker was recorded in a browser, and the Godot version on the Godot 4.7.2 desktop build, plus a short Android phone clip. The same rules engine decides every outcome in both versions ([[NFR-1]]). The video voice is text-to-speech. This page shows how to play; it does not promote anything to Live in [[STATUS_LEDGER]].
 
+## Video walkthroughs
+
+One captioned walkthrough for each version of the game. Pick the one you play. Captions are on by default, and you can also download the MP4 or the caption file.
+
+::videos web godot
+
 ## The goal
 
 You build a dungeon out of the rooms a level gives you. Then heroes walk through it on their own, one at a time ([[FR-26]]). You win when every hero has died and nobody has entered Zorg's room ([[FR-43]]). You lose the moment any hero steps into Zorg's room (`Z`, which the web Maker calls the exit) ([[FR-12]]). If nothing can change any more, the fight ends in a stalemate.
@@ -24,7 +30,7 @@ Every level has two phases:
 
 ## The web Maker
 
-::video web
+▶ Prefer to watch? See the [Web Maker walkthrough (5:14)](#video-walkthroughs).
 
 ![Campaign page](media/how-to-play/shots/web-01-landing.jpg)
 
@@ -72,7 +78,7 @@ Every level has two phases:
 
 ## The Godot version
 
-::video godot
+▶ Prefer to watch? See the [Godot version walkthrough (6:03)](#video-walkthroughs).
 
 
 **Screens.**
