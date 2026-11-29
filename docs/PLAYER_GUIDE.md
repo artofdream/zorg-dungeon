@@ -7,6 +7,8 @@ This page is a **plain-English companion** to [[GAME_SPEC]]. It is not the legal
 
 Play the authored campaign in the Maker: [https://zorg.artof.link](https://zorg.artof.link). First-timers can start from [[LEARN]] (short sentences + pictures). The Maker landing has **How to play**, **Learn the rules**, and **Start here** (Difficulty 1 or Generate Difficulty 1). Persona checklists live in [[PLAYER_JOURNEYS]] — UX validation only; this guide and those journeys never override the spec.
 
+Prefer to watch? [[HOW_TO_PLAY]] has two captioned video walkthroughs (web Maker and Godot version) with screenshots.
+
 ## How to play the campaign
 
 The public Maker is a **campaign browser first**. You pick an authored level, place its rooms, then watch the fight. After that, a **Generate** control can roll a practice dungeon for the same numeric **Difficulty** bands (source word: Difficulté).

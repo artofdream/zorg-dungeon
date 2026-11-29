@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, existsSync, readdirSync, cpSync } from "node:fs";
 import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -150,6 +150,13 @@ function markdownToHtml(md) {
       continue;
     }
 
+    // Standalone images ![alt](src) -> lazy figure (HOW_TO_PLAY screenshots)
+    const img = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (img) {
+      html.push(`<figure class="doc-figure"><img src="${escapeHtml(img[2])}" alt="${escapeHtml(img[1])}" loading="lazy" decoding="async"><figcaption>${escapeHtml(img[1])}</figcaption></figure>`);
+      continue;
+    }
+
     // Empty lines
     if (!line.trim()) {
       continue;
@@ -190,6 +197,7 @@ function inlineFormat(text) {
       player_guide: "guide.html",
       player_journeys: "journeys.html",
       learn: "learn.html",
+      how_to_play: "how-to-play.html",
       skill_matrix: "skills.html",
     };
     if (pageAlias[cleanTarget]) {
@@ -221,12 +229,13 @@ function inlineFormat(text) {
   return out;
 }
 
-function pageShell({ title, current, content, lang = "en", localeAlt = null }) {
+function pageShell({ title, current, content, lang = "en", localeAlt = null, footerExtra = "" }) {
   const prefix = lang === "fr" ? "../" : "";
   const navItems = [
     { id: "home", label: lang === "fr" ? "Accueil" : "Home", href: `${prefix}index.html` },
     { id: "learn", label: lang === "fr" ? "Apprendre les règles" : "Learn the rules", href: lang === "fr" ? "learn.html" : "learn.html" },
     { id: "guide", label: lang === "fr" ? "Guide" : "Guide", href: lang === "fr" ? "guide.html" : "guide.html" },
+    { id: "howto", label: lang === "fr" ? "Vidéos : comment jouer" : "How to play (videos)", href: `${prefix}how-to-play.html` },
     { id: "journeys", label: lang === "fr" ? "Parcours" : "Journeys", href: lang === "fr" ? "journeys.html" : "journeys.html" },
     { id: "spec", label: lang === "fr" ? "Règles & Spec" : "Rules & Spec", href: `${prefix}spec.html` },
     { id: "honesty", label: lang === "fr" ? "Ledger d'honnêteté" : "Honesty Ledger", href: `${prefix}honesty.html` },
@@ -330,7 +339,8 @@ function pageShell({ title, current, content, lang = "en", localeAlt = null }) {
   </main>
   <footer>
     <p>Zorg's Dungeon Maker Knowledge Map · Built on the <a href="https://architecture.artof.link">Adaptive Experience Architecture (AEA)</a> framework.</p>
-    <p>All functional requirements (FR-xx) and non-functional requirements (NFR-xx) verified via honest, deterministic testing.</p>
+    <p>All functional requirements (FR-xx) and non-functional requirements (NFR-xx) verified via honest, deterministic testing.</p>${footerExtra ? `
+    <p class="footer-credits">${footerExtra}</p>` : ""}
   </footer>
 </body>
 </html>`;
@@ -351,6 +361,11 @@ const homeContent = `
     <h3>🧭 Guide</h3>
     <p>How to play: pick Difficulty, place rooms, start the fight. Rooms, heroes, spells, and what is still unavailable — with diagrams. If English disagrees with the spec, the spec wins.</p>
     <a href="guide.html">Open the guide →</a>
+  </div>
+  <div class="card">
+    <h3>🎬 How to play (videos)</h3>
+    <p>Two captioned video walkthroughs — the web Maker and the Godot version — with screenshots and the rule IDs behind each step.</p>
+    <a href="how-to-play.html">Watch how to play →</a>
   </div>
   <div class="card">
     <h3>🚶 Journeys</h3>
@@ -450,6 +465,57 @@ writeFileSync(join(distDir, "guide.html"), pageShell({
   current: "guide",
   content: guideHtml,
   localeAlt: { en: "guide.html", fr: "fr/guide.html" },
+}));
+
+// 1b1. How to play — video walkthroughs (companion — GAME_SPEC remains the legal voice)
+const howToMd = readDoc("docs/HOW_TO_PLAY.md");
+if (!howToMd.trim()) {
+  throw new Error("knowledge build: missing docs/HOW_TO_PLAY.md");
+}
+const howToVideos = {
+  web: { file: "guide-web-en", label: "How to play — web Maker (captioned walkthrough)" },
+  godot: { file: "guide-godot-en", label: "How to play — Godot version (captioned walkthrough)" },
+};
+for (const key of Object.keys(howToVideos)) {
+  if (!howToMd.includes(`::video ${key}`)) {
+    throw new Error(`knowledge build: HOW_TO_PLAY.md must embed ::video ${key}`);
+  }
+}
+for (const id of ["FR-5", "FR-31", "NFR-1"]) {
+  if (!howToMd.includes(`[[${id}]]`)) {
+    throw new Error(`knowledge build: HOW_TO_PLAY.md must cite [[${id}]]`);
+  }
+}
+const howToMediaSrc = join(__dirname, "..", "media", "how-to-play");
+let howToHtml = markdownToHtml(
+  howToMd.replace(/^::video (\w+)$/gm, (_, key) => `HOWTOVIDEO${key.toUpperCase()}`),
+);
+for (const [key, v] of Object.entries(howToVideos)) {
+  for (const ext of [".mp4", ".vtt", "-poster.jpg"]) {
+    if (!existsSync(join(howToMediaSrc, v.file + ext))) {
+      throw new Error(`knowledge build: missing media/how-to-play/${v.file}${ext}`);
+    }
+  }
+  const tag = `<figure class="doc-video"><video controls preload="metadata" playsinline poster="media/how-to-play/${v.file}-poster.jpg" aria-label="${escapeHtml(v.label)}">
+  <source src="media/how-to-play/${v.file}.mp4" type="video/mp4">
+  <track kind="captions" srclang="en" label="English" src="media/how-to-play/${v.file}.vtt" default>
+  <p>Your browser cannot play this video. <a href="media/how-to-play/${v.file}.mp4">Download the MP4</a>.</p>
+</video><figcaption>${escapeHtml(v.label)} · <a href="media/how-to-play/${v.file}.mp4">MP4</a> · <a href="media/how-to-play/${v.file}.vtt">captions</a></figcaption></figure>`;
+  howToHtml = howToHtml.replace(`<p>HOWTOVIDEO${key.toUpperCase()}</p>`, tag);
+}
+if (/HOWTOVIDEO/.test(howToHtml)) {
+  throw new Error("knowledge build: HOW_TO_PLAY.md video placeholder not replaced");
+}
+for (const m of howToHtml.matchAll(/src="(media\/how-to-play\/[^"]+)"/g)) {
+  if (!existsSync(join(__dirname, "..", m[1]))) {
+    throw new Error(`knowledge build: HOW_TO_PLAY.md references missing ${m[1]}`);
+  }
+}
+writeFileSync(join(distDir, "how-to-play.html"), pageShell({
+  title: "How to play (videos)",
+  current: "howto",
+  content: howToHtml,
+  footerExtra: "Video credits · Voice: Piper text-to-speech, en_GB cori (public domain) · Music: generated synth pad · Footage: this repo's own builds (CC0 game art).",
 }));
 
 // 1b2. Kid-facing learn page (companion — GAME_SPEC remains the legal voice)
@@ -1076,6 +1142,8 @@ writeFileSync(join(distDir, "CNAME"), "knowledge.zorg.artof.link\n");
 // 11. Copy stylesheet and sibling favicons
 const knowledgeRoot = join(__dirname, "..");
 copyFileSync(join(knowledgeRoot, "style.css"), join(distDir, "style.css"));
+// How-to-play media (videos, captions, posters, screenshots)
+cpSync(join(knowledgeRoot, "media"), join(distDir, "media"), { recursive: true });
 for (const asset of ["favicon.svg", "favicon-32x32.png", "apple-touch-icon.png"]) {
   const src = join(knowledgeRoot, asset);
   if (!existsSync(src)) {

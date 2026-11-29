@@ -8,3 +8,5 @@
 *.jpeg binary
 *.gif binary
 *.ico binary
+*.mp4 binary
+*.vtt text eol=lf
