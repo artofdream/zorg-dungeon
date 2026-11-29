@@ -782,3 +782,34 @@ main > .lead,
     transition: none;
   }
 }
+
+/* How to play — video walkthroughs and screenshots (docs/HOW_TO_PLAY.md) */
+.doc-video,
+.doc-figure {
+  margin: 1.25rem 0;
+  max-width: 100%;
+}
+.doc-video video {
+  display: block;
+  width: 100%;
+  max-width: 960px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--border, #30363d);
+  border-radius: 8px;
+}
+.doc-figure img {
+  display: block;
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  border: 1px solid var(--border, #30363d);
+  border-radius: 6px;
+}
+.doc-video figcaption,
+.doc-figure figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.875rem;
+  color: var(--text-muted, #8b949e);
+}
