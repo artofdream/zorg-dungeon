@@ -1,0 +1,32 @@
+name: knowledge-check
+
+# PR-side check for the knowledge site: the deploy workflow (knowledge.yml)
+# only runs on main, so a broken build or link used to surface after merge.
+# Build only — no Pages permissions, no deploy.
+on:
+  pull_request:
+    paths:
+      - "docs/**"
+      - "GAME_SPEC.md"
+      - "AGENTS.md"
+      - "apps/knowledge/**"
+      - ".github/workflows/knowledge.yml"
+      - ".github/workflows/knowledge-check.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 20
+      - name: Build knowledge site (includes internal link + anchor check)
+        run: node apps/knowledge/scripts/build.mjs
+      - name: Link check (standalone report)
+        run: node apps/knowledge/scripts/check-links.mjs apps/knowledge/dist
+      - name: Docs wikilink graph
+        run: node scripts/check-docs-graph.mjs
