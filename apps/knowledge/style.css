@@ -1025,3 +1025,8 @@ footer .footer-links { margin-bottom: 0.6rem; }
 }
 
 .badge { white-space: nowrap; }
+.login-note {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}

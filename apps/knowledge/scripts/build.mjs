@@ -383,6 +383,19 @@ function maxId(prefix) {
 }
 const SPEC_RANGE = `FR-1–${maxId("FR")} and NFR-1–${maxId("NFR")}`;
 
+// Footer status line, computed from docs/STATUS_LEDGER.md so it never claims more than the ledger.
+const LEDGER_FOOTER = (() => {
+  const rows = [...readDoc("docs/STATUS_LEDGER.md").matchAll(/^\|\s*(N?FR-\d+)\s*\|\s*([^|]+?)\s*\|/gm)];
+  if (!rows.length) throw new Error("knowledge build: no ledger rows for the footer status line");
+  const counts = new Map();
+  for (const [, , status] of rows) counts.set(status, (counts.get(status) ?? 0) + 1);
+  const unknown = rows.filter(([, , st]) => st === "Unknown").map(([, id]) => id);
+  const parts = [...counts].map(([st, n]) => `${n} ${st}`).join(", ");
+  return `Requirement status from the <a href="__PREFIX__honesty.html">honesty ledger</a>: ${rows.length} requirements (FR-xx / NFR-xx) — ${parts}.` +
+    (unknown.length ? ` Not yet verified: ${unknown.join(", ")}.` : "") +
+    " Simulated means an automated test exists — not a live probe.";
+})();
+
 const SITE_GROUPS = [
   {
     id: "start", label: "Start here", fr: "Commencer",
@@ -544,7 +557,7 @@ ${SITE_GROUPS.map(
   const locale = localeAlt
     ? `<div class="locale-switcher" role="group" aria-label="${t("Language", "Langue")}"><a href="${localeAlt.en}" lang="en" class="${!fr ? "is-current" : ""}">EN</a><a href="${localeAlt.fr}" lang="fr" class="${fr ? "is-current" : ""}">FR</a></div>`
     : "";
-  const playLink = `<a href="https://zorg.artof.link" target="_blank" rel="noreferrer" class="btn-external btn-play">${t("Play", "Jouer")} ↗</a>`;
+  const playLink = `<a href="https://zorg.artof.link" target="_blank" rel="noreferrer" class="btn-external btn-play" title="${t("Opens zorg.artof.link — needs a login", "Ouvre zorg.artof.link — connexion requise")}">${t("Play", "Jouer")} ↗</a>`;
 
   const crumbs =
     current === "home"
@@ -598,9 +611,9 @@ ${SITE_GROUPS.map(
     </main>
   </div>
   <footer>
-    <p class="footer-links"><a href="https://zorg.artof.link" target="_blank" rel="noreferrer">${t("Play Maker", "Jouer")} ↗</a> · <a href="https://zorg.artof.link/grafana/" target="_blank" rel="noreferrer">Grafana ↗</a> · <a href="https://github.com/artofdream/zorg-dungeon" target="_blank" rel="noreferrer">GitHub ↗</a></p>
+    <p class="footer-links"><a href="https://zorg.artof.link" target="_blank" rel="noreferrer">${t("Play Maker", "Jouer")} ↗</a> ${t("(login required)", "(connexion requise)")} · <a href="https://zorg.artof.link/grafana/" target="_blank" rel="noreferrer">Grafana ↗</a> · <a href="https://github.com/artofdream/zorg-dungeon" target="_blank" rel="noreferrer">GitHub ↗</a></p>
     <p>Zorg's Dungeon Maker Knowledge Map · Built on the <a href="https://architecture.artof.link">Adaptive Experience Architecture (AEA)</a> framework.</p>
-    <p>All functional requirements (FR-xx) and non-functional requirements (NFR-xx) verified via honest, deterministic testing.</p>${footerExtra ? `
+    <p>${LEDGER_FOOTER.replace("__PREFIX__", prefix)}</p>${footerExtra ? `
     <p class="footer-credits">${footerExtra}</p>` : ""}
   </footer>
   <script>${SITE_SCRIPT}</script>
@@ -669,7 +682,7 @@ function homeCard(page, extra = "") {
 }
 const playMakerCard = {
   href: "https://zorg.artof.link", icon: "▶️", label: "Play Maker ↗",
-  summary: "Open the campaign on the live Maker. Filter authored levels by Difficulté, place the rooms, then run extermination.",
+  summary: "Play the game in your browser. Pick a level from the campaign (you can filter by difficulty), place its rooms, then press Start fight and watch the heroes try to reach Zorg. The game site asks for a login.",
 };
 const homeGroups = SITE_GROUPS.filter((g) => g.id !== "start")
   .map((g) => {
@@ -703,6 +716,7 @@ const homeContent = `
   <a class="btn-secondary" href="learn.html">🧒 Learn the rules</a>
   <a class="btn-secondary" href="https://zorg.artof.link" target="_blank" rel="noreferrer">▶️ Play at zorg.artof.link ↗</a>
 </div>
+<p class="login-note">🔒 The game at zorg.artof.link asks for a login (username and password) before it opens. This knowledge site is open to everyone.</p>
 </div>
 
 <div class="start-paths" aria-label="Where to start">

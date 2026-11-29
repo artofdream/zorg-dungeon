@@ -1,6 +1,6 @@
 # Guide du joueur et du constructeur
 
-Cette page est un **compagnon en français** de [[GAME_SPEC]]. Ce n'est pas la voix légale. Les identifiants formels ([[FR-1]]–[[FR-46]], [[NFR-1]]–[[NFR-10]]) restent figés dans la spécification. Chaque section cite ces IDs pour que tu puisses ouvrir la règle qui compte vraiment.
+Cette page est un **compagnon en français** de [[GAME_SPEC]]. Ce n'est pas la voix légale. Les identifiants formels ([[FR-1]]–[[FR-47]], [[NFR-1]]–[[NFR-10]]) restent figés dans la spécification. Chaque section cite ces IDs pour que tu puisses ouvrir la règle qui compte vraiment.
 
 > [!IMPORTANT]
 > Si ce français ou un diagramme n'est pas d'accord avec [[GAME_SPEC]], **la spécification gagne**. N'invente pas la salle `C`, la durée de tir Gunner, ni le verrouillage de contrats ([[FR-18]], [[FR-22]], [[FR-4]]).

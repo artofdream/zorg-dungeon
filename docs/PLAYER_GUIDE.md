@@ -1,6 +1,6 @@
 # Player & builder guide
 
-This page is a **plain-English companion** to [[GAME_SPEC]]. It is not the legal voice. Formal IDs ([[FR-1]]–[[FR-46]], [[NFR-1]]–[[NFR-10]]) stay frozen in the spec. Every section below cites those IDs so you can jump to the rule that actually binds.
+This page is a **plain-English companion** to [[GAME_SPEC]]. It is not the legal voice. Formal IDs ([[FR-1]]–[[FR-47]], [[NFR-1]]–[[NFR-10]]) stay frozen in the spec. Every section below cites those IDs so you can jump to the rule that actually binds.
 
 > [!IMPORTANT]
 > If this English or a diagram disagrees with [[GAME_SPEC]], the spec wins. Do not invent room `C`, Gunner shot-duration, or contract gating ([[FR-18]], [[FR-22]], [[FR-4]]).
