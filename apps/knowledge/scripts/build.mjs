@@ -378,7 +378,7 @@ const MERMAID_SCRIPT = `
 // ---------------------------------------------------------------------------
 const specSource = readDoc("GAME_SPEC.md");
 function maxId(prefix) {
-  const nums = [...specSource.matchAll(new RegExp(`\\*\\*${prefix}-(\\d+)\\*\\*`, "g"))].map((m) => Number(m[1]));
+  const nums = [...specSource.matchAll(new RegExp(`\\*\\*${prefix}-(\\d+)\\b`, "g"))].map((m) => Number(m[1]));
   return nums.length ? Math.max(...nums) : 0;
 }
 const SPEC_RANGE = `FR-1–${maxId("FR")} and NFR-1–${maxId("NFR")}`;
