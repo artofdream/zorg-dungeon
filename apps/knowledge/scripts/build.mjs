@@ -55,13 +55,41 @@ function markdownToHtml(md) {
   let codeLang = "";
   let codeBuffer = [];
   let inTable = false;
-  let tableHeader = true;
+  // Paragraph and list state: hard-wrapped markdown lines join into one
+  // paragraph / list item instead of one <p> per source line.
+  let para = [];
+  const listStack = []; // [{ type: "ul"|"ol", indent }]
+  let liOpen = false;
+
+  const flushPara = () => {
+    if (para.length) html.push(`<p>${inlineFormat(para.join(" "))}</p>`);
+    para = [];
+  };
+  const closeLi = () => {
+    if (liOpen) html.push("</li>");
+    liOpen = false;
+  };
+  const closeLists = (toDepth = 0) => {
+    while (listStack.length > toDepth) {
+      closeLi();
+      html.push(`</${listStack.pop().type}>`);
+      liOpen = listStack.length > 0; // parent <li> is still open
+    }
+  };
+  const closeBlocks = () => {
+    flushPara();
+    closeLists(0);
+    if (inTable) {
+      html.push("</tbody></table></div>");
+      inTable = false;
+    }
+  };
 
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
 
     // Code blocks (```mermaid renders client-side; other fences stay <pre><code>)
-    if (line.startsWith("```")) {
+    if (line.trimStart().startsWith("```")) {
       if (inCode) {
         if (codeLang === "mermaid") {
           html.push(`<div class="mermaid-wrap"><pre class="mermaid">${escapeHtml(codeBuffer.join("\n"))}</pre></div>`);
@@ -72,8 +100,9 @@ function markdownToHtml(md) {
         codeLang = "";
         codeBuffer = [];
       } else {
+        closeBlocks();
         inCode = true;
-        codeLang = line.slice(3).trim();
+        codeLang = line.trim().slice(3).trim();
       }
       continue;
     }
@@ -85,19 +114,21 @@ function markdownToHtml(md) {
 
     // Tables
     if (line.trim().startsWith("|") && line.trim().endsWith("|")) {
-      const cells = line.split("|").slice(1, -1).map(c => c.trim());
+      const cells = line.trim().split("|").slice(1, -1).map(c => c.trim());
       if (cells.every(c => /^:?-+:?$/.test(c))) {
         // Table separator
-        tableHeader = false;
         continue;
       }
       if (!inTable) {
+        flushPara();
+        closeLists(0);
         html.push('<div class="table-container"><table>');
         html.push("<thead><tr>" + cells.map(c => `<th>${inlineFormat(c)}</th>`).join("") + "</tr></thead><tbody>");
         inTable = true;
-        tableHeader = false;
       } else {
-        html.push("<tr>" + cells.map(c => `<td>${inlineFormat(c)}</td>`).join("") + "</tr>");
+        // Ledger rows get a stable anchor so FR/NFR badges land on their row.
+        const rowId = /^(N?FR-\d+)$/.test(cells[0]) ? ` id="${cells[0].toLowerCase()}"` : "";
+        html.push(`<tr${rowId}>` + cells.map(c => `<td>${inlineFormat(c)}</td>`).join("") + "</tr>");
       }
       continue;
     } else if (inTable) {
@@ -109,6 +140,7 @@ function markdownToHtml(md) {
     if (line.startsWith("> [!")) {
       const match = line.match(/^>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/);
       if (match) {
+        closeBlocks();
         const type = match[1].toLowerCase();
         let alertContent = [];
         while (i + 1 < lines.length && lines[i + 1].startsWith(">")) {
@@ -120,53 +152,92 @@ function markdownToHtml(md) {
       }
     }
 
-    // Blockquotes
-    if (line.startsWith("> ")) {
-      html.push(`<blockquote><p>${inlineFormat(line.slice(2))}</p></blockquote>`);
+    // Blockquotes (consecutive > lines join into one quote)
+    if (line.startsWith(">")) {
+      closeBlocks();
+      const quote = [line.replace(/^>\s?/, "")];
+      while (i + 1 < lines.length && lines[i + 1].startsWith(">")) {
+        i++;
+        quote.push(lines[i].replace(/^>\s?/, ""));
+      }
+      html.push(`<blockquote><p>${inlineFormat(quote.join(" ").trim())}</p></blockquote>`);
       continue;
     }
 
     // Headers
-    if (line.startsWith("# ")) {
-      html.push(`<h1>${inlineFormat(line.slice(2))}</h1>`);
-      continue;
-    }
-    if (line.startsWith("## ")) {
-      html.push(`<h2>${inlineFormat(line.slice(3))}</h2>`);
-      continue;
-    }
-    if (line.startsWith("### ")) {
-      html.push(`<h3>${inlineFormat(line.slice(4))}</h3>`);
-      continue;
-    }
-    if (line.startsWith("#### ")) {
-      html.push(`<h4>${inlineFormat(line.slice(5))}</h4>`);
+    const heading = line.match(/^(#{1,4}) (.*)$/);
+    if (heading) {
+      closeBlocks();
+      const level = heading[1].length;
+      html.push(`<h${level}>${inlineFormat(heading[2])}</h${level}>`);
       continue;
     }
 
-    // Lists
-    if (line.startsWith("- ") || line.startsWith("* ")) {
-      html.push(`<li>${inlineFormat(line.slice(2))}</li>`);
+    // Horizontal rule
+    if (/^\s*(---|\*\*\*|___)\s*$/.test(line)) {
+      closeBlocks();
+      html.push("<hr>");
       continue;
     }
 
     // Standalone images ![alt](src) -> lazy figure (HOW_TO_PLAY screenshots)
     const img = line.trim().match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
     if (img) {
+      closeBlocks();
       html.push(`<figure class="doc-figure"><img src="${escapeHtml(img[2])}" alt="${escapeHtml(img[1])}" loading="lazy" decoding="async"><figcaption>${escapeHtml(img[1])}</figcaption></figure>`);
       continue;
     }
 
-    // Empty lines
+    // Lists (- / * / 1.), nested by indentation
+    const item = line.match(/^(\s*)([-*]|\d+[.)])\s+(.*)$/);
+    if (item) {
+      flushPara();
+      const indent = item[1].replace(/\t/g, "  ").length;
+      const type = /\d/.test(item[2]) ? "ol" : "ul";
+      while (listStack.length && indent < listStack[listStack.length - 1].indent) closeLists(listStack.length - 1);
+      const top = listStack[listStack.length - 1];
+      if (!top || indent > top.indent) {
+        html.push(type === "ol" ? `<ol start="${parseInt(item[2], 10) || 1}">` : "<ul>");
+        listStack.push({ type, indent });
+      } else {
+        closeLi();
+        if (top.type !== type) {
+          html.push(`</${listStack.pop().type}>`);
+          html.push(type === "ol" ? `<ol start="${parseInt(item[2], 10) || 1}">` : "<ul>");
+          listStack.push({ type, indent });
+        }
+      }
+      // Spec requirement bullets ("**FR-12** — …") get a stable anchor.
+      const reqId = item[3].match(/^\*\*(N?FR-\d+)\*\*/);
+      html.push(`<li${reqId ? ` id="${reqId[1].toLowerCase()}"` : ""}>${inlineFormat(item[3])}`);
+      liOpen = true;
+      continue;
+    }
+
+    // Empty lines end paragraphs; a list survives a blank line only if the
+    // next non-blank line continues it (item or indented continuation).
     if (!line.trim()) {
+      flushPara();
+      if (listStack.length) {
+        let j = i + 1;
+        while (j < lines.length && !lines[j].trim()) j++;
+        const next = lines[j] ?? "";
+        if (!/^(\s*)([-*]|\d+[.)])\s+/.test(next) && !/^\s{2,}\S/.test(next)) closeLists(0);
+      }
+      continue;
+    }
+
+    // Continuation of a list item (indented or lazy wrap)
+    if (listStack.length && liOpen && (/^\s+\S/.test(line) || !para.length)) {
+      html.push(" " + inlineFormat(line.trim()));
       continue;
     }
 
     // Paragraphs
-    html.push(`<p>${inlineFormat(line)}</p>`);
+    para.push(line.trim());
   }
 
-  if (inTable) html.push("</tbody></table></div>");
+  closeBlocks();
   if (inCode) {
     if (codeLang === "mermaid") {
       html.push(`<div class="mermaid-wrap"><pre class="mermaid">${escapeHtml(codeBuffer.join("\n"))}</pre></div>`);
@@ -178,10 +249,39 @@ function markdownToHtml(md) {
   return html.join("\n");
 }
 
+const GITHUB_BLOB = "https://github.com/artofdream/zorg-dungeon/blob/main/";
+// Repo docs that have a page on this site; everything else repo-relative
+// links to GitHub so it never 404s here.
+const DOC_PAGES = {
+  "GAME_SPEC.md": "spec.html",
+  "docs/STATUS_LEDGER.md": "honesty.html",
+  "docs/FINDINGS.md": "findings.html",
+  "AGENTS.md": "architecture.html",
+  "docs/PLAYER_GUIDE.md": "guide.html",
+  "docs/PLAYER_JOURNEYS.md": "journeys.html",
+  "docs/LEARN.md": "learn.html",
+  "docs/HOW_TO_PLAY.md": "how-to-play.html",
+  "docs/SKILL_MATRIX.md": "skills.html",
+  "docs/LEARNINGS-godot.md": "learnings-godot.html",
+  "docs/godot-level-split.md": "godot-level-split.html",
+};
+function rewriteHref(url) {
+  if (/^(https?:|mailto:|#)/.test(url) || /\.html(#|$)/.test(url) || url.endsWith("/")) return url;
+  const [path, hash] = url.split("#");
+  const clean = path.replace(/^(\.\.\/)+|^\.\//, "");
+  const candidates = [clean, `docs/${clean}`];
+  for (const c of candidates) if (DOC_PAGES[c]) return DOC_PAGES[c] + (hash ? `#${hash}` : "");
+  return GITHUB_BLOB + clean + (hash ? `#${hash}` : "");
+}
+
 function inlineFormat(text) {
   let out = text;
-  // Code spans
-  out = out.replace(/`([^`]+)`/g, (_, code) => `<code>${escapeHtml(code)}</code>`);
+  // Code spans — stashed so wikilinks / bold / badges never rewrite code
+  const codes = [];
+  out = out.replace(/`([^`]+)`/g, (_, code) => {
+    codes.push(`<code>${escapeHtml(code)}</code>`);
+    return `\u0000${codes.length - 1}\u0000`;
+  });
   // Wikilinks [[target]]
   out = out.replace(/\[\[([^\]|#]+)(?:\|([^\]]+))?\]\]/g, (_, target, label) => {
     const cleanTarget = target.trim().toLowerCase();
@@ -204,16 +304,19 @@ function inlineFormat(text) {
       return `<a href="${pageAlias[cleanTarget]}" class="wikilink">${cleanLabel}</a>`;
     }
     if (/^\d{4}-\d{2}-\d{2}$/.test(cleanTarget)) {
-      return `<a href="journal.html" class="wikilink">${cleanLabel}</a>`;
+      return `<a href="journal.html#${cleanTarget}" class="wikilink">${cleanLabel}</a>`;
     }
     if (/^\d{4}-/.test(cleanTarget)) {
-      return `<a href="adr.html" class="wikilink">${cleanLabel}</a>`;
+      return `<a href="adr.html#${cleanTarget}" class="wikilink">${cleanLabel}</a>`;
+    }
+    if (cleanTarget === "contributing") {
+      return `<a href="${GITHUB_BLOB}CONTRIBUTING.md" class="wikilink">${cleanLabel}</a>`;
     }
     return `<a href="${cleanTarget}.html" class="wikilink">${cleanLabel}</a>`;
   });
-  // Markdown links [text](url)
+  // Markdown links [text](url) — repo-relative paths go to their page or GitHub
   out = out.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
-    return `<a href="${url}">${label}</a>`;
+    return `<a href="${rewriteHref(url)}">${label}</a>`;
   });
   // Bold
   out = out.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
@@ -226,50 +329,10 @@ function inlineFormat(text) {
   out = out.replace(/\b(Unknown)\b/g, '<span class="badge badge-unknown">Unknown</span>');
   out = out.replace(/\b(Planned)\b/g, '<span class="badge badge-planned">Planned</span>');
 
-  return out;
+  return out.replace(/\u0000(\d+)\u0000/g, (_, n) => codes[Number(n)]);
 }
 
-function pageShell({ title, current, content, lang = "en", localeAlt = null, footerExtra = "" }) {
-  const prefix = lang === "fr" ? "../" : "";
-  const navItems = [
-    { id: "home", label: lang === "fr" ? "Accueil" : "Home", href: `${prefix}index.html` },
-    { id: "learn", label: lang === "fr" ? "Apprendre les règles" : "Learn the rules", href: lang === "fr" ? "learn.html" : "learn.html" },
-    { id: "guide", label: lang === "fr" ? "Guide" : "Guide", href: lang === "fr" ? "guide.html" : "guide.html" },
-    { id: "howto", label: lang === "fr" ? "Vidéos : comment jouer" : "How to play (videos)", href: `${prefix}how-to-play.html` },
-    { id: "journeys", label: lang === "fr" ? "Parcours" : "Journeys", href: lang === "fr" ? "journeys.html" : "journeys.html" },
-    { id: "spec", label: lang === "fr" ? "Règles & Spec" : "Rules & Spec", href: `${prefix}spec.html` },
-    { id: "honesty", label: lang === "fr" ? "Ledger d'honnêteté" : "Honesty Ledger", href: `${prefix}honesty.html` },
-    { id: "findings", label: lang === "fr" ? "Findings" : "Findings", href: `${prefix}findings.html` },
-    { id: "adr", label: "ADRs", href: `${prefix}adr.html` },
-    { id: "journal", label: lang === "fr" ? "Journal" : "Dev Journal", href: `${prefix}journal.html` },
-    { id: "architecture", label: "Architecture", href: `${prefix}architecture.html` },
-    { id: "skills", label: "Skills", href: `${prefix}skills.html` },
-    { id: "observability", label: "Observability", href: `${prefix}observability.html` },
-    { id: "aea", label: "AEA Harness", href: `${prefix}aea.html` },
-  ];
-  // FR companion pages live under fr/; keep EN learn/guide/journeys at site root.
-  if (lang === "fr") {
-    for (const item of navItems) {
-      if (item.id === "learn") item.href = "learn.html";
-      if (item.id === "guide") item.href = "guide.html";
-      if (item.id === "journeys") item.href = "journeys.html";
-    }
-  }
-  if (!navItems.some((item) => item.href === "skills.html" || item.href.endsWith("/skills.html"))) {
-    throw new Error("knowledge build: nav must include skills.html so the matrix stays findable");
-  }
-
-  return `<!DOCTYPE html>
-<html lang="${lang}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${title} — Zorg's Dungeon Knowledge</title>
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="stylesheet" href="${prefix}style.css">
-  <script type="module">
+const MERMAID_SCRIPT = `
     import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";
     mermaid.initialize({
       startOnLoad: false,
@@ -306,128 +369,363 @@ function pageShell({ title, current, content, lang = "en", localeAlt = null, foo
         nodes[i].setAttribute("data-mermaid-error", String(err && err.message ? err.message : err));
       }
     }
-  </script>
+  `;
+
+// ---------------------------------------------------------------------------
+// Site map — five groups, one order for the menu, breadcrumbs, the landing
+// page and prev/next. Page summaries reuse the wording the home cards already
+// used; they describe the page, they never restate or change a rule.
+// ---------------------------------------------------------------------------
+const specSource = readDoc("GAME_SPEC.md");
+function maxId(prefix) {
+  const nums = [...specSource.matchAll(new RegExp(`\\*\\*${prefix}-(\\d+)\\b`, "g"))].map((m) => Number(m[1]));
+  return nums.length ? Math.max(...nums) : 0;
+}
+const SPEC_RANGE = `FR-1–${maxId("FR")} and NFR-1–${maxId("NFR")}`;
+
+// Footer status line, computed from docs/STATUS_LEDGER.md so it never claims more than the ledger.
+const LEDGER_FOOTER = (() => {
+  const rows = [...readDoc("docs/STATUS_LEDGER.md").matchAll(/^\|\s*(N?FR-\d+)\s*\|\s*([^|]+?)\s*\|/gm)];
+  if (!rows.length) throw new Error("knowledge build: no ledger rows for the footer status line");
+  const counts = new Map();
+  for (const [, , status] of rows) counts.set(status, (counts.get(status) ?? 0) + 1);
+  const unknown = rows.filter(([, , st]) => st === "Unknown").map(([, id]) => id);
+  const parts = [...counts].map(([st, n]) => `${n} ${st}`).join(", ");
+  return `Requirement status from the <a href="__PREFIX__honesty.html">honesty ledger</a>: ${rows.length} requirements (FR-xx / NFR-xx) — ${parts}.` +
+    (unknown.length ? ` Not yet verified: ${unknown.join(", ")}.` : "") +
+    " Simulated means an automated test exists — not a live probe.";
+})();
+
+const SITE_GROUPS = [
+  {
+    id: "start", label: "Start here", fr: "Commencer",
+    pages: [
+      { id: "home", href: "index.html", label: "Home", fr: "Accueil" },
+    ],
+  },
+  {
+    id: "play", label: "How to play", fr: "Comment jouer",
+    intro: "For players and parents. Watch a walkthrough, or read the short picture guide first.",
+    pages: [
+      { id: "howto", href: "how-to-play.html", label: "Video walkthroughs", fr: "Vidéos : comment jouer", icon: "🎬",
+        summary: "Two captioned video walkthroughs — the web Maker and the Godot version — with screenshots and the rule IDs behind each step." },
+      { id: "learn", href: "learn.html", frHref: "fr/learn.html", label: "Learn the rules", fr: "Apprendre les règles", icon: "🧒",
+        summary: "Short sentences and pictures for a first-timer. Place rooms, start the fight, keep heroes off Zorg. Formal IDs stay in a grown-up note.",
+        frSummary: "Des phrases courtes et des images pour une première partie. Les identifiants formels restent dans une note pour les grands." },
+      { id: "guide", href: "guide.html", frHref: "fr/guide.html", label: "Player & builder guide", fr: "Guide du joueur", icon: "🧭",
+        summary: "How to play: pick Difficulty, place rooms, start the fight. Rooms, heroes, spells, and what is still unavailable — with diagrams. If English disagrees with the spec, the spec wins.",
+        frSummary: "Comment jouer, salles, héros et sorts, avec des schémas. Si le français et la spécification divergent, la spécification gagne." },
+    ],
+  },
+  {
+    id: "rules", label: "Rules & status", fr: "Règles et statut",
+    intro: "The formal rulebook, and an honest record of what has actually been tested.",
+    pages: [
+      { id: "spec", href: "spec.html", label: "Game spec (formal rules)", fr: "Spécification (règles formelles)", icon: "📜",
+        summary: `The formal rulebook: ${SPEC_RANGE}. This is the legal voice. A companion sentence never overrides it.` },
+      { id: "honesty", href: "honesty.html", label: "Honesty ledger", fr: "Ledger d'honnêteté", icon: "⚖️",
+        summary: "One row per requirement. Only five status words. Simulated means a test exists — not a live probe. A page is not proof." },
+      { id: "findings", href: "findings.html", label: "Findings", fr: "Findings", icon: "🛡️",
+        summary: "Misses between docs and code (CF-NNN). The second time the same miss happens, CI or a test must change." },
+    ],
+  },
+  {
+    id: "built", label: "How it's built", fr: "Comment c'est construit",
+    intro: "For developers: how the code is split, why, and how it runs.",
+    pages: [
+      { id: "architecture", href: "architecture.html", label: "Architecture", icon: "🏗️",
+        summary: "Monorepo split: engine vs Maker vs this knowledge site. Agent rules live in one file." },
+      { id: "adr", href: "adr.html", label: "Decisions (ADRs)", fr: "Décisions (ADR)", icon: "🏛️",
+        summary: "Architecture decision records, oldest first: why the engine is UI-free TypeScript, why the Maker is 2D first, how agents share memory, and later choices such as the level generator, French pages and the Godot port." },
+      { id: "learnings-godot", href: "learnings-godot.html", label: "Godot port learnings", fr: "Leçons du portage Godot", icon: "🎮",
+        summary: "Plain-English lessons from the Godot port. ADR-0008 stays the decision record." },
+      { id: "godot-split", href: "godot-level-split.html", label: "Godot level screen split", fr: "Découpage de l'écran Godot", icon: "🧩",
+        summary: "The plan for splitting the Godot level screen into smaller components, one pull request each, smallest risk first." },
+      { id: "archify", href: "archify/", label: "Diagrams (Archify)", fr: "Schémas (Archify)", icon: "🗺️",
+        summary: "Documented same-origin maps: the knowledge workflow and the runtime / Godot port. A readable aid, not Live." },
+      { id: "observability", href: "observability.html", label: "Observability", icon: "📊",
+        summary: "Host metrics on Prometheus and Grafana. A green dashboard is not a game-rule probe." },
+    ],
+  },
+  {
+    id: "project", label: "Project & process", fr: "Projet et méthode",
+    intro: "For contributors and agents: the journal, how the work is checked, and the shared rules.",
+    pages: [
+      { id: "journal", href: "journal.html", label: "Dev journal", fr: "Journal", icon: "📓",
+        summary: "Dated development notes, newest first." },
+      { id: "chronify", href: "chronify/", label: "Timeline (Chronify)", fr: "Chronologie (Chronify)", icon: "🕰️",
+        summary: "Documented evolution rail — a dated aid, not Live." },
+      { id: "journeys", href: "journeys.html", frHref: "fr/journeys.html", label: "Persona journeys", fr: "Parcours personas", icon: "🚶",
+        summary: "Five personas (kid, helper, campaign, practice, honesty) used as UX validation cases. Not new rules — the spec wins.",
+        frSummary: "Cinq personas utilisés comme cas de validation UX. Pas de nouvelles règles — la spécification gagne." },
+      { id: "skills", href: "skills.html", label: "Skill matrix", fr: "Matrice des skills", icon: "🧰",
+        summary: "Which agent skills this repo uses and why. Umbrella: Keep Learning and Apply. A map, not a ledger promotion." },
+      { id: "aea", href: "aea.html", label: "AEA harness", fr: "Harnais AEA", icon: "⚙️",
+        summary: "Shared memory, fail-closed honesty, no self-merge, and Keep Learning and Apply — the same rules this repo uses." },
+    ],
+  },
+];
+const SITE_PAGES = SITE_GROUPS.flatMap((g) => g.pages.map((p) => ({ ...p, group: g })));
+if (!SITE_PAGES.some((p) => p.href === "skills.html")) {
+  throw new Error("knowledge build: nav must include skills.html so the matrix stays findable");
+}
+
+// Pages written through writePage() feed the search index.
+const SEARCH_DOCS = [];
+
+function slugify(text) {
+  return (
+    text
+      .toLowerCase()
+      .normalize("NFKD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/&[a-z#0-9]+;/g, " ")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "") || "section"
+  );
+}
+function stripTags(html) {
+  return html
+    .replace(/<pre class="mermaid">[\s\S]*?<\/pre>/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#039;/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// Give every heading a stable id (CF-NNN headings get "cf-nnn") and a
+// hover anchor; return the headings for the on-page table of contents.
+function addHeadingIds(html, { anchors = true } = {}) {
+  const used = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]));
+  const headings = [];
+  const out = html.replace(/<h([1-4])>([\s\S]*?)<\/h\1>/g, (_, level, inner) => {
+    const text = stripTags(inner);
+    const cf = text.match(/^(CF-\d+)\b/);
+    let base = cf ? cf[1].toLowerCase() : slugify(text);
+    let id = base;
+    for (let n = 2; used.has(id); n++) id = `${base}-${n}`;
+    used.add(id);
+    headings.push({ level: Number(level), id, text });
+    return `<h${level} id="${id}">${inner}${anchors ? `<a class="heading-anchor" href="#${id}" aria-label="Link to this section">#</a>` : ""}</h${level}>`;
+  });
+  return { html: out, headings };
+}
+
+function pageShell({ title, current, content, lang = "en", localeAlt = null, footerExtra = "", path = null }) {
+  const fr = lang === "fr";
+  const prefix = fr ? "../" : "";
+  const t = (en, frText) => (fr && frText ? frText : en);
+  const hrefFor = (page) => (fr && page.frHref ? page.frHref.replace(/^fr\//, "") : `${prefix}${page.href}`);
+  const here = SITE_PAGES.find((p) => p.id === current) ?? SITE_PAGES[0];
+
+  // Content: heading ids, plain-English summary under the title, on-page TOC.
+  const processed = addHeadingIds(content, { anchors: current !== "home" });
+  let body = processed.html;
+  const summary = fr ? here.frSummary : here.summary;
+  const h1s = processed.headings.filter((h) => h.level === 1);
+  const tocItems = h1s.length > 1 ? h1s.slice(1) : processed.headings.filter((h) => h.level === 2);
+  const toc =
+    current !== "home" && tocItems.length >= 3
+      ? `<details class="toc" open><summary>${t("On this page", "Sur cette page")} <span class="toc-count">${tocItems.length}</span></summary><ol>${tocItems
+          .map((h) => `<li><a href="#${h.id}">${escapeHtml(h.text)}</a></li>`)
+          .join("")}</ol></details>`
+      : "";
+  const intro = (summary && current !== "home" ? `<p class="page-summary">${summary}</p>` : "") + toc;
+  if (intro) {
+    body = /<\/h1>/.test(body) ? body.replace(/<\/h1>/, `</h1>\n${intro}`) : intro + body;
+  }
+  if (path) SEARCH_DOCS.push({ path, title, lang, html: body });
+
+  const navList = (cls) => `<nav class="${cls}" aria-label="${t("Knowledge navigation", "Navigation")}">
+${SITE_GROUPS.map(
+  (g) => `<div class="nav-group${g.pages.some((p) => p.id === current) ? " has-current" : ""}">
+  <p class="nav-group-title">${t(g.label, g.fr)}</p>
+  <ul>${g.pages
+    .map(
+      (p) =>
+        `<li><a href="${hrefFor(p)}"${p.id === current ? ' class="is-current" aria-current="page"' : ""}>${escapeHtml(t(p.label, p.frHref ? p.fr : null))}</a></li>`,
+    )
+    .join("")}</ul>
+</div>`,
+).join("\n")}
+</nav>`;
+  const search = (idSuffix) => `<form class="site-search" data-search role="search" action="${prefix}index.html" onsubmit="return false">
+  <label class="visually-hidden" for="search-${idSuffix}">${t("Search the knowledge site", "Rechercher")}</label>
+  <input id="search-${idSuffix}" type="search" placeholder="${t("Search pages, rules, FR-12…", "Rechercher…")}" autocomplete="off" spellcheck="false">
+  <ul class="search-results" hidden></ul>
+</form>`;
+  const locale = localeAlt
+    ? `<div class="locale-switcher" role="group" aria-label="${t("Language", "Langue")}"><a href="${localeAlt.en}" lang="en" class="${!fr ? "is-current" : ""}">EN</a><a href="${localeAlt.fr}" lang="fr" class="${fr ? "is-current" : ""}">FR</a></div>`
+    : "";
+  const playLink = `<a href="https://zorg.artof.link" target="_blank" rel="noreferrer" class="btn-external btn-play" title="${t("Opens zorg.artof.link — needs a login", "Ouvre zorg.artof.link — connexion requise")}">${t("Play", "Jouer")} ↗</a>`;
+
+  const crumbs =
+    current === "home"
+      ? ""
+      : `<nav class="breadcrumb" aria-label="${t("Breadcrumb", "Fil d'Ariane")}"><a href="${prefix}index.html">${t("Home", "Accueil")}</a><span aria-hidden="true">›</span><a href="${prefix}index.html#${here.group.id}">${t(here.group.label, here.group.fr)}</a><span aria-hidden="true">›</span><span aria-current="page">${escapeHtml(title)}</span></nav>`;
+
+  const idx = SITE_PAGES.indexOf(here);
+  const prev = idx > 0 ? SITE_PAGES[idx - 1] : null;
+  const next = idx >= 0 && idx < SITE_PAGES.length - 1 ? SITE_PAGES[idx + 1] : null;
+  const pager = `<nav class="pager" aria-label="${t("Previous and next page", "Page précédente et suivante")}">${
+    prev ? `<a class="pager-prev" href="${hrefFor(prev)}"><span>← ${t("Previous", "Précédent")}</span><strong>${escapeHtml(t(prev.label, prev.frHref ? prev.fr : null))}</strong></a>` : "<span></span>"
+  }${next ? `<a class="pager-next" href="${hrefFor(next)}"><span>${t("Next", "Suivant")} →</span><strong>${escapeHtml(t(next.label, next.frHref ? next.fr : null))}</strong></a>` : ""}</nav>`;
+
+  return `<!DOCTYPE html>
+<html lang="${lang}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${title} — Zorg's Dungeon Knowledge</title>
+  <meta name="description" content="${escapeHtml(stripTags(summary || "Plain-English guide, formal rules and honesty ledger for Zorg's Dungeon Maker."))}">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="stylesheet" href="${prefix}style.css">
+  <script type="module">${MERMAID_SCRIPT}</script>
 </head>
-<body class="is-wide page-${current}">
-  <a class="skip-link" href="#content">${lang === "fr" ? "Aller au contenu" : "Skip to content"}</a>
-  <header>
-    <div class="brand">
-      <img class="brand-badge" src="/favicon.svg" width="36" height="36" alt="Zorg Knowledge">
-      <div>
-        <p class="eyebrow">Zorg's Dungeon Maker</p>
-        <p class="sub">Knowledge Base & Traceability Graph</p>
+<body class="is-wide page-${current}" data-prefix="${prefix}">
+  <a class="skip-link" href="#content">${t("Skip to content", "Aller au contenu")}</a>
+  <header class="site-header">
+    <a class="brand" href="${prefix}index.html">
+      <img class="brand-badge" src="/favicon.svg" width="32" height="32" alt="">
+      <span class="brand-text"><span class="eyebrow">Zorg's Dungeon Maker</span><span class="sub">${t("Knowledge — guide, rules &amp; status", "Connaissances — guide, règles et statut")}</span></span>
+    </a>
+    <div class="header-search">${search("top")}</div>
+    <div class="header-actions">${locale}${playLink}</div>
+    <details class="mobile-menu">
+      <summary><span class="menu-icon" aria-hidden="true">☰</span> ${t("Menu", "Menu")}</summary>
+      <div class="mobile-menu-panel">
+        ${search("menu")}
+        ${locale}
+        ${navList("site-nav")}
       </div>
-    </div>
-    <div class="header-tools">
-    <nav aria-label="Knowledge navigation">
-      ${navItems.map(item => `
-        <a href="${item.href}" class="${item.id === current ? "is-current" : ""}">
-          <span>${item.label}</span>
-        </a>
-      `).join("")}
-    </nav>
-    ${localeAlt ? `<div class="locale-switcher" role="group" aria-label="${lang === "fr" ? "Langue" : "Language"}"><a href="${localeAlt.en}" class="${lang === "en" ? "is-current" : ""}">EN</a><a href="${localeAlt.fr}" class="${lang === "fr" ? "is-current" : ""}">FR</a></div>` : ""}
-    <div class="external-links">
-      <a href="https://zorg.artof.link" target="_blank" class="btn-external">Play Maker ↗</a>
-      <a href="https://zorg.artof.link/grafana/" target="_blank" class="btn-external">Grafana ↗</a>
-      <a href="https://github.com/artofdream/zorg-dungeon" target="_blank" class="btn-external">GitHub ↗</a>
-    </div>
-    </div>
+    </details>
   </header>
-  <main id="content">
-    ${content}
-  </main>
+  <div class="layout">
+    <aside class="sidebar">${navList("site-nav")}</aside>
+    <main id="content">
+      ${crumbs}
+      ${body}
+      ${current === "home" ? "" : pager}
+    </main>
+  </div>
   <footer>
+    <p class="footer-links"><a href="https://zorg.artof.link" target="_blank" rel="noreferrer">${t("Play Maker", "Jouer")} ↗</a> ${t("(login required)", "(connexion requise)")} · <a href="https://zorg.artof.link/grafana/" target="_blank" rel="noreferrer">Grafana ↗</a> · <a href="https://github.com/artofdream/zorg-dungeon" target="_blank" rel="noreferrer">GitHub ↗</a></p>
     <p>Zorg's Dungeon Maker Knowledge Map · Built on the <a href="https://architecture.artof.link">Adaptive Experience Architecture (AEA)</a> framework.</p>
-    <p>All functional requirements (FR-xx) and non-functional requirements (NFR-xx) verified via honest, deterministic testing.</p>${footerExtra ? `
+    <p>${LEDGER_FOOTER.replace("__PREFIX__", prefix)}</p>${footerExtra ? `
     <p class="footer-credits">${footerExtra}</p>` : ""}
   </footer>
+  <script>${SITE_SCRIPT}</script>
 </body>
 </html>`;
 }
 
-// 1. Home Page
+// Search (lazy-loads search-index.json) + collapse the TOC on small screens.
+const SITE_SCRIPT = `
+(() => {
+  const prefix = document.body.dataset.prefix || "";
+  let index = null;
+  const load = async () => index || (index = await (await fetch(prefix + "search-index.json")).json());
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  for (const form of document.querySelectorAll("[data-search]")) {
+    const input = form.querySelector("input");
+    const out = form.querySelector(".search-results");
+    const run = async () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length < 2) { out.hidden = true; out.innerHTML = ""; return; }
+      let data;
+      try { data = await load(); } catch { out.innerHTML = "<li class=\\"search-empty\\">Search is unavailable offline.</li>"; out.hidden = false; return; }
+      const terms = q.split(/\\s+/);
+      const hits = [];
+      for (const e of data) {
+        const t = e.t.toLowerCase(), h = e.h.toLowerCase(), x = e.x.toLowerCase();
+        let s = 0, ok = true;
+        for (const w of terms) {
+          if (!(t.includes(w) || h.includes(w) || x.includes(w))) { ok = false; break; }
+          if (h === w || h.startsWith(w + " ")) s += 10;
+          if (h.includes(w)) s += 5;
+          if (t.includes(w)) s += 3;
+          if (x.includes(w)) s += 1;
+        }
+        if (ok) hits.push([s, e]);
+      }
+      hits.sort((a, b) => b[0] - a[0]);
+      out.innerHTML = hits.length
+        ? hits.slice(0, 12).map(([, e]) => '<li><a href="' + prefix + e.u + '"><strong>' + esc(e.h || e.t) + "</strong><span>" + esc(e.h ? e.t : "") + "</span></a></li>").join("")
+        : '<li class="search-empty">No results for “' + esc(q) + '”</li>';
+      out.hidden = false;
+    };
+    input.addEventListener("input", run);
+    input.addEventListener("keydown", (ev) => {
+      if (ev.key === "Escape") { input.value = ""; out.hidden = true; }
+      if (ev.key === "Enter") { const a = out.querySelector("a"); if (a) location.href = a.href; }
+    });
+    document.addEventListener("click", (ev) => { if (!form.contains(ev.target)) out.hidden = true; });
+  }
+  if (matchMedia("(max-width: 1023px)").matches) {
+    for (const d of document.querySelectorAll("details.toc")) d.removeAttribute("open");
+  }
+})();
+`;
+
+function writePage(relPath, opts) {
+  writeFileSync(join(distDir, relPath), pageShell({ ...opts, path: relPath }));
+}
+
+// 1. Home Page — landing: what this is, where to start, then the five groups.
+function homeCard(page, extra = "") {
+  return `  <a class="card card-link" href="${page.href}"${page.href.startsWith("http") ? ' target="_blank" rel="noreferrer"' : ""}>
+    <h3><span aria-hidden="true">${page.icon ?? ""}</span> ${escapeHtml(page.label)}</h3>
+    <p>${page.summary}</p>${extra}
+  </a>`;
+}
+const playMakerCard = {
+  href: "https://zorg.artof.link", icon: "▶️", label: "Play Maker ↗",
+  summary: "Play the game in your browser. Pick a level from the campaign (you can filter by difficulty), place its rooms, then press Start fight and watch the heroes try to reach Zorg. The game site asks for a login.",
+};
+const homeGroups = SITE_GROUPS.filter((g) => g.id !== "start")
+  .map((g) => {
+    const cards = g.pages.map((p) => {
+      if (p.id === "skills") {
+        return homeCard(p, `
+    <p class="card-note">GitLab #434 is the stable formal principle. Café App #214 and Knowledge #213 cite it. Documented until probed.</p>`);
+      }
+      if (p.frHref) {
+        return homeCard(p).replace("</a>", "") + `<span class="card-alt">Also in <span lang="fr">français</span> (EN/FR switch on the page)</span>\n  </a>`;
+      }
+      return homeCard(p);
+    });
+    if (g.id === "play") cards.push(homeCard(playMakerCard));
+    return `<section class="home-group" id="${g.id}" aria-labelledby="${g.id}-title">
+  <h2 id="${g.id}-title">${escapeHtml(g.label)}</h2>
+  <p class="group-intro">${g.intro}</p>
+  <div class="grid-cards">
+${cards.join("\n")}
+  </div>
+</section>`;
+  })
+  .join("\n");
+
 const homeContent = `
+<div class="home-hero">
 <h1>Zorg's Dungeon Maker</h1>
 <p class="lead">You place the rooms a level gives you. Scripted heroes then try to reach Zorg. This site is the plain-English guide, the formal rules, and the honesty ledger — not a claim that every rule is proven live.</p>
-
-<div class="grid-cards">
-  <div class="card">
-    <h3>🧒 Learn the rules</h3>
-    <p>Short sentences and pictures for a first-timer. Place rooms, start the fight, keep heroes off Zorg. Formal IDs stay in a grown-up note.</p>
-    <a href="learn.html">Learn the rules →</a>
-  </div>
-  <div class="card">
-    <h3>🧭 Guide</h3>
-    <p>How to play: pick Difficulty, place rooms, start the fight. Rooms, heroes, spells, and what is still unavailable — with diagrams. If English disagrees with the spec, the spec wins.</p>
-    <a href="guide.html">Open the guide →</a>
-  </div>
-  <div class="card">
-    <h3>🎬 How to play (videos)</h3>
-    <p>Two captioned video walkthroughs — the web Maker and the Godot version — with screenshots and the rule IDs behind each step.</p>
-    <a href="how-to-play.html">Watch how to play →</a>
-  </div>
-  <div class="card">
-    <h3>🚶 Journeys</h3>
-    <p>Five personas (kid, helper, campaign, practice, honesty) used as UX validation cases. Not new rules — the spec wins.</p>
-    <a href="journeys.html">Open persona journeys →</a>
-  </div>
-  <div class="card">
-    <h3>▶️ Play Maker</h3>
-    <p>Open the campaign on the live Maker. Filter authored levels by Difficulté, place the rooms, then run extermination.</p>
-    <a href="https://zorg.artof.link" target="_blank" rel="noreferrer">Play at zorg.artof.link ↗</a>
-  </div>
-  <div class="card">
-    <h3>📜 Spec</h3>
-    <p>The formal rulebook: FR-1–46 and NFR-1–10. This is the legal voice. A companion sentence never overrides it.</p>
-    <a href="spec.html">Read the game spec →</a>
-  </div>
-  <div class="card">
-    <h3>⚖️ Honesty</h3>
-    <p>One row per requirement. Only five status words. Simulated means a test exists — not a live probe. A page is not proof.</p>
-    <a href="honesty.html">Open the ledger →</a>
-  </div>
-
-  <div class="card">
-    <h3>Archify diagrams</h3>
-    <p><span class="badge badge-planned">Documented</span> same-origin maps under <code>/archify/</code> (knowledge workflow + runtime / Godot port) — readable aid, not Live. Sister pattern to Café Knowledge / ctos.</p>
-    <a href="archify/">Open /archify/ →</a>
-    <h3>Chronify timeline</h3>
-    <p><span class="badge badge-planned">Documented</span> same-origin evolution rail under <code>/chronify/</code> — dated aid, not Live. Sister to Archify / ctos.</p>
-    <a href="chronify/">Open /chronify/ →</a>
-  </div>
-  <div class="card">
-    <h3>🛡️ Findings</h3>
-    <p>Misses between docs and code (CF-NNN). The second time the same miss happens, CI or a test must change.</p>
-    <a href="findings.html">Read findings →</a>
-  </div>
-  <div class="card">
-    <h3>🏛️ Decisions</h3>
-    <p>Why the engine is UI-free TypeScript, why the Maker is 2D first, and how agents share memory on the default branch.</p>
-    <a href="adr.html">Read ADRs →</a>
-  </div>
-  <div class="card">
-    <h3>🏗️ Architecture</h3>
-    <p>Monorepo split: engine vs Maker vs this knowledge site. Agent rules live in one file.</p>
-    <a href="architecture.html">View architecture →</a>
-    <a href="learnings-godot.html">Godot port learnings →</a>
-  </div>
-  <div class="card">
-    <h3>📊 Observability</h3>
-    <p>Host metrics on Prometheus and Grafana. A green dashboard is not a game-rule probe.</p>
-    <a href="observability.html">Observability →</a>
-  </div>
-  <div class="card">
-    <h3>⚙️ AEA harness</h3>
-    <p>Shared memory, fail-closed honesty, no self-merge, and Keep Learning and Apply (AEA #434) — the same rules this repo uses.</p>
-    <a href="aea.html">Explore AEA →</a>
-  </div>
-  <div class="card">
-    <h3>🧰 Skills</h3>
-    <p>Umbrella: Keep Learning and Apply — historical pain → skill / matrix row / finding sensor. GitLab #434 is the stable formal principle. Café App #214 and Knowledge #213 cite it. Documented until probed. A map, not a ledger promotion.</p>
-    <a href="skills.html">Open the skill matrix →</a>
-  </div>
+<div class="start-actions">
+  <a class="btn-primary" href="how-to-play.html">🎬 Watch how to play</a>
+  <a class="btn-secondary" href="learn.html">🧒 Learn the rules</a>
+  <a class="btn-secondary" href="https://zorg.artof.link" target="_blank" rel="noreferrer">▶️ Play at zorg.artof.link ↗</a>
 </div>
+<p class="login-note">🔒 The game at zorg.artof.link asks for a login (username and password) before it opens. This knowledge site is open to everyone.</p>
+</div>
+
+<div class="start-paths" aria-label="Where to start">
+  <div class="start-path"><strong>New player?</strong> <a href="how-to-play.html">Video walkthroughs</a> → <a href="learn.html">Learn the rules</a> → <a href="guide.html">Player &amp; builder guide</a></div>
+  <div class="start-path"><strong>Checking a rule?</strong> <a href="spec.html">Game spec</a> is the legal voice; <a href="honesty.html">Honesty ledger</a> says what is tested.</div>
+  <div class="start-path"><strong>Working on the code?</strong> <a href="architecture.html">Architecture</a> → <a href="adr.html">Decisions</a> → <a href="journal.html">Dev journal</a></div>
+</div>
+
+${homeGroups}
 `;
 if (!homeContent.includes("skills.html")) {
   throw new Error("knowledge build: home page must link the skill matrix");
@@ -435,7 +733,7 @@ if (!homeContent.includes("skills.html")) {
 if (!homeContent.includes("#214") || !homeContent.includes("#213") || !homeContent.includes("Documented until probed")) {
   throw new Error("knowledge build: home Skills card must cite Café App #214 / Knowledge #213 as Documented until probed");
 }
-writeFileSync(join(distDir, "index.html"), pageShell({ title: "Home", current: "home", content: homeContent }));
+writePage("index.html", { title: "Home", current: "home", content: homeContent });
 
 // 1b. Player & builder guide (companion — GAME_SPEC remains the legal voice)
 const guideMd = readDoc("docs/PLAYER_GUIDE.md");
@@ -460,12 +758,12 @@ const guideHtml = markdownToHtml(guideMd);
 if (!guideHtml.includes('class="mermaid"')) {
   throw new Error("knowledge build: PLAYER_GUIDE.md produced no mermaid diagrams");
 }
-writeFileSync(join(distDir, "guide.html"), pageShell({
+writePage("guide.html", {
   title: "Player & builder guide",
   current: "guide",
   content: guideHtml,
   localeAlt: { en: "guide.html", fr: "fr/guide.html" },
-}));
+});
 
 // 1b1. How to play — video walkthroughs (companion — GAME_SPEC remains the legal voice)
 const howToMd = readDoc("docs/HOW_TO_PLAY.md");
@@ -511,12 +809,12 @@ for (const m of howToHtml.matchAll(/src="(media\/how-to-play\/[^"]+)"/g)) {
     throw new Error(`knowledge build: HOW_TO_PLAY.md references missing ${m[1]}`);
   }
 }
-writeFileSync(join(distDir, "how-to-play.html"), pageShell({
+writePage("how-to-play.html", {
   title: "How to play (videos)",
   current: "howto",
   content: howToHtml,
   footerExtra: "Video credits · Voice: Piper text-to-speech, en_GB cori (public domain) · Music: generated synth pad · Footage: this repo's own builds (CC0 game art).",
-}));
+});
 
 // 1b2. Kid-facing learn page (companion — GAME_SPEC remains the legal voice)
 const learnMd = readDoc("docs/LEARN.md");
@@ -546,12 +844,12 @@ if ((learnHtml.match(/class="mermaid"/g) || []).length < 3) {
 for (const [i, src] of extractMermaidFences(learnMd).entries()) {
   assertMermaidSafe(src, `LEARN.md mermaid #${i + 1}`);
 }
-writeFileSync(join(distDir, "learn.html"), pageShell({
+writePage("learn.html", {
   title: "Learn the rules",
   current: "learn",
   content: learnHtml,
   localeAlt: { en: "learn.html", fr: "fr/learn.html" },
-}));
+});
 
 // 1c. Persona journeys (UX validation — GAME_SPEC remains the legal voice)
 const journeysMd = readDoc("docs/PLAYER_JOURNEYS.md");
@@ -573,15 +871,12 @@ if (/C rooms? are now defined|Gunner duration is encoded|FR-4 gating is built/i.
   throw new Error("knowledge build: PLAYER_JOURNEYS.md must not invent C / Gunner duration / FR-4");
 }
 const journeysHtml = markdownToHtml(journeysMd);
-writeFileSync(
-  join(distDir, "journeys.html"),
-  pageShell({
+writePage("journeys.html", {
     title: "Persona journeys",
     current: "journeys",
     content: journeysHtml,
     localeAlt: { en: "journeys.html", fr: "fr/journeys.html" },
-  }),
-);
+});
 
 
 // 1d. French companions (ADR-0007 Phase B) — honesty/skills/spec stay EN (Phase C skipped)
@@ -605,18 +900,10 @@ function assertFrCompanion(md, label, { kidJargonSplit = null } = {}) {
 }
 
 function frInlineFix(html) {
-  // From fr/*.html, root companions and honesty need ../
-  return html
-    .replace(/href="honesty\.html/g, 'href="../honesty.html')
-    .replace(/href="spec\.html/g, 'href="../spec.html')
-    .replace(/href="findings\.html/g, 'href="../findings.html')
-    .replace(/href="guide\.html/g, 'href="guide.html')
-    .replace(/href="learn\.html/g, 'href="learn.html')
-    .replace(/href="journeys\.html/g, 'href="journeys.html')
-    .replace(/href="adr\.html/g, 'href="../adr.html')
-    .replace(/href="journal\.html/g, 'href="../journal.html')
-    .replace(/href="skills\.html/g, 'href="../skills.html')
-    .replace(/href="architecture\.html/g, 'href="../architecture.html');
+  // From fr/*.html, every root page needs ../ except the FR twins (guide, learn, journeys).
+  return html.replace(/href="(?!https?:|#|\.\.\/|\/)([^"]+?\.html)(#[^"]*)?"/g, (m, page, hash = "") =>
+    ["guide.html", "learn.html", "journeys.html"].includes(page) ? m : `href="../${page}${hash}"`,
+  );
 }
 
 const frGuideMd = readDoc("docs/fr/PLAYER_GUIDE.md");
@@ -630,16 +917,13 @@ if (!/generateLevel|donjon d'entraînement|practice dungeon/i.test(frGuideMd)) {
   throw new Error("knowledge build: docs/fr/PLAYER_GUIDE.md must mention the generator / practice dungeon");
 }
 const frGuideHtml = frInlineFix(markdownToHtml(frGuideMd));
-writeFileSync(
-  join(frDist, "guide.html"),
-  pageShell({
+writePage("fr/guide.html", {
     title: "Guide du joueur",
     current: "guide",
     content: frGuideHtml,
     lang: "fr",
     localeAlt: { en: "../guide.html", fr: "guide.html" },
-  }),
-);
+});
 
 const frLearnMd = readDoc("docs/fr/LEARN.md");
 assertFrCompanion(frLearnMd, "docs/fr/LEARN.md", { kidJargonSplit: "## Notes pour les grands" });
@@ -653,16 +937,13 @@ const frLearnHtml = frInlineFix(markdownToHtml(frLearnMd));
 for (const [i, src] of extractMermaidFences(frLearnMd).entries()) {
   assertMermaidSafe(src, `docs/fr/LEARN.md mermaid #${i + 1}`);
 }
-writeFileSync(
-  join(frDist, "learn.html"),
-  pageShell({
+writePage("fr/learn.html", {
     title: "Apprendre les règles",
     current: "learn",
     content: frLearnHtml,
     lang: "fr",
     localeAlt: { en: "../learn.html", fr: "learn.html" },
-  }),
-);
+});
 
 const frJourneysMd = readDoc("docs/fr/PLAYER_JOURNEYS.md");
 assertFrCompanion(frJourneysMd, "docs/fr/PLAYER_JOURNEYS.md");
@@ -675,16 +956,13 @@ for (const id of ["J-KID", "J-HELPER", "J-CAMPAIGN", "J-PRACTICE", "J-HONESTY"])
   }
 }
 const frJourneysHtml = frInlineFix(markdownToHtml(frJourneysMd));
-writeFileSync(
-  join(frDist, "journeys.html"),
-  pageShell({
+writePage("fr/journeys.html", {
     title: "Parcours personas",
     current: "journeys",
     content: frJourneysHtml,
     lang: "fr",
     localeAlt: { en: "../journeys.html", fr: "journeys.html" },
-  }),
-);
+});
 
 // 2. Spec Page — companion banner only; GAME_SPEC.md body is not rewritten
 const specBanner = `
@@ -698,35 +976,39 @@ const specHtml = specBanner + markdownToHtml(specMd);
 if (!specHtml.includes("spec-companion-banner") || !specHtml.includes("guide.html")) {
   throw new Error("knowledge build: spec.html must inject the companion banner (do not rewrite GAME_SPEC.md)");
 }
-writeFileSync(join(distDir, "spec.html"), pageShell({ title: "Rules & Specification", current: "spec", content: specHtml }));
+writePage("spec.html", { title: "Rules & Specification", current: "spec", content: specHtml });
 
 // 3. Honesty Ledger Page
 const ledgerMd = readDoc("docs/STATUS_LEDGER.md");
-writeFileSync(join(distDir, "honesty.html"), pageShell({ title: "Honesty Ledger", current: "honesty", content: markdownToHtml(ledgerMd) }));
+writePage("honesty.html", { title: "Honesty Ledger", current: "honesty", content: markdownToHtml(ledgerMd) });
 
 // 4. Findings Page
 const findingsMd = readDoc("docs/FINDINGS.md");
-writeFileSync(join(distDir, "findings.html"), pageShell({ title: "Findings Ledger", current: "findings", content: markdownToHtml(findingsMd) }));
+writePage("findings.html", { title: "Findings Ledger", current: "findings", content: markdownToHtml(findingsMd) });
 
 // 5. ADR Page
 const adrDir = join(repoRoot, "docs/adr");
-let adrCombined = "# Architecture Decision Records (ADR)\n\n";
+const adrSections = [];
 for (const file of readdirSync(adrDir).sort()) {
   if (file.endsWith(".md") && file !== "TEMPLATE.md") {
-    adrCombined += readDoc(join("docs/adr", file)) + "\n\n---\n\n";
+    adrSections.push(`<section class="doc-section" id="${file.replace(/\.md$/, "")}">${markdownToHtml(readDoc(join("docs/adr", file)))}</section>`);
   }
 }
-writeFileSync(join(distDir, "adr.html"), pageShell({ title: "Architecture Decisions", current: "adr", content: markdownToHtml(adrCombined) }));
+writePage("adr.html", { title: "Architecture Decisions", current: "adr", content: markdownToHtml("# Architecture Decision Records (ADR)") + adrSections.join("\n<hr>\n") });
 
 // 6. Journal Page
 const journalDir = join(repoRoot, "docs/journal");
-let journalCombined = "# Development Journal (Second Brain)\n\n";
+const journalSections = [];
 for (const file of readdirSync(journalDir).sort().reverse()) {
   if (file.endsWith(".md") && file !== "README.md") {
-    journalCombined += readDoc(join("docs/journal", file)) + "\n\n---\n\n";
+    const day = file.replace(/\.md$/, "");
+    let dayMd = readDoc(join("docs/journal", file));
+    // Entries without their own "# date" title get one so the page TOC lists every day.
+    if (!/^\s*# /.test(dayMd)) dayMd = `# ${day}\n\n${dayMd}`;
+    journalSections.push(`<section class="doc-section" id="${day}">${markdownToHtml(dayMd)}</section>`);
   }
 }
-writeFileSync(join(distDir, "journal.html"), pageShell({ title: "Dev Journal", current: "journal", content: markdownToHtml(journalCombined) }));
+writePage("journal.html", { title: "Dev Journal", current: "journal", content: markdownToHtml("# Development Journal (Second Brain)") + journalSections.join("\n<hr>\n") });
 
 // 7. Architecture Page — visual split first; AGENTS.md body is not rewritten
 const architectureOverviewMd = `
@@ -754,7 +1036,7 @@ const architectureHtml = markdownToHtml(architectureOverviewMd) + markdownToHtml
 if (!architectureHtml.includes('class="mermaid"')) {
   throw new Error("knowledge build: architecture page produced no mermaid diagram");
 }
-writeFileSync(join(distDir, "architecture.html"), pageShell({ title: "Architecture & Agent Framework", current: "architecture", content: architectureHtml }));
+writePage("architecture.html", { title: "Architecture & Agent Framework", current: "architecture", content: architectureHtml });
 
 // 7b. Skill matrix — dedicated page so the retrospective stays findable
 const skillsMd = readDoc("docs/SKILL_MATRIX.md");
@@ -940,14 +1222,21 @@ if (!skillsHtml.includes('class="mermaid"')) {
 if (!skillsHtml.includes("<table>")) {
   throw new Error("knowledge build: SKILL_MATRIX.md produced no matrix table");
 }
-writeFileSync(join(distDir, "skills.html"), pageShell({ title: "Skill matrix", current: "skills", content: skillsHtml }));
+writePage("skills.html", { title: "Skill matrix", current: "skills", content: skillsHtml });
 
 // 7c. Godot port learnings (plain English; ADR-0008 stays the decision record)
 const godotLearnMd = readDoc("docs/LEARNINGS-godot.md");
 if (!godotLearnMd.includes("0008-godot-port-milestone-1") || !godotLearnMd.includes("engine-parity-goldens") || !godotLearnMd.includes("adb-phone-test")) {
   throw new Error("knowledge build: LEARNINGS-godot.md must cite ADR-0008 and both Godot repo skills");
 }
-writeFileSync(join(distDir, "learnings-godot.html"), pageShell({ title: "Godot port learnings", current: "architecture", content: markdownToHtml(godotLearnMd) }));
+writePage("learnings-godot.html", { title: "Godot port learnings", current: "learnings-godot", content: markdownToHtml(godotLearnMd) });
+
+// 7d. Godot level-screen split plan (linked from the journal and Godot learnings)
+const godotSplitMd = readDoc("docs/godot-level-split.md");
+if (!godotSplitMd.trim()) {
+  throw new Error("knowledge build: missing docs/godot-level-split.md");
+}
+writePage("godot-level-split.html", { title: "Godot level screen split", current: "godot-split", content: markdownToHtml(godotSplitMd) });
 
 // 8. Observability Page
 const obsContent = `
@@ -990,7 +1279,7 @@ const obsContent = `
                                └───────────────┘
 </code></pre>
 `;
-writeFileSync(join(distDir, "observability.html"), pageShell({ title: "Observability", current: "observability", content: obsContent }));
+writePage("observability.html", { title: "Observability", current: "observability", content: obsContent });
 
 // 9. AEA Harness Page
 const aeaContent = `
@@ -1134,7 +1423,7 @@ if (
 if (!aeaContent.includes("merge_requests/512") || !aeaContent.includes("merge_requests/513")) {
   throw new Error("knowledge build: AEA page must cite AEA !512 and !513");
 }
-writeFileSync(join(distDir, "aea.html"), pageShell({ title: "AEA Harness", current: "aea", content: aeaContent }));
+writePage("aea.html", { title: "AEA Harness", current: "aea", content: aeaContent });
 
 // 10. CNAME for GitHub Pages
 writeFileSync(join(distDir, "CNAME"), "knowledge.zorg.artof.link\n");
@@ -1246,6 +1535,40 @@ if (existsSync(chronifySrc)) {
   if (!existsSync(join(chronifyDist, "zorg-evolution-rail.svg"))) {
     throw new Error("knowledge build: missing chronify rail SVG");
   }
+}
+
+// Search index: one entry per page section (h1–h3) plus one per spec requirement.
+{
+  const entries = [];
+  for (const doc of SEARCH_DOCS) {
+    const label = doc.lang === "fr" ? `${doc.title} (FR)` : doc.title;
+    const parts = doc.html.split(/(?=<h[1-3] id=")/);
+    for (const part of parts) {
+      const hm = part.match(/^<h([1-3]) id="([^"]+)">([\s\S]*?)<\/h\1>/);
+      const heading = hm ? stripTags(hm[3].replace(/<a class="heading-anchor"[\s\S]*?<\/a>/, "")) : "";
+      const text = stripTags(hm ? part.slice(hm[0].length) : part).slice(0, 700);
+      if (!heading && !text) continue;
+      entries.push({ u: hm ? `${doc.path}#${hm[2]}` : doc.path, t: label, h: heading === doc.title ? "" : heading, x: text });
+    }
+    if (doc.path === "spec.html") {
+      for (const m of doc.html.matchAll(/<li id="(n?fr-\d+)">([\s\S]*?)<\/li>/g)) {
+        entries.push({ u: `spec.html#${m[1]}`, t: label, h: m[1].toUpperCase(), x: stripTags(m[2]).slice(0, 400) });
+      }
+    }
+  }
+  writeFileSync(join(distDir, "search-index.json"), JSON.stringify(entries));
+  if (entries.length < 50) throw new Error("knowledge build: search index looks empty");
+}
+
+// Internal links and anchors must resolve (FR/NFR badges land on their ledger row).
+{
+  const { checkLinks } = await import("./check-links.mjs");
+  const report = checkLinks(distDir);
+  if (report.broken.length || report.missingAnchors.length) {
+    for (const b of [...report.broken, ...report.missingAnchors].slice(0, 40)) console.error(`  ${b}`);
+    throw new Error(`knowledge build: ${report.broken.length} broken links, ${report.missingAnchors.length} missing anchors`);
+  }
+  console.log(`✓ links: ${report.pages} pages, ${report.links} internal links, 0 broken, 0 missing anchors`);
 }
 
 console.log("✓ Knowledge website built successfully in apps/knowledge/dist/");
