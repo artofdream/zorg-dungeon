@@ -1,5 +1,7 @@
 # zorg-dungeon
 
+**One-page overview:** [Zorg's Dungeon Maker, on one page](docs/one-pager.md)
+
 Zorg's Dungeon Maker — a two-phase dungeon-building/hero-simulation puzzle
 game. Build a dungeon, then watch scripted heroes try to kill you through it.
 
