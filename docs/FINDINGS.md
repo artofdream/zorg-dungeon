@@ -309,6 +309,11 @@ glide, yaw continues from the current angle, the timer keeps its
 overshoot, and a turn's moves fit inside one Play step. No engine rule
 changed. Recurrence 1. The smoke test now checks each of these.
 
+Follow-up (2027-01-02): Bugbot noted on #138 itself that the 0.015 s
+per-cell minimum still let long slides exceed the Play budget. This
+leftover, rather than a new recurrence, was fixed in
+[#156](https://github.com/artofdream/zorg-dungeon/pull/156), which removed
+the minimum and added smoke checks for 10 to 40 cells. See [[2027-01-02]].
 
 ## CF-015: Godot froze for one frame on first drop, Play, spawn and death
 - Status: Resolved
@@ -426,3 +431,16 @@ the engine doesn't have (FR-15 portal history, FR-16/17 gold and toll,
 FR-35 Teleport), or the transcription is off. No rule or level data
 changed. The game still ships 5.5, and Show a solution keeps saying "No
 stored solution yet".
+
+## CF-020: Refused tap did not flash the room's Godot tray slot
+- Status: Resolved
+- Recurrence: 1
+- Linked: [PR #138](https://github.com/artofdream/zorg-dungeon/pull/138), [PR #156](https://github.com/artofdream/zorg-dungeon/pull/156)
+- Sensor added: apps/godot/tests/level_smoke_test.gd
+
+The description of #138 said a refused drop or tap flashes the room's tray slot. Bugbot
+reported that `on_board_press` in `apps/godot/scripts/board_build.gd`
+called `reject` with `from_tray` false, so only refused drops from the
+tray flashed. #156 passes true; the room stays selected. The
+`_board_ux` smoke test checks both the flash and the selection. No rule
+changed. See [[2027-01-02]].
