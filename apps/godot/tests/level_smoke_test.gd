@@ -2017,7 +2017,7 @@ func _help_panel_checks(engine: Node) -> void:
 	level.open_help_panel()
 	await process_frame
 	lines = hp.shown_lines()
-	_check(String(lines[0]).begins_with("Next, place E(poison) 1 slot right of A"), "after placing A, Next pick suggests E(poison) beside it (%s)" % str(lines[0]))
+	_check(String(lines[0]).begins_with("Next, place E(poison) 1 slot toward +x from A"), "after placing A, Next pick suggests E(poison) beside it (%s)" % str(lines[0]))
 	hp.show_tab("solution")
 	lines = hp.shown_lines()
 	_check(lines.size() == 16 and String(lines[0]).begins_with("Step 1 of 8"), "Full solution lists all 8 steps with their rules (%d lines)" % lines.size())
