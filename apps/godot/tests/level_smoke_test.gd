@@ -1792,8 +1792,12 @@ func _board_ux(engine: Node) -> void:
 	_check(not level.ghost.visible, "refused drop: the ghost hides after the shake")
 	# Tap-to-place on a refused spot gets the same cue.
 	level.selected = "Z:0"
+	var tap_btn: Button = level.board_build.slot_button("Z:0")
+	tap_btn.self_modulate = Color.WHITE
 	level.board_build.on_board_press(occupied)
 	_check(not level.placed.has("Z:0") and rejected.size() == 3 and level.toast.visible, "tap on a refused spot: same cue, nothing placed")
+	_check(not level.board_build.slot_button("Z:0").self_modulate.is_equal_approx(Color.WHITE) and level.selected == "Z:0",
+		"tap on a refused spot: the tray slot flashes and the room stays selected")
 	level.selected = ""
 	# Moving a placed room off the board snaps it back to its slot.
 	level._place("Z:0", Vector2i(1, 0))
@@ -1893,9 +1897,16 @@ func _fluidity_checks() -> void:
 	hs.move_budget = ZorgRunPlayback.STEP_SECONDS * 0.8
 	var nine: float = hs.move_seconds(9) * 9.0
 	var one: float = hs.move_seconds(1)
+	var longer_fit := true
+	for n in [10, 13, 20, 40]:
+		var total: float = hs.move_seconds(n) * float(n)
+		if total <= 0.0 or total > ZorgRunPlayback.STEP_SECONDS * 0.8 + 0.000001:
+			longer_fit = false
 	hs.move_budget = INF
 	_check(nine <= ZorgRunPlayback.STEP_SECONDS and is_equal_approx(one, hs.STEP_MOVE_SECONDS) and is_equal_approx(hs.move_seconds(9), hs.STEP_MOVE_SECONDS),
 		"fluidity: a 9-cell slide takes %.2f s in Play (step %.2f s); by hand each cell stays %.2f s" % [nine, ZorgRunPlayback.STEP_SECONDS, hs.STEP_MOVE_SECONDS])
+	_check(longer_fit and is_equal_approx(hs.move_seconds(13), hs.STEP_MOVE_SECONDS),
+		"fluidity: slides of 10 to 40 cells fit inside one Play step; by hand each cell keeps its full time")
 	var c: ZorgLevelCamera = level.cam
 	# A free yaw drag during a 90° turn continues from the current angle
 	# (it used to jump to the turn's destination first).
