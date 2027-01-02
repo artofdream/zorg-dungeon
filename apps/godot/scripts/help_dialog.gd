@@ -7,6 +7,10 @@ extends Control
 signal closed
 ## FR-47: the player confirmed "Show a solution" (second tap).
 signal solution_requested
+## Help panel, layer 1 (proposed FR-48): open the level help panel.
+signal help_panel_requested
+
+var help_panel_button: Button
 
 var scroll: ScrollContainer
 var legend: VBoxContainer
@@ -75,6 +79,15 @@ func _init() -> void:
 	solution_button.custom_minimum_size = Vector2(120, ZorgHud.TARGET)
 	solution_button.pressed.connect(_on_solution_pressed)
 	row.add_child(solution_button)
+	help_panel_button = Button.new()
+	help_panel_button.name = "LevelHelp"
+	help_panel_button.text = "Level help"
+	help_panel_button.custom_minimum_size = Vector2(120, ZorgHud.TARGET)
+	help_panel_button.pressed.connect(func() -> void:
+		close_dialog()
+		help_panel_requested.emit())
+	row.add_child(help_panel_button)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	var close := Button.new()
 	close.text = "Close"
 	close.custom_minimum_size = Vector2(64, ZorgHud.TARGET)
