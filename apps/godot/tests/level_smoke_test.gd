@@ -1033,6 +1033,7 @@ func _initialize() -> void:
 	_fluidity_checks()
 	await _hitch_checks(engine)
 	await _solution_checks(engine)
+	await _help_panel_checks(engine)
 
 	# Rotate and let the camera settle.
 	level._rotate(90.0)
@@ -1985,3 +1986,175 @@ func _hitch_checks(engine: Node) -> void:
 	level.playback.set_playing(false)
 	level._on_reset()
 
+
+## Help panel, layer 1 (proposed FR-48): ? -> Level help opens the panel;
+## its four tabs show the engine's lines with rule IDs; 5.5 / 5.8 say there
+## is no stored solution; every button is at least 48 units tall and the
+## panel stays inside the window, also at a 375-wide portrait size.
+func _help_panel_checks(engine: Node) -> void:
+	var idx := {}
+	for i in engine.levels.size():
+		idx[String(engine.levels[i]["id"])] = i
+	level._open_level(idx["deluxe-4.3"])
+	await process_frame
+	level.open_help()
+	await process_frame
+	_check(level.help_dlg.help_panel_button != null and level.help_dlg.help_panel_button.is_visible_in_tree(), "? offers Level help")
+	level.help_dlg.help_panel_button.pressed.emit()
+	await process_frame
+	var hp: ZorgHelpPanel = level.help_panel
+	_check(hp.visible and not level.help_dlg.visible, "Level help closes ? and opens the help panel")
+	_check(hp.current == "next", "the help panel opens on Next pick")
+	var lines: Array = hp.shown_lines()
+	_check(lines.size() >= 2 and String(lines[0]).begins_with("Next, place A"), "Next pick suggests the first solution room (%s)" % str(lines))
+	_check(lines.has("Rules: FR-5 FR-6 FR-11"), "Next pick cites its rules (%s)" % str(lines))
+	# Place the first suggested room where the engine says, then ask again.
+	var data: Dictionary = level.help_panel_data()
+	var np: Dictionary = data["nextPick"]
+	level._place(String(np["roomId"]), Vector2i(int(np["x"]), int(np["y"])))
+	await process_frame
+	hp.close_panel()
+	level.open_help_panel()
+	await process_frame
+	lines = hp.shown_lines()
+	_check(String(lines[0]).begins_with("Next, place E(poison) 1 slot right of A"), "after placing A, Next pick suggests E(poison) beside it (%s)" % str(lines[0]))
+	hp.show_tab("solution")
+	lines = hp.shown_lines()
+	_check(lines.size() == 16 and String(lines[0]).begins_with("Step 1 of 8"), "Full solution lists all 8 steps with their rules (%d lines)" % lines.size())
+	hp.show_tab("log")
+	lines = hp.shown_lines()
+	_check(String(lines[0]).begins_with("No run yet"), "So far says there is no run yet while building (%s)" % str(lines[0]))
+	hp.show_tab("compare")
+	lines = hp.shown_lines()
+	_check(String(lines[0]).begins_with("0 of 4 rooms") or String(lines[0]).contains("of 4 rooms"), "Compare counts rooms placed as in the solution (%s)" % str(lines[0]))
+	for key in hp.tab_buttons:
+		var b: Button = hp.tab_buttons[key]
+		_check(b.size.y >= 48.0 and b.size.x >= 48.0, "help panel tab %s is at least 48 units (%s)" % [key, str(b.size)])
+	_check(hp.close_button.size.y >= 48.0, "help panel Close is at least 48 units tall")
+	var pr: Rect2 = hp.panel_box.get_global_rect()
+	var vr: Rect2 = root.get_viewport().get_visible_rect()
+	_check(vr.encloses(pr), "the help panel fits the window (%s in %s)" % [str(pr), str(vr)])
+	level.back_pressed()
+	_check(not hp.visible, "Back / Esc closes the help panel")
+
+	# Run the stored solution's layout without its casts: the run is lost,
+	# and Compare says which casts were missed.
+	var sp: ZorgSolutionPlayer = level.solution
+	var sol: Dictionary = sp.levels["deluxe-4.3"]
+	level._open_level(idx["deluxe-4.3"])
+	await process_frame
+	for p in sol["placements"]:
+		level._place(String(p["id"]), Vector2i(int(p["x"]), int(p["y"])))
+	level._on_play(true)
+	var guard := 0
+	while not level.engine.over() and guard < 500:
+		level._advance()
+		guard += 1
+		await process_frame
+	for f in 3:
+		await process_frame
+	level.open_help_panel()
+	await process_frame
+	hp.show_tab("log")
+	lines = hp.shown_lines()
+	_check(String(lines[0]).begins_with("Step 1: The Warrior spawns in A"), "So far starts with the spawn (%s)" % str(lines[0]))
+	_check(String(lines[lines.size() - 2]).begins_with("Result:"), "So far ends with the result (%s)" % str(lines))
+	hp.show_tab("compare")
+	lines = hp.shown_lines()
+	_check(String(lines[0]).contains("matches the stored solution"), "Compare: the layout matches (%s)" % str(lines[0]))
+	_check(lines.any(func(t): return String(t).begins_with("Cast 1: the solution casts Teleport(2) after step 9")), "Compare: names the missed cast (%s)" % str(lines))
+	hp.close_panel()
+
+	for id in ["deluxe-5.5", "deluxe-5.8"]:
+		level._open_level(idx[id])
+		await process_frame
+		level.open_help_panel()
+		await process_frame
+		for tab in ["next", "solution", "compare"]:
+			hp.show_tab(tab)
+			lines = hp.shown_lines()
+			_check(String(lines[0]).contains("No stored solution yet"), "%s %s: says there is no stored solution yet (%s)" % [id, tab, str(lines[0])])
+		hp.close_panel()
+
+	var shot := ""
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--help-shot="):
+			shot = a.substr(12)
+	if shot != "":
+		await _help_panel_shots(engine, shot)
+
+func _help_shot_level(engine: Node, id: String) -> void:
+	for i in engine.levels.size():
+		if String(engine.levels[i]["id"]) == id:
+			level._open_level(i)
+	await process_frame
+
+func _save_shot(path: String) -> void:
+	for f in 8:
+		await process_frame
+	root.get_viewport().get_texture().get_image().save_png(path)
+	print("help shot: ", path)
+
+func _help_panel_shots(engine: Node, dir: String) -> void:
+	var win := root
+	var hp: ZorgHelpPanel = level.help_panel
+	win.size = Vector2i(1280, 720)
+	await _help_shot_level(engine, "deluxe-4.3")
+	var sp: ZorgSolutionPlayer = level.solution
+	var sol: Dictionary = sp.levels["deluxe-4.3"]
+	var order: Array = []
+	for st in sol["steps"]:
+		if String(st["kind"]) == "place":
+			order.append(st)
+	level._place(String(order[0]["roomId"]), Vector2i(int(order[0]["x"]), int(order[0]["y"])))
+	level.open_help()
+	await _save_shot(dir + "/help-dialog-level-help-1280.png")
+	level.help_dlg.help_panel_button.pressed.emit()
+	await _save_shot(dir + "/help-next-pick-1280.png")
+	hp.show_tab("solution")
+	await _save_shot(dir + "/help-full-solution-1280.png")
+	hp.close_panel()
+
+	# A lost run on the solution layout (no casts): So far and Compare.
+	await _help_shot_level(engine, "deluxe-4.3")
+	for p in sol["placements"]:
+		level._place(String(p["id"]), Vector2i(int(p["x"]), int(p["y"])))
+	level._on_play(true)
+	var guard := 0
+	while not level.engine.over() and guard < 500:
+		level._advance()
+		guard += 1
+		await process_frame
+	level.open_help_panel()
+	hp.show_tab("log")
+	await _save_shot(dir + "/help-run-log-1280.png")
+	hp.show_tab("compare")
+	await _save_shot(dir + "/help-compare-1280.png")
+	hp.close_panel()
+
+	# 375-wide portrait, phone-like.
+	win.size = Vector2i(375, 812)
+	await _help_shot_level(engine, "deluxe-4.3")
+	level._place(String(order[0]["roomId"]), Vector2i(int(order[0]["x"]), int(order[0]["y"])))
+	level.open_help()
+	await _save_shot(dir + "/help-dialog-375.png")
+	level.help_dlg.help_panel_button.pressed.emit()
+	await _save_shot(dir + "/help-next-pick-375.png")
+	var pr: Rect2 = hp.panel_box.get_global_rect()
+	var vr: Rect2 = root.get_viewport().get_visible_rect()
+	_check(vr.grow(1.0).encloses(pr), "375 wide: the help panel fits (%s in %s)" % [str(pr), str(vr)])
+	_check(hp.current == "next", "the help panel opens on Next pick again (%s)" % hp.current)
+	for key in hp.tab_buttons:
+		var b: Button = hp.tab_buttons[key]
+		_check(b.size.y >= 48.0, "375 wide: tab %s is at least 48 units tall (%s)" % [key, str(b.size)])
+	hp.show_tab("compare")
+	await _save_shot(dir + "/help-compare-375.png")
+	hp.close_panel()
+
+	# Phone landscape.
+	win.size = Vector2i(2340, 1080)
+	await _help_shot_level(engine, "deluxe-5.5")
+	level.open_help_panel()
+	await _save_shot(dir + "/help-5-5-no-solution-2340x1080.png")
+	hp.close_panel()
+	win.size = Vector2i(1280, 720)

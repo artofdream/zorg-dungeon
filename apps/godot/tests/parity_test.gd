@@ -22,7 +22,31 @@ func _init() -> void:
 	var tick_fail := _check_ticks()
 	var gold_fail := _check_gold_portals()
 	var sol_fail := _check_solutions()
-	quit(1 if failures > 0 or tick_fail > 0 or gold_fail > 0 or sol_fail > 0 else 0)
+	var help_fail := _check_help_panel()
+	quit(1 if failures > 0 or tick_fail > 0 or gold_fail > 0 or sol_fail > 0 or help_fail > 0 else 0)
+
+## Help panel, layer 1 (proposed FR-48): the GDScript port
+## (scripts/help_panel_engine.gd) must give exactly the TS engine's panel
+## (packages/engine/src/help-panel.ts) for every recorded case.
+func _check_help_panel() -> int:
+	var data := _read("res://tests/golden/help-panel.json")
+	var solutions: Dictionary = _read("res://levels/solutions.json")["levels"]
+	var files := {}
+	for entry in _read(INDEX_PATH)["levels"]:
+		files[String(entry["id"])] = entry["file"]
+	var bad := 0
+	var cases: Array = data["cases"]
+	for c in cases:
+		var id := String(c["levelId"])
+		var loaded := ZorgEngine.load_level(_read(files[id]))
+		var hp := ZorgHelpPanelEngine.new(loaded)
+		var got: Dictionary = hp.panel(id, solutions.get(id, {}), c["input"])
+		if _eq(got, c["expect"]):
+			continue
+		bad += 1
+		printerr("FAIL help panel ", id, " ", c["name"], ": got ", JSON.stringify(got), " want ", JSON.stringify(c["expect"]))
+	print("help panel: %d/%d cases match the TS engine" % [cases.size() - bad, cases.size()])
+	return bad
 
 ## FR-47: every stored solution Show a solution plays (levels/solutions.json)
 ## is the golden "stored-solution" case of its level, and ZorgEngine replays

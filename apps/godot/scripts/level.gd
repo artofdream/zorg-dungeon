@@ -150,6 +150,7 @@ var next_btn: Button
 var help_dlg: ZorgHelpDialog
 var solution: ZorgSolutionPlayer            # FR-47 Show a solution (stored engine solution)
 var solution_guide: ZorgSolutionGuide      # its caption plate, in the HUD text column
+var help_panel: ZorgHelpPanel              # help panel, layer 1 (proposed FR-48)
 var replay_fit_area := Rect2()               # FR-47: free area the replay board was last framed in (empty when not replaying)
 var _replay_frame_key := ""                  # FR-47: guide size + framing state, to refit when the caption changes
 var help_box: VBoxContainer
@@ -638,6 +639,9 @@ func _build_dialogs() -> void:
 	ui_root.add_child(help_dlg)
 	help_box = help_dlg.legend
 	help_dlg.solution_requested.connect(show_solution)
+	help_panel = ZorgHelpPanel.new()
+	ui_root.add_child(help_panel)
+	help_dlg.help_panel_requested.connect(open_help_panel)
 	quit_dlg = preload("res://scenes/quit_dialog.tscn").instantiate() as ZorgQuitDialog
 	ui_root.add_child(quit_dlg)
 	quit_stay = quit_dlg.stay_button
@@ -655,6 +659,30 @@ func close_help() -> void:
 
 ## FR-47: replay the engine's stored solution for this level (or say there
 ## is none yet). The solution player only presents it (NFR-1).
+## Help panel, layer 1 (proposed FR-48): next pick, full solution, run log
+## and compare with the solution, all computed by the engine port
+## (ZorgHelpPanelEngine, checked against the TS engine by parity_test).
+func help_panel_data() -> Dictionary:
+	var id := String(engine.levels[level_index]["id"])
+	var placements: Array = []
+	for pid in placed:
+		placements.append({"id": pid, "x": placed[pid].x, "y": placed[pid].y})
+	var input := {"placements": placements}
+	if not recording.is_empty():
+		input["running"] = true
+		input["turns"] = recording.get("turns", [])
+		input["outcome"] = String(engine.state.get("outcome", "in_progress")) if not engine.state.is_empty() else "in_progress"
+		if engine.over():
+			input["scoreOutcome"] = String(engine.score()["outcome"])
+	var hp := ZorgHelpPanelEngine.new(engine.loaded)
+	return hp.panel(id, solution.levels.get(id, {}), input)
+
+func open_help_panel() -> void:
+	hint.dismiss()
+	level_picker.set_open(false)
+	var caption := "Level " + String(engine.levels[level_index]["id"]).replace("deluxe-", "")
+	help_panel.open(ui_root.size, help_panel_data(), caption)
+
 func show_solution() -> void:
 	solution.start(String(engine.levels[level_index]["id"]))
 
@@ -700,6 +728,8 @@ func back_pressed() -> void:
 		quit_dlg.close()
 	elif help_dlg.visible:
 		close_help()
+	elif help_panel != null and help_panel.visible:
+		help_panel.close_panel()
 	elif level_picker.is_open():
 		level_picker.close_panel()
 	elif selected != "" or kb_active:
@@ -710,7 +740,7 @@ func back_pressed() -> void:
 		_show_quit()
 
 func popup_open() -> bool:
-	return quit_dlg.visible or help_dlg.visible or level_picker.is_open()
+	return quit_dlg.visible or help_dlg.visible or level_picker.is_open() or (help_panel != null and help_panel.visible)
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_GO_BACK_REQUEST and quit_dlg != null:

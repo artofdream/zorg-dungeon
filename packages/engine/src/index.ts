@@ -23,3 +23,4 @@ export * from "./solvability.js";
 export * from "./spells.js";
 export * from "./tiles.js";
 export * from "./weights.js";
+export * from "./help-panel.js";
