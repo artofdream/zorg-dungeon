@@ -189,6 +189,12 @@ To ensure clean collaboration between different agents:
 - **Dev journal handoffs:** Use `docs/journal/YYYY-MM-DD.md` to summarize
   shipped changes, active investigations, and pending decisions for the next
   agent.
+- **Explain every fix and build (user rule, 2027-01-02):** Every fix or
+  build records, in the same PR, how and why it was solved: the symptom or
+  goal, the root cause, the change, the tests that guard it, how to rerun
+  the checks, and problems hit along the way. Include diagrams and/or
+  visuals whenever possible, citing formal requirement or finding IDs. See
+  `docs/journal/README.md`.
 - **Cross-platform hygiene:** Line endings are normalized to LF via
   `.gitattributes` across Windows, macOS, and Linux/container environments.
 See `docs/adr/0003-multi-agent-collaboration.md` for the full rationale.
