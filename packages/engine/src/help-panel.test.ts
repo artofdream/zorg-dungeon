@@ -75,7 +75,7 @@ describe("help panel layer 1", () => {
     const h = helpPanel(level, sol, { placements: [a] });
     expect(h.nextPick.kind).toBe("place");
     expect(h.nextPick.room).toBe("E(poison)");
-    expect(h.nextPick.lines[0]!.text).toBe("Next, place E(poison) 1 slot right of A.");
+    expect(h.nextPick.lines[0]!.text).toBe("Next, place E(poison) 1 slot toward +x from A.");
     expect([h.nextPick.x, h.nextPick.y]).toEqual([a.x + 1, a.y]);
     const full = helpPanel(level, sol, { placements: placed });
     expect(full.nextPick.kind).toBe("complete");

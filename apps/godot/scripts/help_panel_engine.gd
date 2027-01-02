@@ -124,12 +124,12 @@ func where_text(x: int, y: int, placed: Array) -> String:
 	var dy := y - int(ref["y"])
 	var parts: Array = []
 	if dx != 0:
-		parts.append("%d %s %s of" % [absi(dx), _plural(absi(dx)), "right" if dx > 0 else "left"])
+		parts.append("%d %s toward %s" % [absi(dx), _plural(absi(dx)), "+x" if dx > 0 else "-x"])
 	if dy != 0:
-		parts.append("%d %s %s" % [absi(dy), _plural(absi(dy)), "above" if dy > 0 else "below"])
+		parts.append("%d %s toward %s" % [absi(dy), _plural(absi(dy)), "+y" if dy > 0 else "-y"])
 	if parts.is_empty():
 		return "on the slot where %s is now" % room(String(ref["id"]))
-	return "%s %s" % [" and ".join(parts), room(String(ref["id"]))]
+	return "%s from %s" % [" and ".join(parts), room(String(ref["id"]))]
 
 func best_shift(player: Array, solution: Array) -> Dictionary:
 	var sol := {}
@@ -256,6 +256,115 @@ func next_pick(sol: Dictionary, input: Dictionary) -> Dictionary:
 	var occupied := {}
 	for p in player:
 		occupied[_key(int(p["x"]), int(p["y"]))] = String(p["id"])
+	if not bool(input.get("running", false)) and not player.is_empty():
+		var search := preload("res://scripts/help_search.gd").new({"supplied": supplied, "level": level, "spells": spells}).search_route_from(String(level.get("id", "")), sol, player, int(input.get("maxNodes", 2500)))
+		var verdict := String(search["verdict"])
+		if verdict == "found":
+			var route: Dictionary = search["route"]
+			if not _same_route(route, sol):
+				return _route_pick(route, player)
+		elif verdict == "none" or verdict == "budget":
+			var fallback := _stored_pick(sol, input, order, player, shift, occupied)
+			var head := "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms." if verdict == "none" else "No win found from this layout within the search limit."
+			var fl: Array = fallback["lines"]
+			var lines: Array = [_line(head, ["FR-46", "FR-47"]), _line("Fallback, the stored solution: %s" % fl[0]["text"], fl[0]["rules"])]
+			lines.append_array(fl.slice(1))
+			var out := fallback.duplicate()
+			out["lines"] = lines
+			return out
+	return _stored_pick(sol, input, order, player, shift, occupied)
+
+func _same_route(route: Dictionary, sol: Dictionary) -> bool:
+	var a: Array = route["placements"]
+	var b: Array = sol.get("placements", [])
+	if a.size() != b.size():
+		return false
+	if best_shift(a, b)["matched"].size() != a.size():
+		return false
+	var ca: Array = (route["casts"] as Array).map(func(c): return [int(c["afterSteps"]), int(c["spellId"])])
+	var cb: Array = (sol.get("casts", []) as Array).map(func(c): return [int(c["afterSteps"]), int(c["spellId"])])
+	return JSON.stringify(ca) == JSON.stringify(cb)
+
+func _route_pick(route: Dictionary, player: Array) -> Dictionary:
+	var mine := {}
+	for p in player:
+		mine[String(p["id"])] = true
+	var occupied := {}
+	for p in player:
+		occupied[_key(int(p["x"]), int(p["y"]))] = String(p["id"])
+	var intro := _line("The engine found a winning route from the rooms you already placed (a different route from the stored solution).", ["FR-46", "FR-47"])
+	var rps: Array = route["placements"]
+	for rp in rps:
+		var rid := String(rp["id"])
+		if mine.has(rid):
+			continue
+		var rx := int(rp["x"])
+		var ry := int(rp["y"])
+		var touches: bool = player.any(func(q): return absi(int(q["x"]) - rx) + absi(int(q["y"]) - ry) == 1)
+		var other_touches: bool = rps.any(func(o): return not mine.has(String(o["id"])) and String(o["id"]) != rid and player.any(func(q): return absi(int(q["x"]) - int(o["x"])) + absi(int(q["y"]) - int(o["y"])) == 1))
+		if not touches and other_touches:
+			continue
+		var blocker := String(occupied.get(_key(rx, ry), ""))
+		var extra := " (%s is on that slot; move it first)" % room(blocker) if blocker != "" else ""
+		var lines: Array = [intro, _line("Next, place %s %s%s." % [room(rid), where_text(rx, ry, player), extra], ["FR-5", "FR-6", ROOM_RULE.get(room_type(rid), "FR-5")])]
+		var why := _route_why(route, rid)
+		if not why.is_empty():
+			lines.append(why)
+		return {"kind": "place", "roomId": rid, "room": room(rid), "x": rx, "y": ry, "lines": lines}
+	var casts: Array = route["casts"]
+	if casts.is_empty():
+		return {"kind": "complete", "lines": [intro, _line("Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.", ["FR-8", "FR-43"])]}
+	var c: Dictionary = casts[0]
+	var cid := int(c["spellId"])
+	return {"kind": "complete", "spellId": cid, "spell": spell(cid), "afterSteps": int(c["afterSteps"]),
+		"lines": [intro, _line("Your layout completes a winning route. Start the fight, then cast %s after step %d." % [spell(cid), int(c["afterSteps"])], ["FR-8", "FR-33", spell_rule(cid)])]}
+
+func _rooms_of(placements: Array) -> Array:
+	var rooms: Array = []
+	for p in placements:
+		rooms.append({"id": String(p["id"]), "def": _def(String(p["id"])), "x": int(p["x"]), "y": int(p["y"]), "orientation": 0})
+	return rooms
+
+func _route_why(route: Dictionary, room_id: String) -> Dictionary:
+	var rps: Array = route["placements"]
+	var taken := {}
+	for p in rps:
+		taken[_key(int(p["x"]), int(p["y"]))] = true
+	var spots := {}
+	for p in rps:
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var kk := _key(int(p["x"]) + d.x, int(p["y"]) + d.y)
+			if not taken.has(kk):
+				spots[kk] = true
+	var keys: Array = spots.keys()
+	keys.sort()
+	var tried := 0
+	var failing := 0
+	var script: Array = (route["casts"] as Array).map(func(c): return {"afterSteps": int(c["afterSteps"]), "spellId": int(c["spellId"])})
+	for kk in keys:
+		var xy: PackedStringArray = String(kk).split(",")
+		var x := int(xy[0])
+		var y := int(xy[1])
+		var placements: Array = rps.map(func(p): return {"id": p["id"], "x": x, "y": y} if String(p["id"]) == room_id else p)
+		var rooms := _rooms_of(placements)
+		if not ZorgEngine.validate_layout(supplied, rooms)["ok"]:
+			continue
+		tried += 1
+		var st := ZorgEngine.create_run({"level": level, "supplied": supplied, "spells": spells}, rooms)
+		if st.has("error"):
+			failing += 1
+			continue
+		ZorgEngine.run_turns(st, script, 10000)
+		if String(ZorgEngine.score({"level": level, "supplied": supplied, "spells": spells}, st)["outcome"]) != "win":
+			failing += 1
+	if tried == 0:
+		return {}
+	if failing == 0:
+		return _line("Why: this room is part of a winning route from your rooms; the %d other %s tried also %s." % [tried, "spot" if tried == 1 else "spots", "wins" if tried == 1 else "win"], ["FR-5", "FR-43"])
+	return _line("Why: this room is part of a winning route from your rooms. Moving it elsewhere loses in %d of %d other spots tried." % [failing, tried], ["FR-5", "FR-43"])
+
+func _stored_pick(sol: Dictionary, input: Dictionary, order: Array, player: Array, shift: Dictionary, occupied: Dictionary) -> Dictionary:
+	var stored_pl: Array = sol.get("placements", [])
 	if not bool(input.get("running", false)):
 		for s in order:
 			var sid := String(s["id"])
@@ -496,12 +605,42 @@ func compare(sol: Dictionary, input: Dictionary) -> Dictionary:
 	return {"lines": lines}
 
 ## Same shape as helpPanel() in packages/engine/src/help-panel.ts.
+func _found_route(sol: Dictionary, input: Dictionary) -> Dictionary:
+	var player: Array = input.get("placements", [])
+	if String(sol.get("status", "")) != "solved" or player.is_empty():
+		return {}
+	var r := preload("res://scripts/help_search.gd").new({"supplied": supplied, "level": level, "spells": spells}).search_route_from(String(level.get("id", "")), sol, player, int(input.get("maxNodes", 2500)))
+	if String(r["verdict"]) != "found":
+		return {}
+	var route: Dictionary = r["route"]
+	return {} if _same_route(route, sol) else route
+
+func _route_lines(route: Dictionary, label: String) -> Array:
+	var out: Array = [_line(label, ["FR-46", "FR-47"])]
+	for p in route["placements"]:
+		out.append(_line("%s at slot (%d, %d)." % [room(String(p["id"])), int(p["x"]), int(p["y"])], ["FR-5", ROOM_RULE.get(room_type(String(p["id"])), "FR-5")]))
+	for c in route["casts"]:
+		var cid := int(c["spellId"])
+		out.append(_line("Cast %s after step %d." % [spell(cid), int(c["afterSteps"])], ["FR-32", "FR-33", spell_rule(cid)]))
+	return out
+
 func panel(level_id: String, sol: Dictionary, input: Dictionary) -> Dictionary:
+	var route := _found_route(sol, input)
+	var solution := full_solution(sol)
+	var cmp := compare(sol, input)
+	if not route.is_empty():
+		var sl: Array = _route_lines(route, "Route found from your current layout (keeps your placed rooms where they are):")
+		sl.append(_line("Stored solution, for reference:", ["FR-47"]))
+		sl.append_array(solution["lines"])
+		solution["lines"] = sl
+		var cl: Array = cmp["lines"].duplicate()
+		cl.append_array(_route_lines(route, "A winning route from your current layout (different from the stored solution):"))
+		cmp["lines"] = cl
 	return {
 		"levelId": level_id,
 		"hasSolution": String(sol.get("status", "")) == "solved",
 		"nextPick": next_pick(sol, input),
-		"solution": full_solution(sol),
+		"solution": solution,
 		"runLog": run_log(input),
-		"compare": compare(sol, input),
+		"compare": cmp,
 	}

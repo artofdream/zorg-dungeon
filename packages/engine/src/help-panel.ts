@@ -15,6 +15,9 @@
 import type { LevelDef, RoomDef, SpellDef } from "./level.js";
 import { enumerateSuppliedRooms } from "./placement.js";
 import { roomLabel, spellLabel, type ExplanationStep } from "./solution-explain.js";
+import { searchRouteFrom, winningCasts, HELP_SEARCH_MAX_NODES } from "./help-search.js";
+import { validateLayout } from "./placement.js";
+import { scoreLevel } from "./constraints.js";
 import type { StoredSolution } from "./solution.js";
 
 export interface HelpPlacement {
@@ -49,6 +52,8 @@ export interface HelpInput {
   outcome?: string;
   /** scoreLevel outcome, which also checks the level rules: win, loss, unresolved. */
   scoreOutcome?: string;
+  /** Node budget for the next-pick route search (tests use a small one). */
+  maxNodes?: number;
 }
 
 export interface HelpLine {
@@ -149,10 +154,10 @@ function whereText(x: number, y: number, placed: HelpPlacement[], n: Names): str
   const dx = x - ref.x;
   const dy = y - ref.y;
   const parts: string[] = [];
-  if (dx !== 0) parts.push(`${Math.abs(dx)} ${Math.abs(dx) === 1 ? "slot" : "slots"} ${dx > 0 ? "right" : "left"} of`);
-  if (dy !== 0) parts.push(`${Math.abs(dy)} ${Math.abs(dy) === 1 ? "slot" : "slots"} ${dy > 0 ? "above" : "below"}`);
+  if (dx !== 0) parts.push(`${Math.abs(dx)} ${Math.abs(dx) === 1 ? "slot" : "slots"} toward ${dx > 0 ? "+x" : "-x"}`);
+  if (dy !== 0) parts.push(`${Math.abs(dy)} ${Math.abs(dy) === 1 ? "slot" : "slots"} toward ${dy > 0 ? "+y" : "-y"}`);
   if (parts.length === 0) return `on the slot where ${n.room(ref.id)} is now`;
-  return `${parts.join(" and ")} ${n.room(ref.id)}`;
+  return `${parts.join(" and ")} from ${n.room(ref.id)}`;
 }
 
 interface Match {
@@ -222,6 +227,58 @@ function stepFor(sol: HelpSolution, roomId: string) {
   return (sol.steps ?? []).find((s) => s.kind === "place" && s.roomId === roomId);
 }
 
+
+/** Same layout up to a shift (and same casts)? */
+function sameRoute(a: HelpPlacement[], b: HelpPlacement[]): boolean {
+  if (a.length !== b.length) return false;
+  const m = bestShift(a, b);
+  return m.matched.size === a.length;
+}
+
+function routeAsHelp(route: StoredSolution, base: HelpSolution): HelpSolution {
+  return {
+    status: "solved",
+    orientation: 0,
+    placements: route.placements.map((p) => ({ id: p.id, x: p.x, y: p.y })),
+    casts: route.casts.map((c) => ({ afterSteps: c.afterSteps, spellId: c.cast.spellId })),
+    steps: base.steps,
+  };
+}
+
+/** Counterfactual for a suggested room of a found route: move it to other neighbouring slots and replay. */
+function routeWhy(level: LevelDef, route: StoredSolution, roomId: string, n: Names): HelpLine | null {
+  const target = route.placements.find((p) => p.id === roomId);
+  if (!target) return null;
+  const taken = new Set(route.placements.map((p) => key(p.x, p.y)));
+  const spots = new Set<string>();
+  for (const p of route.placements) {
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]] as const) {
+      const kk = key(p.x + dx, p.y + dy);
+      if (!taken.has(kk)) spots.add(kk);
+    }
+  }
+  let tried = 0;
+  let failing = 0;
+  for (const kk of [...spots].sort()) {
+    const [x, y] = kk.split(",").map(Number) as [number, number];
+    const placements = route.placements.map((p) => (p.id === roomId ? { ...p, x, y } : p));
+    const layout = layoutFromPlacements(level, placements);
+    if (!validateLayout(level, layout).ok) continue;
+    tried++;
+    const plain = scoreLevel(level, layout, { castScripts: { normal: route.casts } });
+    if (plain.outcome !== "win") failing++;
+  }
+  void n;
+  if (tried === 0) return null;
+  if (failing === 0) return line(`Why: this room is part of a winning route from your rooms; the ${tried} other ${tried === 1 ? "spot" : "spots"} tried also ${tried === 1 ? "wins" : "win"}.`, ["FR-5", "FR-43"]);
+  return line(`Why: this room is part of a winning route from your rooms. Moving it elsewhere loses in ${failing} of ${tried} other spots tried.`, ["FR-5", "FR-43"]);
+}
+
+function layoutFromPlacements(level: LevelDef, placements: HelpPlacement[]) {
+  const defs = new Map(enumerateSuppliedRooms(level).map((s) => [s.id, s.def]));
+  return { rooms: placements.map((p) => ({ id: p.id, def: defs.get(p.id)!, position: { x: p.x, y: p.y }, orientation: 0 as const })) };
+}
+
 /** Player casts, with the engine step each was cast after. */
 export function playerCasts(turns: HelpEvent[][]): Array<{ afterSteps: number; spellId: number; spellType: string }> {
   const out: Array<{ afterSteps: number; spellId: number; spellType: string }> = [];
@@ -244,6 +301,59 @@ function nextPick(level: LevelDef, sol: HelpSolution, input: HelpInput, n: Names
   const mine = new Map(player.map((p) => [p.id, p]));
   const occupied = new Map(player.map((p) => [key(p.x, p.y), p.id]));
 
+  if (!input.running && player.length > 0) {
+    const search = searchRouteFrom(level, sol, player, input.maxNodes ?? HELP_SEARCH_MAX_NODES);
+    if (search.verdict === "found" && search.route) {
+      const route = search.route;
+      const storedShifted = sameRoute(route.placements, sol.placements ?? []) &&
+        JSON.stringify(route.casts.map((c) => [c.afterSteps, c.cast.spellId])) === JSON.stringify((sol.casts ?? []).map((c) => [c.afterSteps, c.spellId]));
+      if (!storedShifted) return routePick(level, sol, route, player, n, "new");
+    } else if (search.verdict === "none" || search.verdict === "budget") {
+      const fallback = storedPick(level, sol, input, n, order, player, shift, mine, occupied);
+      const head = search.verdict === "none"
+        ? "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms."
+        : "No win found from this layout within the search limit.";
+      return { ...fallback, lines: [line(head, ["FR-46", "FR-47"]), line(`Fallback, the stored solution: ${fallback.lines[0]!.text}`, fallback.lines[0]!.rules), ...fallback.lines.slice(1)] };
+    }
+  }
+
+  return storedPick(level, sol, input, n, order, player, shift, mine, occupied);
+}
+
+/** Next step along a route the search found from the player's rooms (not the stored solution). */
+function routePick(level: LevelDef, sol: HelpSolution, route: StoredSolution, player: HelpPlacement[], n: Names, _tag: string): HelpNextPick {
+  const mine = new Map(player.map((p) => [p.id, p]));
+  const occupied = new Map(player.map((p) => [key(p.x, p.y), p.id]));
+  const intro = line("The engine found a winning route from the rooms you already placed (a different route from the stored solution).", ["FR-46", "FR-47"]);
+  for (const rp of route.placements) {
+    if (mine.has(rp.id)) continue;
+    // Prefer a route room that touches a placed room.
+    const touches = player.some((q) => Math.abs(q.x - rp.x) + Math.abs(q.y - rp.y) === 1);
+    if (!touches && route.placements.some((o) => !mine.has(o.id) && o.id !== rp.id && player.some((q) => Math.abs(q.x - o.x) + Math.abs(q.y - o.y) === 1))) continue;
+    const blocker = occupied.get(key(rp.x, rp.y));
+    const lines = [intro, line(`Next, place ${n.room(rp.id)} ${whereText(rp.x, rp.y, player, n)}${blocker ? ` (${n.room(blocker)} is on that slot; move it first)` : ""}.`, ["FR-5", "FR-6", ROOM_RULE[n.roomType(rp.id)] ?? "FR-5"])];
+    const why = routeWhy(level, route, rp.id, n);
+    if (why) lines.push(why);
+    return { kind: "place", roomId: rp.id, room: n.room(rp.id), x: rp.x, y: rp.y, lines };
+  }
+  const casts = route.casts.map((c) => ({ afterSteps: c.afterSteps, spellId: c.cast.spellId }));
+  if (casts.length === 0) return { kind: "complete", lines: [intro, line("Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.", ["FR-8", "FR-43"])] };
+  const c = casts[0]!;
+  return { kind: "complete", spellId: c.spellId, spell: n.spell(c.spellId), afterSteps: c.afterSteps, lines: [intro, line(`Your layout completes a winning route. Start the fight, then cast ${n.spell(c.spellId)} after step ${c.afterSteps}.`, ["FR-8", "FR-33", n.spellRule(c.spellId)])] };
+}
+
+function storedPick(
+  level: LevelDef,
+  sol: HelpSolution,
+  input: HelpInput,
+  n: Names,
+  order: HelpPlacement[],
+  player: HelpPlacement[],
+  shift: Match,
+  mine: Map<string, HelpPlacement>,
+  occupied: Map<string, string>,
+): HelpNextPick {
+  void level;
   if (!input.running) {
     // A room on the board that is not where the solution puts it.
     for (const s of order) {
@@ -528,15 +638,39 @@ function compare(sol: HelpSolution, input: HelpInput, n: Names): { lines: HelpLi
 }
 
 /** Layer 1 help for one level and the player's current board and run. */
+/** The route the next-pick search found from the player's rooms, when it differs from the stored solution. */
+function foundRoute(level: LevelDef, sol: HelpSolution, input: HelpInput): StoredSolution | null {
+  if (sol.status !== "solved" || input.placements.length === 0) return null;
+  const r = searchRouteFrom(level, sol, input.placements, input.maxNodes ?? HELP_SEARCH_MAX_NODES);
+  if (r.verdict !== "found" || !r.route) return null;
+  const same = sameRoute(r.route.placements, sol.placements ?? []) &&
+    JSON.stringify(r.route.casts.map((c) => [c.afterSteps, c.cast.spellId])) === JSON.stringify((sol.casts ?? []).map((c) => [c.afterSteps, c.spellId]));
+  return same ? null : r.route;
+}
+
+function routeLines(route: StoredSolution, n: Names, label: string): HelpLine[] {
+  const out: HelpLine[] = [line(label, ["FR-46", "FR-47"])];
+  for (const p of route.placements) out.push(line(`${n.room(p.id)} at slot (${p.x}, ${p.y}).`, ["FR-5", ROOM_RULE[n.roomType(p.id)] ?? "FR-5"]));
+  for (const c of route.casts) out.push(line(`Cast ${n.spell(c.cast.spellId)} after step ${c.afterSteps}.`, ["FR-32", "FR-33", n.spellRule(c.cast.spellId)]));
+  return out;
+}
+
 export function helpPanel(level: LevelDef, sol: HelpSolution, input: HelpInput): HelpPanel {
   const n = namesOf(level);
+  const route = foundRoute(level, sol, input);
+  const solution = fullSolution(sol);
+  const cmp = compare(sol, input, n);
+  if (route) {
+    solution.lines = [...routeLines(route, n, "Route found from your current layout (keeps your placed rooms where they are):"), line("Stored solution, for reference:", ["FR-47"]), ...solution.lines];
+    cmp.lines = [...cmp.lines, ...routeLines(route, n, "A winning route from your current layout (different from the stored solution):")];
+  }
   return {
     levelId: level.id,
     hasSolution: sol.status === "solved",
     nextPick: nextPick(level, sol, input, n),
-    solution: fullSolution(sol),
+    solution,
     runLog: runLog(input, n),
-    compare: compare(sol, input, n),
+    compare: cmp,
   };
 }
 
