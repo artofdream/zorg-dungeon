@@ -1897,9 +1897,16 @@ func _fluidity_checks() -> void:
 	hs.move_budget = ZorgRunPlayback.STEP_SECONDS * 0.8
 	var nine: float = hs.move_seconds(9) * 9.0
 	var one: float = hs.move_seconds(1)
+	var longer_fit := true
+	for n in [10, 13, 20, 40]:
+		var total: float = hs.move_seconds(n) * float(n)
+		if total <= 0.0 or total > ZorgRunPlayback.STEP_SECONDS * 0.8 + 0.000001:
+			longer_fit = false
 	hs.move_budget = INF
 	_check(nine <= ZorgRunPlayback.STEP_SECONDS and is_equal_approx(one, hs.STEP_MOVE_SECONDS) and is_equal_approx(hs.move_seconds(9), hs.STEP_MOVE_SECONDS),
 		"fluidity: a 9-cell slide takes %.2f s in Play (step %.2f s); by hand each cell stays %.2f s" % [nine, ZorgRunPlayback.STEP_SECONDS, hs.STEP_MOVE_SECONDS])
+	_check(longer_fit and is_equal_approx(hs.move_seconds(13), hs.STEP_MOVE_SECONDS),
+		"fluidity: slides of 10 to 40 cells fit inside one Play step; by hand each cell keeps its full time")
 	var c: ZorgLevelCamera = level.cam
 	# A free yaw drag during a 90° turn continues from the current angle
 	# (it used to jump to the turn's destination first).

@@ -26,7 +26,6 @@ var _chrome_top := -1.0     # canvas y; HP labels stay below the HUD text column
 ## cadence; INF while stepping by hand). A long ice slide is compressed to
 ## fit, so the next turn never kills it halfway and cuts the corner.
 const STEP_MOVE_SECONDS := 0.13
-const MIN_MOVE_SECONDS := 0.015
 var move_budget := INF
 
 ## Where the follow camera looks: the first living hero on the board (lowest
@@ -305,10 +304,11 @@ func _step_to(tw: Tween, f: Node3D, to: Vector3, secs: float = STEP_MOVE_SECONDS
 	tw.parallel().tween_property(body, "position:y", 0.0, secs / 2.0).set_ease(Tween.EASE_IN).set_delay(secs / 2.0)
 
 ## Seconds per cell for a hero that moves `cells` cells this turn.
+## No per-cell minimum: however long the slide, the turn fits its budget.
 func move_seconds(cells: int) -> float:
 	if cells <= 0:
 		return STEP_MOVE_SECONDS
-	return clampf(move_budget / float(cells), MIN_MOVE_SECONDS, STEP_MOVE_SECONDS)
+	return minf(move_budget / float(cells), STEP_MOVE_SECONDS)
 
 ## Apply one turn's events. Returns a short line for the log. Moves in one
 ## turn (an ice slide) chain into one tween; a teleport or the waiting room
