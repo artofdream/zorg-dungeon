@@ -7,6 +7,8 @@ Cette page est un **compagnon en français** de [[GAME_SPEC]]. Ce n'est pas la v
 
 Joue la campagne écrite dans le Fabriquant : [https://zorg.artof.link/?lang=fr](https://zorg.artof.link/?lang=fr). Les débutants peuvent commencer par [[LEARN]] (phrases courtes + images). L'accueil Maker a **Comment jouer**, **Apprendre les règles**, et **Commencer ici** (Difficulté 1 ou Générer Difficulté 1). Les listes personas sont dans [[PLAYER_JOURNEYS]] — validation UX seulement ; ce guide et ces parcours ne remplacent jamais la spécification.
 
+Tu préfères regarder ? [Comment jouer (vidéos)](how-to-play.html) propose deux vidéos sous-titrées en français (Maker web et version Godot) avec des captures.
+
 ## Comment jouer la campagne
 
 Le Maker public est d'abord un **navigateur de campagne**. Tu choisis un niveau écrit, tu places ses salles, puis tu regardes le combat. Ensuite, un contrôle **Générer** peut lancer un donjon d'entraînement pour les mêmes bandes numériques de **Difficulté**.
