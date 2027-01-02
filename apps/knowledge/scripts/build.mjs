@@ -912,9 +912,9 @@ function assertFrCompanion(md, label, { kidJargonSplit = null } = {}) {
 }
 
 function frInlineFix(html) {
-  // From fr/*.html, every root page needs ../ except the FR twins (guide, learn, journeys).
+  // From fr/*.html, every root page needs ../ except the FR twins (guide, learn, journeys, how-to-play).
   return html.replace(/href="(?!https?:|#|\.\.\/|\/)([^"]+?\.html)(#[^"]*)?"/g, (m, page, hash = "") =>
-    ["guide.html", "learn.html", "journeys.html"].includes(page) ? m : `href="../${page}${hash}"`,
+    ["guide.html", "learn.html", "journeys.html", "how-to-play.html"].includes(page) ? m : `href="../${page}${hash}"`,
   );
 }
 
@@ -984,8 +984,8 @@ if (!/^## Vidéos$/m.test(frHowToMd)) {
 }
 const frVideosLine = frHowToMd.match(/^::videos ([\w ]+)$/m);
 const frHowToVideos = {
-  web: { file: "guide-web-fr", short: "Maker web", label: "Comment jouer — Maker web (vidéo sous-titrée en français)" },
-  godot: { file: "guide-godot-fr", short: "Version Godot", label: "Comment jouer — version Godot (vidéo sous-titrée en français)" },
+  web: { file: "guide-web-fr", short: "Maker web", length: "5:14", label: "Comment jouer — Maker web (vidéo sous-titrée en français)" },
+  godot: { file: "guide-godot-fr", short: "Version Godot", length: "6:03", label: "Comment jouer — version Godot (vidéo sous-titrée en français)" },
 };
 for (const key of Object.keys(frHowToVideos)) {
   if (!frVideosLine || !frVideosLine[1].split(/\s+/).includes(key)) {

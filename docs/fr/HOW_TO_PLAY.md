@@ -179,4 +179,6 @@ Les niveaux que la recherche n'a pas résolus affichent « No stored solution ye
 - Voix des vidéos anglaises : synthèse vocale Piper, voix `en_GB-cori-high` (domaine public).
 - Musique : une nappe de synthé originale générée pour ces vidéos.
 
+Comment ces vidéos sont fabriquées (en anglais) : [video guide pipeline](../docs/VIDEO_GUIDE_PIPELINE.md).
+
 Version anglaise : [How to play](../how-to-play.html).

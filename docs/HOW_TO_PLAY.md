@@ -182,3 +182,5 @@ Levels that the search hasn't solved show "No stored solution yet for this level
 - Videos and screenshots: gameplay captured from this repository's own builds. Game art is CC0 (see `apps/godot/CREDITS.md`).
 - Voice: Piper text-to-speech, voice `en_GB-cori-high` (public domain).
 - Music: an original synth pad generated for these videos.
+
+How these videos are made, and how to make them in another language: [video guide pipeline](docs/VIDEO_GUIDE_PIPELINE.md).

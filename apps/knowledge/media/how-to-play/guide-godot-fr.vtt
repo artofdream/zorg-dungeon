@@ -1,0 +1,253 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.570
+Comment jouer à Zorg's Dungeon Maker, dans la version Godot.
+
+2
+00:00:09.219 --> 00:00:18.437
+Voici la version Godot de Zorg's Dungeon Maker : les mêmes énigmes sur un plateau 3D, dans un navigateur, sur un ordinateur ou sur un téléphone Android.
+
+3
+00:00:18.437 --> 00:00:21.529
+Le même moteur de règles décide de chaque résultat.
+
+4
+00:00:22.409 --> 00:00:26.279
+Le but est en haut : chaque héros meurt avant d'atteindre la salle de Zorg.
+
+5
+00:00:26.829 --> 00:00:30.950
+La première fois, une astuce pointe vers le bouton point d'interrogation.
+
+6
+00:00:30.950 --> 00:00:33.039
+Appuie sur « Got it » pour la fermer.
+
+7
+00:00:38.516 --> 00:00:43.016
+Le bouton de niveau, en haut à droite, liste tous les niveaux de cette version.
+
+8
+00:00:44.042 --> 00:00:47.132
+Commençons par le niveau 1.1, Foundations.
+
+9
+00:00:53.816 --> 00:00:56.712
+Tes salles attendent dans la réserve, en bas.
+
+10
+00:00:56.712 --> 00:00:58.579
+Glisse-en une sur le plateau.
+
+11
+00:00:58.579 --> 00:01:01.346
+Un fantôme vert montre où elle va se poser.
+
+12
+00:01:01.696 --> 00:01:04.774
+Tu peux aussi toucher une salle, puis toucher une case.
+
+13
+00:01:04.774 --> 00:01:07.796
+Les cases voisines d'une salle posée brillent en vert.
+
+14
+00:01:08.146 --> 00:01:13.259
+Un fantôme orange signifie que la place est libre mais ne touche encore aucune salle.
+
+15
+00:01:13.259 --> 00:01:16.026
+Rouge signifie que tu ne peux pas la poser là.
+
+16
+00:01:18.734 --> 00:01:20.901
+Glisse une salle posée pour la déplacer.
+
+17
+00:01:20.901 --> 00:01:23.934
+Touche une salle posée pour la renvoyer dans la réserve.
+
+18
+00:01:25.810 --> 00:01:29.700
+« Undo », Retour arrière ou Contrôle Z annule la dernière salle.
+
+19
+00:01:36.900 --> 00:01:40.960
+Quand toutes les salles sont posées et reliées, « Play » et « Step » se débloquent.
+
+20
+00:01:52.149 --> 00:01:54.532
+La caméra cadre tes salles toute seule.
+
+21
+00:01:54.532 --> 00:01:59.969
+Pour zoomer, utilise les boutons plus et moins, la molette, ou les touches plus et moins.
+
+22
+00:02:02.079 --> 00:02:06.639
+Incline avec les boutons d'inclinaison, Contrôle et la molette, ou W et S.
+
+23
+00:02:12.116 --> 00:02:15.980
+Glisse avec le bouton droit pour faire tourner la caméra librement.
+
+24
+00:02:15.980 --> 00:02:20.536
+Les boutons quatre-vingt-dix degrés, ou Q et E, la tournent d'un quart de tour.
+
+25
+00:02:25.171 --> 00:02:28.715
+Glisse avec le bouton gauche sur le plateau pour le déplacer.
+
+26
+00:02:28.715 --> 00:02:31.271
+« Fit », ou la touche F, recadre le plateau.
+
+27
+00:02:38.483 --> 00:02:42.067
+Appuie sur « Step », ou sur Espace, pour jouer un tour.
+
+28
+00:02:42.067 --> 00:02:46.043
+La ligne de tour, sous le but, dit ce qui vient de se passer.
+
+29
+00:02:46.393 --> 00:02:54.553
+Le Guerrier suit ses propres règles fixes : le plus court chemin vers Zorg, et en cas d'égalité, à droite, en haut, à gauche, puis en bas.
+
+30
+00:02:54.903 --> 00:02:59.993
+Pendant une course, « View », ou la touche C, alterne entre le plateau entier et le suivi du héros.
+
+31
+00:03:02.084 --> 00:03:03.552
+« Play » joue la suite.
+
+32
+00:03:03.552 --> 00:03:06.234
+Tous les héros sont morts, donc tu gagnes.
+
+33
+00:03:06.234 --> 00:03:08.724
+« Next level » ouvre le niveau suivant.
+
+34
+00:03:19.283 --> 00:03:23.354
+Le niveau 1.4, Low Blow, te donne un sort Attack.
+
+35
+00:03:23.354 --> 00:03:26.843
+Construis la ligne : départ, danger, Zorg.
+
+36
+00:03:34.858 --> 00:03:39.488
+Si tu appuies seulement sur « Play », le Guerrier atteint la salle de Zorg, et tu perds.
+
+37
+00:03:45.316 --> 00:03:47.449
+« Build » te ramène en arrière.
+
+38
+00:03:47.449 --> 00:03:48.756
+Tes salles restent.
+
+39
+00:03:49.631 --> 00:03:53.571
+Les sorts restent désactivés tant qu'un héros n'a pas terminé une action.
+
+40
+00:03:53.571 --> 00:03:56.971
+Appuie une fois sur « Step », et la barre de sorts se réveille.
+
+41
+00:03:57.321 --> 00:04:02.436
+Survoler Attack met en évidence les héros qu'il va toucher et montre les dégâts.
+
+42
+00:04:02.436 --> 00:04:03.651
+Clique pour lancer.
+
+43
+00:04:03.651 --> 00:04:06.081
+Chaque sort ne fonctionne qu'une fois.
+
+44
+00:04:06.431 --> 00:04:08.436
+Appuie maintenant sur « Play ».
+
+45
+00:04:08.436 --> 00:04:11.154
+Le Guerrier tombe dans la salle de danger.
+
+46
+00:04:11.154 --> 00:04:11.801
+Tu gagnes.
+
+47
+00:04:18.683 --> 00:04:19.189
+Bloqué ?
+
+48
+00:04:19.189 --> 00:04:23.306
+Ouvre le point d'interrogation et appuie sur « Show a solution ».
+
+49
+00:04:23.306 --> 00:04:26.663
+Un deuxième appui confirme, car ton plateau est vidé.
+
+50
+00:04:31.449 --> 00:04:35.720
+Le jeu construit la solution enregistrée par le moteur, une salle à la fois.
+
+51
+00:04:35.720 --> 00:04:41.339
+La légende dit ce que fait chaque étape, pourquoi elle est nécessaire et quelles règles sont en jeu.
+
+52
+00:04:41.689 --> 00:04:46.329
+« Pause », « Next » et « Stop » sont sur la légende, pour avancer une étape à la fois.
+
+53
+00:04:54.290 --> 00:04:55.711
+Puis les héros partent.
+
+54
+00:04:55.711 --> 00:05:02.756
+Au niveau 4.3, la solution lance Téléport aux pas enregistrés, ce qui renvoie le Guerrier dans la salle de poison.
+
+55
+00:05:02.756 --> 00:05:07.700
+La course se termine par une victoire, et la dernière légende explique pourquoi.
+
+56
+00:05:12.014 --> 00:05:15.834
+Un niveau que la recherche n'a pas résolu le dit, au lieu de deviner.
+
+57
+00:05:26.783 --> 00:05:33.954
+Le point d'interrogation liste aussi ce que fait chaque salle et chaque sol élémentaire, avec les mots des règles du jeu.
+
+58
+00:05:33.954 --> 00:05:34.843
+Échap le ferme.
+
+59
+00:05:35.346 --> 00:05:38.948
+Sur un téléphone, glisse une salle, ou touche puis touche.
+
+60
+00:05:38.948 --> 00:05:44.663
+Pince pour zoomer, tourne deux doigts pour faire pivoter, et touche deux fois pour recadrer.
+
+61
+00:05:44.663 --> 00:05:48.079
+Reste appuyé sur une icône de caméra pour lire son nom.
+
+62
+00:05:48.079 --> 00:05:50.936
+Le bouton Retour d'Android ferme les fenêtres.
+
+63
+00:05:52.736 --> 00:06:00.846
+Voilà la version Godot. Construis, fais tourner la caméra, lance un sort au bon moment et arrête chaque héros. Bonne chance !
