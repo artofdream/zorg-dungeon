@@ -4,6 +4,41 @@ This runbook explains how the captioned How to play guide videos were made, so t
 
 The player-facing pages are [[HOW_TO_PLAY]] (English) and the French page built from `docs/fr/HOW_TO_PLAY.md`.
 
+## Overview: French versions
+
+The French videos reuse the English footage, so the narration is made to
+fit that footage. The user approves new videos before they are published.
+
+```mermaid
+flowchart TD
+    Footage["Recorded footage and cue marks<br/>reuse English build-work clips"]
+    Script["French script (script_fr.py)<br/>same chapters, cues and FR-5, FR-31, NFR-1 IDs"]
+    Piper["Piper fr_FR-siwis-medium<br/>offline voice lines and durations.json"]
+    Retime["Compare each voice line<br/>with the next cue"]
+    Shorten["Shorten the French line<br/>or raise speaking speed"]
+    Assemble["Assemble and encode with ffmpeg<br/>French cards, burned-in captions, synth pad<br/>1080p MP4 and SRT"]
+    Final["ffmpeg encode for the site<br/>720p MP4 and poster"]
+    Captions["SRT converted to VTT<br/>srt2vtt.py"]
+    Review["User reviews the videos"]
+    Knowledge["French knowledge page<br/>fr/how-to-play.html<br/>MP4 player with VTT captions"]
+
+    Footage --> Assemble
+    Script --> Piper
+    Piper --> Retime
+    Retime -->|"line runs too long"| Shorten
+    Shorten --> Script
+    Retime -->|"timing fits"| Assemble
+    Script -->|"caption and card text"| Assemble
+    Assemble -->|"master MP4"| Final
+    Assemble -->|"SRT"| Captions
+    Final --> Review
+    Captions --> Review
+    Review -->|"approved"| Knowledge
+
+    classDef good fill:#123c2a,stroke:#3fb950,color:#e6edf3
+    class Knowledge good
+```
+
 ## 1. What the videos are
 
 | Video | Length | Language | Voice |

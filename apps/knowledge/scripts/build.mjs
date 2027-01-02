@@ -1079,6 +1079,18 @@ for (const file of readdirSync(journalDir).sort().reverse()) {
     let dayMd = readDoc(join("docs/journal", file));
     // Entries without their own "# date" title get one so the page TOC lists every day.
     if (!/^\s*# /.test(dayMd)) dayMd = `# ${day}\n\n${dayMd}`;
+    // GitHub needs repo-relative images; journal.html sits at the site root.
+    // Store one copy in apps/knowledge/media/journal and serve that copy.
+    dayMd = dayMd.replace(
+      /(!\[[^\]]*\]\()\.\.\/\.\.\/apps\/knowledge\/media\/journal\/([^)\s]+)\)/g,
+      (whole, prefix, name) => {
+        if (name.includes("/") || name.includes("..") ||
+            !existsSync(join(repoRoot, "apps/knowledge/media/journal", name))) {
+          throw new Error("knowledge build: docs/journal/" + file + " references missing image " + name);
+        }
+        return prefix + "media/journal/" + name + ")";
+      },
+    );
     journalSections.push(`<section class="doc-section" id="${day}">${markdownToHtml(dayMd)}</section>`);
   }
 }

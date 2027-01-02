@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="640" viewBox="0 0 1000 640" role="img" aria-labelledby="title desc" font-family="DejaVu Sans, Arial, sans-serif">
+<title id="title">Help panel search time (FR-48, NFR-4)</title>
+<desc id="desc">On a logarithmic scale, the desktop worst case fell from 103,966 ms to 427 ms. The web export takes 551 to 611 ms. The bounded search finds a route in 133 of 186 sampled layouts, about 72 percent.</desc>
+<rect width="1000" height="640" fill="#ffffff"/>
+<text x="28.0" y="40.0" font-size="24" fill="#1f2328" font-weight="700">Help panel search time: deluxe-2.5, two rooms off (FR-48)</text>
+<text x="28.0" y="68.0" font-size="15" fill="#424a53" >Logarithmic scale: every step of ten takes the same width. White mark on the web bar: 551 ms.</text>
+<line x1="330.0" y1="104" x2="330.0" y2="416" stroke="#d8dee4"/>
+<text x="330.0" y="438.0" font-size="13" fill="#424a53" text-anchor="middle">1 ms</text>
+<line x1="430.0" y1="104" x2="430.0" y2="416" stroke="#d8dee4"/>
+<text x="430.0" y="438.0" font-size="13" fill="#424a53" text-anchor="middle">10 ms</text>
+<line x1="530.0" y1="104" x2="530.0" y2="416" stroke="#d8dee4"/>
+<text x="530.0" y="438.0" font-size="13" fill="#424a53" text-anchor="middle">100 ms</text>
+<line x1="629.9" y1="104" x2="629.9" y2="416" stroke="#d8dee4"/>
+<text x="629.9" y="438.0" font-size="13" fill="#424a53" text-anchor="middle">1 s</text>
+<line x1="729.9" y1="104" x2="729.9" y2="416" stroke="#d8dee4"/>
+<text x="729.9" y="438.0" font-size="13" fill="#424a53" text-anchor="middle">10 s</text>
+<line x1="829.9" y1="104" x2="829.9" y2="416" stroke="#d8dee4"/>
+<text x="829.9" y="438.0" font-size="13" fill="#424a53" text-anchor="middle">100 s</text>
+<text x="316.0" y="133.0" font-size="15" fill="#1f2328" text-anchor="end">Desktop: #160 (DFS 2500 nodes)</text>
+<rect x="330" y="112" width="501.6" height="31" rx="3" fill="#59636e"/>
+<text x="839.6" y="133.0" font-size="15" fill="#1f2328" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">103,966 ms</text>
+<text x="316.0" y="185.0" font-size="15" fill="#1f2328" text-anchor="end">Desktop: DFS 40 + repair 60</text>
+<rect x="330" y="164" width="355.1" height="31" rx="3" fill="#59636e"/>
+<text x="693.1" y="185.0" font-size="15" fill="#1f2328" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">3,565 ms</text>
+<text x="316.0" y="237.0" font-size="15" fill="#1f2328" text-anchor="end">Desktop: same, one search per call</text>
+<rect x="330" y="216" width="323.6" height="31" rx="3" fill="#59636e"/>
+<text x="661.6" y="237.0" font-size="15" fill="#1f2328" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">1,724 ms</text>
+<text x="316.0" y="289.0" font-size="15" fill="#1f2328" text-anchor="end">Desktop: DFS 40 + repair 16</text>
+<rect x="330" y="268" width="306.1" height="31" rx="3" fill="#59636e"/>
+<text x="644.1" y="289.0" font-size="15" fill="#1f2328" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">1,153 ms</text>
+<text x="316.0" y="341.0" font-size="15" fill="#1f2328" text-anchor="end">Desktop now: DFS 6 + repair 16</text>
+<rect x="330" y="320" width="263.0" height="31" rx="3" fill="#1a7f37"/>
+<text x="601.0" y="341.0" font-size="15" fill="#1f2328" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">427 ms</text>
+<text x="316.0" y="393.0" font-size="15" fill="#1f2328" text-anchor="end">Web now: two runs</text>
+<rect x="330" y="372" width="278.5" height="31" rx="3" fill="#7c4dcc"/>
+<line x1="604.1" y1="369" x2="604.1" y2="406" stroke="#ffffff" stroke-width="2"/>
+<text x="616.5" y="393.0" font-size="15" fill="#1f2328" font-weight="700" stroke="#ffffff" stroke-width="4" paint-order="stroke">551–611 ms</text>
+<line x1="599.8" y1="84" x2="599.8" y2="416" stroke="#bf3989" stroke-width="2" stroke-dasharray="6 4"/>
+<line x1="629.9" y1="84" x2="629.9" y2="416" stroke="#bf3989" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="593.8" y="97.0" font-size="13" fill="#a2316d" text-anchor="end">desktop target: 500 ms</text>
+<text x="635.9" y="97.0" font-size="13" fill="#a2316d" >web target: 1,000 ms</text>
+<line x1="28" y1="468" x2="972" y2="468" stroke="#d8dee4"/>
+<text x="28.0" y="494.0" font-size="19" fill="#1f2328" font-weight="700">Trade-off: faster, but some winning routes are missed (NFR-4)</text>
+<rect x="28" y="510" width="675" height="36" fill="#1a7f37"/>
+<rect x="703" y="510" width="269" height="36" fill="#d4a72c"/>
+<text x="365.5" y="534.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700">133 of 186 found (about 72%)</text>
+<text x="837.5" y="534.0" font-size="16" fill="#1f2328" text-anchor="middle" font-weight="700">53 missed</text>
+<text x="28.0" y="572.0" font-size="14" fill="#424a53" >Sampled layouts with 1 to 3 rooms placed, one moved, where a full search finds a win.</text>
+<text x="28.0" y="594.0" font-size="14" fill="#424a53" >Missed cases say the search limit was reached and show the labelled stored solution (FR-47).</text>
+</svg>
