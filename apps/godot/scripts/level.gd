@@ -173,6 +173,8 @@ const CELL_GRID := Color(0.80, 0.86, 1.0, 0.30)     # free slot, nothing to drag
 const CELL_NEAR := Color(0.35, 1.0, 0.50, 0.45)     # free slot next to a placed room
 const CELL_OK := Color(0.30, 1.0, 0.45, 0.95)       # dragged room fits and touches a room
 const CELL_LOOSE := Color(1.0, 0.70, 0.20, 0.30)    # fits, but touches no room yet
+const CELL_HELP := Color(0.75, 0.45, 1.0, 0.90)     # slot suggested by the help panel (FR-48)
+var _help_hint := {}          # {"slot": Vector2i, "placed": snapshot}; shown until the layout changes
 var _cell_img: Image
 var _cell_tex: ImageTexture
 var _cells_key := ""
@@ -681,7 +683,15 @@ func open_help_panel() -> void:
 	hint.dismiss()
 	level_picker.set_open(false)
 	var caption := "Level " + String(engine.levels[level_index]["id"]).replace("deluxe-", "")
-	help_panel.open(ui_root.size, help_panel_data(), caption)
+	var data := help_panel_data()
+	# Show the engine's suggested slot on the board. The first room may go
+	# anywhere, so an empty board gets no mark.
+	_help_hint = {}
+	var np: Dictionary = data.get("nextPick", {})
+	if not placed.is_empty() and String(np.get("kind", "")) in ["place", "move"] and np.has("x") and np.has("y"):
+		_help_hint = {"slot": Vector2i(int(np["x"]), int(np["y"])), "placed": placed.duplicate()}
+	help_panel.open(ui_root.size, data, caption)
+	_refresh_cells()
 
 func show_solution() -> void:
 	solution.start(String(engine.levels[level_index]["id"]))
@@ -1046,6 +1056,16 @@ func cell_state(slot: Vector2i) -> String:
 		return ""
 	return "loose" if spot_loose(focus, slot) else "ok"
 
+## The slot the last opened help panel suggested, or null. Only a visual mark;
+## it goes away when the layout changes or a run starts.
+func help_hint_slot():
+	if _help_hint.is_empty():
+		return null
+	if not _building() or _help_hint["placed"] != placed:
+		_help_hint = {}
+		return null
+	return _help_hint["slot"]
+
 ## Push the overlay to the board shader when the build state changes (a
 ## room placed or moved, a drag starting or ending, Play or Build). Cheap
 ## to check every frame; the texture is rewritten only on a change.
@@ -1053,7 +1073,8 @@ func _refresh_cells() -> void:
 	if _cell_img == null:
 		return
 	var focus := cell_focus()
-	var key := "%s|%s|%d" % [_building(), focus, placed.hash()]
+	var hint_slot = help_hint_slot()
+	var key := "%s|%s|%d|%s" % [_building(), focus, placed.hash(), str(hint_slot)]
 	if key == _cells_key:
 		return
 	_cells_key = key
@@ -1061,7 +1082,10 @@ func _refresh_cells() -> void:
 	for x in range(SLOTS_X.x, SLOTS_X.y + 1):
 		for y in range(SLOTS_Y.x, SLOTS_Y.y + 1):
 			var st := cell_state(Vector2i(x, y))
-			_cell_img.set_pixel(x - SLOTS_X.x, y - SLOTS_Y.x, colors.get(st, Color(0, 0, 0, 0)))
+			var color: Color = colors.get(st, Color(0, 0, 0, 0))
+			if hint_slot != null and Vector2i(x, y) == hint_slot and _in_board(Vector2i(x, y)):
+				color = CELL_HELP
+			_cell_img.set_pixel(x - SLOTS_X.x, y - SLOTS_Y.x, color)
 	_cell_tex.update(_cell_img)
 	ZorgLook.set_board_cells(_cell_tex, Vector2i(SLOTS_X.x, SLOTS_Y.x), Vector2i(SLOTS_X.y - SLOTS_X.x + 1, SLOTS_Y.y - SLOTS_Y.x + 1),
 		1.0 if _building() else 0.0, 0.32 if focus != "" else 0.10)
@@ -1862,6 +1886,7 @@ func _set_follow(on: bool) -> void:
 	cam.set_follow(on)
 
 func _on_reset() -> void:
+	_help_hint = {}
 	if solution and not solution.driving:
 		solution.stop()
 	if toast:
