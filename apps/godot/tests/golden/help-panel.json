@@ -136,7 +136,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place E(fire) 1 slot right of D(2).",
+       "text": "Next, place E(fire) 1 slot toward +x from D(2).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -272,7 +272,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "D(2) is not where the stored solution puts it. Move it 1 slot right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(2) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -360,7 +367,7 @@
        ]
       },
       {
-       "text": "D(2) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-13"
@@ -1828,6 +1835,47 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -1977,14 +2025,14 @@
        ]
       },
       {
-       "text": "A is elsewhere: the solution puts it 2 slots left of E(fire).",
+       "text": "A is elsewhere: the solution puts it 2 slots toward -x from E(fire).",
        "rules": [
         "FR-5",
         "FR-11"
        ]
       },
       {
-       "text": "D(2) is elsewhere: the solution puts it 1 slot left of E(fire).",
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward -x from E(fire).",
        "rules": [
         "FR-5",
         "FR-13"
@@ -2000,6 +2048,41 @@
        "text": "Your run won, like the stored solution.",
        "rules": [
         "FR-43"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
        ]
       }
      ]
@@ -2037,25 +2120,19 @@
     "levelId": "deluxe-1.1",
     "hasSolution": true,
     "nextPick": {
-     "kind": "move",
-     "roomId": "A:0",
-     "room": "A",
-     "x": -2,
-     "y": 2,
+     "kind": "complete",
      "lines": [
       {
-       "text": "A is not where the stored solution puts it. Move it 2 slots left of E(fire).",
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
        "rules": [
-        "FR-5",
-        "FR-6",
-        "FR-11"
+        "FR-46",
+        "FR-47"
        ]
       },
       {
-       "text": "In the solution: Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (7 of 10 other spots lose).",
+       "text": "Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.",
        "rules": [
-        "FR-11",
-        "FR-12",
+        "FR-8",
         "FR-43"
        ]
       }
@@ -2063,6 +2140,47 @@
     },
     "solution": {
      "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
       {
        "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
@@ -2132,17 +2250,462 @@
        ]
       },
       {
-       "text": "A is elsewhere: the solution puts it 2 slots left of E(fire).",
+       "text": "A is elsewhere: the solution puts it 2 slots toward -x from E(fire).",
        "rules": [
         "FR-5",
         "FR-11"
        ]
       },
       {
-       "text": "D(2) is elsewhere: the solution puts it 1 slot left of E(fire).",
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward -x from E(fire).",
        "rules": [
         "FR-5",
         "FR-13"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.1",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 3,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-1.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(2)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(2) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (7 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place D(2)): The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (7 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: E(fire), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.1",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 3,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-1.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(2)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(2) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (7 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place D(2)): The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (7 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: E(fire), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.1",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 3,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-1.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "Z:0",
+     "room": "Z",
+     "x": 4,
+     "y": 0,
+     "lines": [
+      {
+       "text": "Next, place Z 1 slot toward +x from E(fire).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "Why: Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (7 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (7 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place D(2)): The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (2 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (7 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]
@@ -2294,7 +2857,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place D(2) 1 slot right of D(1).",
+       "text": "Next, place D(2) 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -2444,7 +3007,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it 1 slot right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -2542,7 +3112,7 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-13"
@@ -4434,7 +5004,14 @@
      "y": 0,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it on the slot where D(2) is now (move D(2) away first).",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it on the slot where D(2) is now (move D(2) away first).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -4543,6 +5120,543 @@
        "rules": [
         "FR-5",
         "FR-13"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.2",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-1.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "D:1",
+     "room": "D(2)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Next, place D(2) 1 slot toward -y from D(1).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Why: this room is part of a winning route from your rooms; the 1 other spot tried also wins.",
+       "rules": [
+        "FR-5",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(2) at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Z at slot (3, 1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(3) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place D(2)): The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (4 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place D(3)): The Warrior takes 3 damage here. The Warrior dies here at step 14. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 14 and no one reached Zorg. Rule \"dist(D(1), D(3)) = 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(2), D(3), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(2) at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Z at slot (3, 1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(3) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.2",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-1.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(1)",
+     "x": 1,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place D(2)): The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (4 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place D(3)): The Warrior takes 3 damage here. The Warrior dies here at step 14. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 14 and no one reached Zorg. Rule \"dist(D(1), D(3)) = 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(2), D(3), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.2",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:1",
+      "x": 2,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-1.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "D:2",
+     "room": "D(3)",
+     "x": 3,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: Next, place D(3) 1 slot toward +x from D(2).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Why: The Warrior takes 3 damage here. The Warrior dies here at step 14. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place D(2)): The Warrior takes 2 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (4 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place D(3)): The Warrior takes 3 damage here. The Warrior dies here at step 14. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 14 and no one reached Zorg. Rule \"dist(D(1), D(3)) = 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(3), Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]
@@ -4694,7 +5808,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place D(1) 1 slot right of D(1).",
+       "text": "Next, place D(1) 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -4844,7 +5958,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it 1 slot below A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward -y from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -4942,7 +6063,7 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot below A.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -y from A.",
        "rules": [
         "FR-5",
         "FR-13"
@@ -6800,6 +7921,54 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -6998,21 +8167,21 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot right of D(1).",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-13"
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 2 slots right of D(1).",
+       "text": "E(fire) is elsewhere: the solution puts it 2 slots toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 2 slots right of D(1).",
+       "text": "Z is elsewhere: the solution puts it 2 slots toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-12"
@@ -7028,6 +8197,48 @@
        "text": "Your run won, like the stored solution.",
        "rules": [
         "FR-43"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
        ]
       }
      ]
@@ -7070,25 +8281,19 @@
     "levelId": "deluxe-1.3",
     "hasSolution": true,
     "nextPick": {
-     "kind": "move",
-     "roomId": "A:0",
-     "room": "A",
-     "x": 1,
-     "y": 1,
+     "kind": "complete",
      "lines": [
       {
-       "text": "A is not where the stored solution puts it. Move it on the slot where D(1) is now (move D(1) away first).",
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
        "rules": [
-        "FR-5",
-        "FR-6",
-        "FR-11"
+        "FR-46",
+        "FR-47"
        ]
       },
       {
-       "text": "In the solution: Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (11 of 12 other spots lose).",
+       "text": "Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.",
        "rules": [
-        "FR-11",
-        "FR-12",
+        "FR-8",
         "FR-43"
        ]
       }
@@ -7096,6 +8301,54 @@
     },
     "solution": {
      "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
       {
        "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
@@ -7182,24 +8435,603 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot right of D(1).",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-13"
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 2 slots right of D(1).",
+       "text": "E(fire) is elsewhere: the solution puts it 2 slots toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 2 slots right of D(1).",
+       "text": "Z is elsewhere: the solution puts it 2 slots toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-12"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.3",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 1
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-1.3",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "D:1",
+     "room": "D(1)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Next, place D(1) 1 slot toward -y from D(1).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Why: this room is part of a winning route from your rooms. Moving it elsewhere loses in 1 of 1 other spots tried.",
+       "rules": [
+        "FR-5",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (2, -1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Z at slot (1, -1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 17. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 5 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 17 and no one reached Zorg. Rule \"dist(A, Z) = 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -y from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(1), E(fire), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (2, -1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Z at slot (1, -1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.3",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 1
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-1.3",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(1)",
+     "x": 1,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward -y from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 17. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 5 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 17 and no one reached Zorg. Rule \"dist(A, Z) = 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -y from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(1), E(fire), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.3",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 1
+     },
+     {
+      "id": "D:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:1",
+      "x": 2,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-1.3",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "E:0",
+     "room": "E(fire)",
+     "x": 3,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: Next, place E(fire) 1 slot toward +x from D(1).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Why: The Warrior takes 3 damage here. The Warrior dies here at step 17. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 5 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 17. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 5 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 17 and no one reached Zorg. Rule \"dist(A, Z) = 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: E(fire), Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]
@@ -7343,7 +9175,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place Z 1 slot right of D(2).",
+       "text": "Next, place Z 1 slot toward +x from D(2).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -7475,7 +9307,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "D(2) is not where the stored solution puts it. Move it 1 slot right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(2) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -7566,7 +9405,7 @@
        ]
       },
       {
-       "text": "D(2) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-13"
@@ -9026,6 +10865,48 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Cast Attack(3) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -9156,14 +11037,14 @@
        ]
       },
       {
-       "text": "D(2) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-13"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 2 slots right of A.",
+       "text": "Z is elsewhere: the solution puts it 2 slots toward +x from A.",
        "rules": [
         "FR-5",
         "FR-12"
@@ -9182,6 +11063,42 @@
         "FR-43",
         "FR-44",
         "FR-47"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Cast Attack(3) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
        ]
       }
      ]
@@ -9214,14 +11131,232 @@
     "levelId": "deluxe-1.4",
     "hasSolution": true,
     "nextPick": {
+     "kind": "complete",
+     "spellId": 0,
+     "spell": "Attack(3)",
+     "afterSteps": 1,
+     "lines": [
+      {
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Your layout completes a winning route. Start the fight, then cast Attack(3) after step 1.",
+       "rules": [
+        "FR-8",
+        "FR-33",
+        "FR-34"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Cast Attack(3) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 7 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place D(2)): The Warrior takes 2 damage here. The Warrior dies here at step 4. Elsewhere it fails: the Warrior reaches Zorg at step 4 (2 of 2 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 7 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Cast Attack(3) after step 1): Attack(3) after step 1: the Warrior takes 3 damage. Without it: the Warrior reaches Zorg at step 9.",
+       "rules": [
+        "FR-12",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 4 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 3 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Z is elsewhere: the solution puts it 2 slots toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(2) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Cast Attack(3) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.4",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 3,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-1.4",
+    "hasSolution": true,
+    "nextPick": {
      "kind": "move",
      "roomId": "D:0",
      "room": "D(2)",
-     "x": 1,
+     "x": 2,
      "y": 0,
      "lines": [
       {
-       "text": "D(2) is not where the stored solution puts it. Move it 1 slot right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(2) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -9312,17 +11447,277 @@
        ]
       },
       {
-       "text": "D(2) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-13"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 2 slots right of A.",
+       "text": "Not placed yet: Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.4",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 3,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-1.4",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(2)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(2) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
-        "FR-12"
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 2 damage here. The Warrior dies here at step 4. Elsewhere it fails: the Warrior reaches Zorg at step 4 (2 of 2 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 7 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place D(2)): The Warrior takes 2 damage here. The Warrior dies here at step 4. Elsewhere it fails: the Warrior reaches Zorg at step 4 (2 of 2 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 7 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Cast Attack(3) after step 1): Attack(3) after step 1: the Warrior takes 3 damage. Without it: the Warrior reaches Zorg at step 9.",
+       "rules": [
+        "FR-12",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 4 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 3 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(2) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-1.4",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "Z:0",
+      "x": 3,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-1.4",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "complete",
+     "spellId": 0,
+     "spell": "Attack(3)",
+     "afterSteps": 1,
+     "lines": [
+      {
+       "text": "Your layout matches the stored solution. Start the fight, then cast Attack(3) after step 1.",
+       "rules": [
+        "FR-8",
+        "FR-33",
+        "FR-34"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 7 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place D(2)): The Warrior takes 2 damage here. The Warrior dies here at step 4. Elsewhere it fails: the Warrior reaches Zorg at step 4 (2 of 2 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 7 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Cast Attack(3) after step 1): Attack(3) after step 1: the Warrior takes 3 damage. Without it: the Warrior reaches Zorg at step 9.",
+       "rules": [
+        "FR-12",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 4 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "Your layout matches the stored solution (a shifted copy counts as the same layout).",
+       "rules": [
+        "FR-5",
+        "FR-6"
        ]
       }
      ]
@@ -9462,7 +11857,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place Z 1 slot right of A.",
+       "text": "Next, place Z 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -9591,7 +11986,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "E(fire) is not where the stored solution puts it. Move it 1 slot right of Z.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(fire) is not where the stored solution puts it. Move it 1 slot toward +x from Z.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -9676,7 +12078,7 @@
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 1 slot right of Z.",
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward +x from Z.",
        "rules": [
         "FR-5",
         "FR-14"
@@ -10912,6 +13314,48 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Attack(1) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -11038,14 +13482,14 @@
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 2 slots right of A.",
+       "text": "E(fire) is elsewhere: the solution puts it 2 slots toward +x from A.",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "Z is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-12"
@@ -11064,6 +13508,42 @@
         "FR-43",
         "FR-44",
         "FR-47"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Attack(1) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
        ]
       }
      ]
@@ -11096,14 +13576,229 @@
     "levelId": "deluxe-2.1",
     "hasSolution": true,
     "nextPick": {
+     "kind": "complete",
+     "spellId": 0,
+     "spell": "Attack(1)",
+     "afterSteps": 1,
+     "lines": [
+      {
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Your layout completes a winning route. Start the fight, then cast Attack(1) after step 1.",
+       "rules": [
+        "FR-8",
+        "FR-33",
+        "FR-34"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Attack(1) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Not critical: all 7 other spots tried still win.",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place E(fire)): No hero enters it; it only has to be placed. Not critical: all 7 other spots tried still win.",
+       "rules": [
+        "FR-5"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Not critical: all 2 other spots tried still win.",
+       "rules": [
+        "FR-5",
+        "FR-12",
+        "FR-21"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Cast Attack(1) after step 1): Attack(1) after step 1: the Elf takes 1 damage, the Warrior takes 1 damage; kills the Elf, the Warrior. Without it: the Elf reaches Zorg at step 4.",
+       "rules": [
+        "FR-12",
+        "FR-28",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 1 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 3 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(fire) is elsewhere: the solution puts it 2 slots toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Z is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Attack(1) after step 1.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-34"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.1",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 4,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-2.1",
+    "hasSolution": true,
+    "nextPick": {
      "kind": "move",
      "roomId": "E:0",
      "room": "E(fire)",
-     "x": 2,
+     "x": 3,
      "y": 0,
      "lines": [
       {
-       "text": "E(fire) is not where the stored solution puts it. Move it 2 slots right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(fire) is not where the stored solution puts it. Move it 2 slots toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -11188,17 +13883,268 @@
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 2 slots right of A.",
+       "text": "E(fire) is elsewhere: the solution puts it 2 slots toward +x from A.",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "Not placed yet: Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.1",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 4,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-2.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "E:0",
+     "room": "E(fire)",
+     "x": 3,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(fire) is not where the stored solution puts it. Move it 2 slots toward +x from A.",
        "rules": [
         "FR-5",
-        "FR-12"
+        "FR-6",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "In the solution: No hero enters it; it only has to be placed. Not critical: all 7 other spots tried still win.",
+       "rules": [
+        "FR-5"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Not critical: all 7 other spots tried still win.",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place E(fire)): No hero enters it; it only has to be placed. Not critical: all 7 other spots tried still win.",
+       "rules": [
+        "FR-5"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Not critical: all 2 other spots tried still win.",
+       "rules": [
+        "FR-5",
+        "FR-12",
+        "FR-21"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Cast Attack(1) after step 1): Attack(1) after step 1: the Elf takes 1 damage, the Warrior takes 1 damage; kills the Elf, the Warrior. Without it: the Elf reaches Zorg at step 4.",
+       "rules": [
+        "FR-12",
+        "FR-28",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 1 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 3 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(fire) is elsewhere: the solution puts it 2 slots toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Not placed yet: Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.1",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 3,
+      "y": 0
+     },
+     {
+      "id": "Z:0",
+      "x": 2,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-2.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "complete",
+     "spellId": 0,
+     "spell": "Attack(1)",
+     "afterSteps": 1,
+     "lines": [
+      {
+       "text": "Your layout matches the stored solution. Start the fight, then cast Attack(1) after step 1.",
+       "rules": [
+        "FR-8",
+        "FR-33",
+        "FR-34"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Not critical: all 7 other spots tried still win.",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place E(fire)): No hero enters it; it only has to be placed. Not critical: all 7 other spots tried still win.",
+       "rules": [
+        "FR-5"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Not critical: all 2 other spots tried still win.",
+       "rules": [
+        "FR-5",
+        "FR-12",
+        "FR-21"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Cast Attack(1) after step 1): Attack(1) after step 1: the Elf takes 1 damage, the Warrior takes 1 damage; kills the Elf, the Warrior. Without it: the Elf reaches Zorg at step 4.",
+       "rules": [
+        "FR-12",
+        "FR-28",
+        "FR-32",
+        "FR-33",
+        "FR-34",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 1 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "Your layout matches the stored solution (a shifted copy counts as the same layout).",
+       "rules": [
+        "FR-5",
+        "FR-6"
        ]
       }
      ]
@@ -11354,7 +14300,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place E(water) 3 slots right of E(fire).",
+       "text": "Next, place E(water) 3 slots toward +x from E(fire).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -11510,7 +14456,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "E(fire) is not where the stored solution puts it. Move it 1 slot right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(fire) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -11613,7 +14566,7 @@
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-14"
@@ -13484,6 +16437,54 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -13687,21 +16688,21 @@
        ]
       },
       {
-       "text": "E(water) is elsewhere: the solution puts it 4 slots right of A.",
+       "text": "E(water) is elsewhere: the solution puts it 4 slots toward +x from A.",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "E(ice) is elsewhere: the solution puts it 1 slot right of E(water).",
+       "text": "E(ice) is elsewhere: the solution puts it 1 slot toward +x from E(water).",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 2 slots right of E(water).",
+       "text": "Z is elsewhere: the solution puts it 2 slots toward +x from E(water).",
        "rules": [
         "FR-5",
         "FR-12"
@@ -13717,6 +16718,48 @@
        "text": "Your run won, like the stored solution.",
        "rules": [
         "FR-43"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
        ]
       }
      ]
@@ -13759,6 +16802,251 @@
     "levelId": "deluxe-2.2",
     "hasSolution": true,
     "nextPick": {
+     "kind": "complete",
+     "lines": [
+      {
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.",
+       "rules": [
+        "FR-8",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: Elf 1 reaches Zorg at step 5 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place E(fire)): Elf 1 takes 3 damage here. Elf 2 takes 3 damage here. Elf 1 dies here at step 7. Elsewhere it fails: Elf 1 reaches Zorg at step 5 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place E(water)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (4 of 13 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place E(ice)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 14 and no one reached Zorg. Rule \"dist(A, Z) != 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(fire) is elsewhere: the solution puts it on the slot where E(water) is now.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) is elsewhere: the solution puts it 4 slots toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) is elsewhere: the solution puts it 1 slot toward +x from E(water).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Z is elsewhere: the solution puts it 2 slots toward +x from E(water).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.2",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 2,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-2.2",
+    "hasSolution": true,
+    "nextPick": {
      "kind": "move",
      "roomId": "E:0",
      "room": "E(fire)",
@@ -13766,7 +17054,14 @@
      "y": 0,
      "lines": [
       {
-       "text": "E(fire) is not where the stored solution puts it. Move it on the slot where E(water) is now (move E(water) away first).",
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(fire) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -13869,31 +17164,325 @@
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it on the slot where E(water) is now.",
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "E(water) is elsewhere: the solution puts it 4 slots right of A.",
+       "text": "Not placed yet: E(water), E(ice), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.2",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 2,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-2.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "E:0",
+     "room": "E(fire)",
+     "x": 1,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(fire) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "In the solution: Elf 1 takes 3 damage here. Elf 2 takes 3 damage here. Elf 1 dies here at step 7. Elsewhere it fails: Elf 1 reaches Zorg at step 5 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: Elf 1 reaches Zorg at step 5 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place E(fire)): Elf 1 takes 3 damage here. Elf 2 takes 3 damage here. Elf 1 dies here at step 7. Elsewhere it fails: Elf 1 reaches Zorg at step 5 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place E(water)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (4 of 13 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place E(ice)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 14 and no one reached Zorg. Rule \"dist(A, Z) != 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-14"
        ]
       },
       {
-       "text": "E(ice) is elsewhere: the solution puts it 1 slot right of E(water).",
+       "text": "Not placed yet: E(water), E(ice), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.2",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:1",
+      "x": 4,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-2.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "E:2",
+     "room": "E(ice)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: Next, place E(ice) 1 slot toward +x from E(fire).",
        "rules": [
         "FR-5",
+        "FR-6",
         "FR-14"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 2 slots right of E(water).",
+       "text": "Why: No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-21",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: Elf 1 reaches Zorg at step 5 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place E(fire)): Elf 1 takes 3 damage here. Elf 2 takes 3 damage here. Elf 1 dies here at step 7. Elsewhere it fails: Elf 1 reaches Zorg at step 5 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place E(water)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (4 of 13 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place E(ice)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: Elf 1 reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-21",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 14 and no one reached Zorg. Rule \"dist(A, Z) != 2\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 5 rooms are placed as in the stored solution.",
        "rules": [
         "FR-5",
-        "FR-12"
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: E(ice), Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]
@@ -14055,7 +17644,7 @@
      "y": 2,
      "lines": [
       {
-       "text": "Next, place D(1) 1 slot right of D(1).",
+       "text": "Next, place D(1) 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -14220,7 +17809,14 @@
      "y": 2,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it 1 slot above A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +y from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -14328,7 +17924,7 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot above A.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +y from A.",
        "rules": [
         "FR-5",
         "FR-13"
@@ -16174,6 +19770,61 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -16375,7 +20026,7 @@
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 1 slot right of D(1).",
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-14"
@@ -16389,7 +20040,7 @@
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 1 slot right of D(1).",
+       "text": "Z is elsewhere: the solution puts it 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-12"
@@ -16405,6 +20056,55 @@
        "text": "Your run won, like the stored solution.",
        "rules": [
         "FR-43"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
        ]
       }
      ]
@@ -16452,14 +20152,549 @@
     "levelId": "deluxe-2.4",
     "hasSolution": true,
     "nextPick": {
-     "kind": "move",
-     "roomId": "D:0",
+     "kind": "complete",
+     "lines": [
+      {
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.",
+       "rules": [
+        "FR-8",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place E(fire)): The Warrior takes 2 damage here. The Warrior dies here at step 16. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Place E(water)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (14 of 14 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 16 and no one reached Zorg. Rule \"∃s ∈ Π, dist(s, A) = dist(s, Z) = 1\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "2 of 6 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it on the slot where E(water) is now.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward +x from D(1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) is elsewhere: the solution puts it on the slot where D(1) is now.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Z is elsewhere: the solution puts it 1 slot toward +x from D(1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.4",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 2
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-2.4",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "D:1",
      "room": "D(1)",
-     "x": 0,
+     "x": 2,
      "y": 1,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it on the slot where E(water) is now (move E(water) away first).",
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Next, place D(1) 1 slot toward -y from D(1).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Why: this room is part of a winning route from your rooms. Moving it elsewhere loses in 9 of 9 other spots tried.",
+       "rules": [
+        "FR-5",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place E(fire)): The Warrior takes 2 damage here. The Warrior dies here at step 16. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Place E(water)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (14 of 14 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 16 and no one reached Zorg. Rule \"∃s ∈ Π, dist(s, A) = dist(s, Z) = 1\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 6 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +y from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(1), E(fire), E(water), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(water) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.4",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 2
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-2.4",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(1)",
+     "x": 1,
+     "y": 1,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +y from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -16560,38 +20795,182 @@
     "compare": {
      "lines": [
       {
-       "text": "2 of 6 rooms are placed as in the stored solution.",
+       "text": "1 of 6 rooms are placed as in the stored solution.",
        "rules": [
         "FR-5",
         "FR-6"
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it on the slot where E(water) is now.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +y from A.",
        "rules": [
         "FR-5",
         "FR-13"
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 1 slot right of D(1).",
+       "text": "Not placed yet: D(1), E(fire), E(water), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.4",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 1,
+      "y": 1
+     },
+     {
+      "id": "D:1",
+      "x": 2,
+      "y": 1
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-2.4",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "E:0",
+     "room": "E(fire)",
+     "x": 3,
+     "y": 1,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: Next, place E(fire) 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
+        "FR-6",
         "FR-14"
        ]
       },
       {
-       "text": "E(water) is elsewhere: the solution puts it on the slot where D(1) is now.",
+       "text": "Why: The Warrior takes 2 damage here. The Warrior dies here at step 16. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 13 other spots lose).",
        "rules": [
-        "FR-5",
-        "FR-14"
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
        ]
       },
       {
-       "text": "Z is elsewhere: the solution puts it 1 slot right of D(1).",
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 12 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 9 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place E(fire)): The Warrior takes 2 damage here. The Warrior dies here at step 16. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Place E(water)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (14 of 14 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 16 and no one reached Zorg. Rule \"∃s ∈ Π, dist(s, A) = dist(s, Z) = 1\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 6 rooms are placed as in the stored solution.",
        "rules": [
         "FR-5",
-        "FR-12"
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: E(fire), E(water), Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]
@@ -16755,7 +21134,7 @@
      "y": 2,
      "lines": [
       {
-       "text": "Next, place E(fire) 1 slot above D(1).",
+       "text": "Next, place E(fire) 1 slot toward +y from D(1).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -16923,7 +21302,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it 1 slot left of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward -x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -17033,7 +21419,7 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot left of A.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -x from A.",
        "rules": [
         "FR-5",
         "FR-13"
@@ -18764,6 +23150,61 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -18942,14 +23383,14 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot left of A.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -x from A.",
        "rules": [
         "FR-5",
         "FR-13"
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 1 slot left of E(ice).",
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward -x from E(ice).",
        "rules": [
         "FR-5",
         "FR-14"
@@ -18965,6 +23406,55 @@
        "text": "Your run won, like the stored solution.",
        "rules": [
         "FR-43"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
        ]
       }
      ]
@@ -19012,14 +23502,274 @@
     "levelId": "deluxe-2.5",
     "hasSolution": true,
     "nextPick": {
+     "kind": "complete",
+     "lines": [
+      {
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.",
+       "rules": [
+        "FR-8",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 10 (14 of 15 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 10 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 5 (13 of 14 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place D(1)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (5 of 12 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-13",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Place E(ice)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (6 of 6 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 5 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 12 and no one reached Zorg. Rule \"∃s ∈ Π, dist(s, A) = dist(s, Z) = 1\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "4 of 6 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) is elsewhere: the solution puts it 1 slot toward -x from E(ice).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "D(1) at slot (2, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(fire) at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "E(ice) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.5",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-2.5",
+    "hasSolution": true,
+    "nextPick": {
      "kind": "move",
      "roomId": "D:0",
      "room": "D(1)",
-     "x": -1,
+     "x": 1,
      "y": 0,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it 1 slot left of A.",
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward -x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -19122,24 +23872,347 @@
     "compare": {
      "lines": [
       {
-       "text": "4 of 6 rooms are placed as in the stored solution.",
+       "text": "1 of 6 rooms are placed as in the stored solution.",
        "rules": [
         "FR-5",
         "FR-6"
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot left of A.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -x from A.",
        "rules": [
         "FR-5",
         "FR-13"
        ]
       },
       {
-       "text": "E(fire) is elsewhere: the solution puts it 1 slot left of E(ice).",
+       "text": "Not placed yet: E(fire), D(1), E(ice), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.5",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-2.5",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(1)",
+     "x": 1,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward -x from A.",
        "rules": [
         "FR-5",
-        "FR-14"
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 10 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 10 (14 of 15 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 10 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 5 (13 of 14 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place D(1)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (5 of 12 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-13",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Place E(ice)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (6 of 6 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 5 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 12 and no one reached Zorg. Rule \"∃s ∈ Π, dist(s, A) = dist(s, Z) = 1\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 6 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward -x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: E(fire), D(1), E(ice), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-2.5",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 1,
+      "y": 1
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-2.5",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "D:1",
+     "room": "D(1)",
+     "x": 4,
+     "y": 1,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: Next, place D(1) 2 slots toward +x and 1 slot toward +y from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Why: No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (5 of 12 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-13",
+        "FR-20",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 10 (14 of 15 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place D(1)): The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 10 (12 of 13 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place E(fire)): The Warrior takes 3 damage here. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 5 (13 of 14 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place D(1)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (5 of 12 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-13",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Place E(ice)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (6 of 6 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-14",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 5 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 12 and no one reached Zorg. Rule \"∃s ∈ Π, dist(s, A) = dist(s, Z) = 1\" holds.",
+       "rules": [
+        "FR-10",
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 6 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(1), E(ice), Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]
@@ -19281,7 +24354,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place P(1, 1) 1 slot right of E(poison).",
+       "text": "Next, place P(1, 1) 1 slot toward +x from E(poison).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -19416,7 +24489,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "E(poison) is not where the stored solution puts it. Move it 1 slot right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(poison) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -19505,7 +24585,7 @@
        ]
       },
       {
-       "text": "E(poison) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "E(poison) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-14"
@@ -21347,6 +26427,418 @@
    }
   },
   {
+   "levelId": "deluxe-4.1",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 3,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-4.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "E:0",
+     "room": "E(poison)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(poison) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior heals 3 here. The Warrior takes 9 damage here over 2 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 12 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 17 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place E(poison)): The Warrior heals 3 here. The Warrior takes 9 damage here over 2 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 12 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place P(1, 1)): The Warrior is sent back to E(poison). Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-15",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 17 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(poison) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Not placed yet: P(1, 1), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-4.1",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 3,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-4.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "E:0",
+     "room": "E(poison)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(poison) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior heals 3 here. The Warrior takes 9 damage here over 2 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 12 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 17 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place E(poison)): The Warrior heals 3 here. The Warrior takes 9 damage here over 2 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 12 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place P(1, 1)): The Warrior is sent back to E(poison). Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-15",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 17 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(poison) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Not placed yet: P(1, 1), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-4.1",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "P:0",
+      "x": 3,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-4.1",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "Z:0",
+     "room": "Z",
+     "x": 4,
+     "y": 0,
+     "lines": [
+      {
+       "text": "Next, place Z 1 slot toward +x from P(1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "Why: Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 17 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 6 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 6 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 17 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 6 (Place E(poison)): The Warrior heals 3 here. The Warrior takes 9 damage here over 2 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 12 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 6 (Place P(1, 1)): The Warrior is sent back to E(poison). Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-15",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 6 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 17 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 6 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
    "levelId": "deluxe-4.3",
    "name": "empty",
    "input": {
@@ -21503,7 +26995,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place D(11) 1 slot right of E(poison).",
+       "text": "Next, place D(11) 1 slot toward +x from E(poison).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -21660,7 +27152,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "D(11) is not where the stored solution puts it. Move it 1 slot right of E(poison).",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(11) is not where the stored solution puts it. Move it 1 slot toward +x from E(poison).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -21770,7 +27269,7 @@
        ]
       },
       {
-       "text": "D(11) is elsewhere: the solution puts it 1 slot right of E(poison).",
+       "text": "D(11) is elsewhere: the solution puts it 1 slot toward +x from E(poison).",
        "rules": [
         "FR-5",
         "FR-13"
@@ -24332,6 +29831,63 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(11) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(poison) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 9.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 10.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -24516,14 +30072,14 @@
        ]
       },
       {
-       "text": "A is elsewhere: the solution puts it 2 slots left of D(11).",
+       "text": "A is elsewhere: the solution puts it 2 slots toward -x from D(11).",
        "rules": [
         "FR-5",
         "FR-11"
        ]
       },
       {
-       "text": "E(poison) is elsewhere: the solution puts it 1 slot left of D(11).",
+       "text": "E(poison) is elsewhere: the solution puts it 1 slot toward -x from D(11).",
        "rules": [
         "FR-5",
         "FR-14"
@@ -24549,6 +30105,57 @@
         "FR-43",
         "FR-44",
         "FR-47"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(11) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(poison) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 9.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 10.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
        ]
       }
      ]
@@ -24586,32 +30193,87 @@
     "levelId": "deluxe-4.3",
     "hasSolution": true,
     "nextPick": {
-     "kind": "move",
-     "roomId": "A:0",
-     "room": "A",
-     "x": -2,
-     "y": 2,
+     "kind": "complete",
+     "spellId": 0,
+     "spell": "Teleport(2)",
+     "afterSteps": 9,
      "lines": [
       {
-       "text": "A is not where the stored solution puts it. Move it 2 slots left of D(11).",
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
        "rules": [
-        "FR-5",
-        "FR-6",
-        "FR-11"
+        "FR-46",
+        "FR-47"
        ]
       },
       {
-       "text": "In the solution: Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "text": "Your layout completes a winning route. Start the fight, then cast Teleport(2) after step 9.",
        "rules": [
-        "FR-11",
-        "FR-12",
-        "FR-43"
+        "FR-8",
+        "FR-33",
+        "FR-35"
        ]
       }
      ]
     },
     "solution": {
      "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(11) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(poison) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 9.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 10.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
       {
        "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
@@ -24703,17 +30365,546 @@
        ]
       },
       {
-       "text": "A is elsewhere: the solution puts it 2 slots left of D(11).",
+       "text": "A is elsewhere: the solution puts it 2 slots toward -x from D(11).",
        "rules": [
         "FR-5",
         "FR-11"
        ]
       },
       {
-       "text": "E(poison) is elsewhere: the solution puts it 1 slot left of D(11).",
+       "text": "E(poison) is elsewhere: the solution puts it 1 slot toward -x from D(11).",
        "rules": [
         "FR-5",
         "FR-14"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (1, 2).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(11) at slot (0, 2).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "E(poison) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 9.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
+       ]
+      },
+      {
+       "text": "Cast Teleport(2) after step 10.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-4.3",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 3,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-4.3",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "E:0",
+     "room": "E(poison)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(poison) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior heals 3 here. The Warrior takes 12 damage here. The Warrior dies here at step 13. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place E(poison)): The Warrior heals 3 here. The Warrior takes 12 damage here. The Warrior dies here at step 13. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place D(11)): The Warrior takes 11 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Cast Teleport(2) after step 9): Teleport(2) after step 9: the Warrior goes back to E(poison). Without it: rule \"no hero may drop below 0 HP\" breaks.",
+       "rules": [
+        "FR-12",
+        "FR-32",
+        "FR-33",
+        "FR-35",
+        "FR-43",
+        "FR-44"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Cast Teleport(2) after step 10): Teleport(2) after step 10: the Warrior goes back to E(poison). Without it: rule \"no hero may drop below 0 HP\" breaks.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35",
+        "FR-43",
+        "FR-44"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 13 and no one reached Zorg. Rule \"no hero may drop below 0 HP\" holds.",
+       "rules": [
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(poison) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(11), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-4.3",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 3,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-4.3",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "E:0",
+     "room": "E(poison)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: E(poison) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior heals 3 here. The Warrior takes 12 damage here. The Warrior dies here at step 13. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place E(poison)): The Warrior heals 3 here. The Warrior takes 12 damage here. The Warrior dies here at step 13. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place D(11)): The Warrior takes 11 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Cast Teleport(2) after step 9): Teleport(2) after step 9: the Warrior goes back to E(poison). Without it: rule \"no hero may drop below 0 HP\" breaks.",
+       "rules": [
+        "FR-12",
+        "FR-32",
+        "FR-33",
+        "FR-35",
+        "FR-43",
+        "FR-44"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Cast Teleport(2) after step 10): Teleport(2) after step 10: the Warrior goes back to E(poison). Without it: rule \"no hero may drop below 0 HP\" breaks.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35",
+        "FR-43",
+        "FR-44"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 13 and no one reached Zorg. Rule \"no hero may drop below 0 HP\" holds.",
+       "rules": [
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "E(poison) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-14"
+       ]
+      },
+      {
+       "text": "Not placed yet: D(11), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-4.3",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "E:0",
+      "x": 2,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 3,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-4.3",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "Z:0",
+     "room": "Z",
+     "x": 4,
+     "y": 0,
+     "lines": [
+      {
+       "text": "Next, place Z 1 slot toward +x from D(11).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "Why: Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 8 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 8 (Place E(poison)): The Warrior heals 3 here. The Warrior takes 12 damage here. The Warrior dies here at step 13. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-14",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 8 (Place D(11)): The Warrior takes 11 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 3 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 8 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 20 (8 of 10 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 8 (Cast Teleport(2) after step 9): Teleport(2) after step 9: the Warrior goes back to E(poison). Without it: rule \"no hero may drop below 0 HP\" breaks.",
+       "rules": [
+        "FR-12",
+        "FR-32",
+        "FR-33",
+        "FR-35",
+        "FR-43",
+        "FR-44"
+       ]
+      },
+      {
+       "text": "Step 7 of 8 (Cast Teleport(2) after step 10): Teleport(2) after step 10: the Warrior goes back to E(poison). Without it: rule \"no hero may drop below 0 HP\" breaks.",
+       "rules": [
+        "FR-32",
+        "FR-33",
+        "FR-35",
+        "FR-43",
+        "FR-44"
+       ]
+      },
+      {
+       "text": "Step 8 of 8 (Result): All heroes are dead by step 13 and no one reached Zorg. Rule \"no hero may drop below 0 HP\" holds.",
+       "rules": [
+        "FR-28",
+        "FR-43",
+        "FR-44"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 4 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]
@@ -24867,7 +31058,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "Next, place O(1) 3 slots right of D(1).",
+       "text": "Next, place O(1) 3 slots toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -25021,7 +31212,14 @@
      "y": 1,
      "lines": [
       {
-       "text": "D(1) is not where the stored solution puts it. Move it 1 slot right of A.",
+       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -25122,7 +31320,7 @@
        ]
       },
       {
-       "text": "D(1) is elsewhere: the solution puts it 1 slot right of A.",
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-13"
@@ -26823,6 +33021,54 @@
     "solution": {
      "lines": [
       {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "O(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-16"
+       ]
+      },
+      {
+       "text": "T(1, fire) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-17"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
+      {
        "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
         "FR-7",
@@ -26992,7 +33238,7 @@
        ]
       },
       {
-       "text": "A is elsewhere: the solution puts it 1 slot left of and 1 slot below D(1).",
+       "text": "A is elsewhere: the solution puts it 1 slot toward -x and 1 slot toward -y from D(1).",
        "rules": [
         "FR-5",
         "FR-11"
@@ -27006,7 +33252,7 @@
        ]
       },
       {
-       "text": "O(1) is elsewhere: the solution puts it 1 slot right of Z.",
+       "text": "O(1) is elsewhere: the solution puts it 1 slot toward +x from Z.",
        "rules": [
         "FR-5",
         "FR-16"
@@ -27022,6 +33268,48 @@
        "text": "Your run won, like the stored solution.",
        "rules": [
         "FR-43"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "O(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-16"
+       ]
+      },
+      {
+       "text": "T(1, fire) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-17"
        ]
       }
      ]
@@ -27064,25 +33352,19 @@
     "levelId": "deluxe-5.2",
     "hasSolution": true,
     "nextPick": {
-     "kind": "move",
-     "roomId": "A:0",
-     "room": "A",
-     "x": -1,
-     "y": 0,
+     "kind": "complete",
      "lines": [
       {
-       "text": "A is not where the stored solution puts it. Move it 1 slot left of and 1 slot below D(1).",
+       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
        "rules": [
-        "FR-5",
-        "FR-6",
-        "FR-11"
+        "FR-46",
+        "FR-47"
        ]
       },
       {
-       "text": "In the solution: Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (10 of 13 other spots lose).",
+       "text": "Your layout completes a winning route. Start the fight: the heroes all die before reaching Zorg.",
        "rules": [
-        "FR-11",
-        "FR-12",
+        "FR-8",
         "FR-43"
        ]
       }
@@ -27090,6 +33372,54 @@
     },
     "solution": {
      "lines": [
+      {
+       "text": "Route found from your current layout (keeps your placed rooms where they are):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "O(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-16"
+       ]
+      },
+      {
+       "text": "T(1, fire) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-17"
+       ]
+      },
+      {
+       "text": "Stored solution, for reference:",
+       "rules": [
+        "FR-47"
+       ]
+      },
       {
        "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
@@ -27171,7 +33501,7 @@
        ]
       },
       {
-       "text": "A is elsewhere: the solution puts it 1 slot left of and 1 slot below D(1).",
+       "text": "A is elsewhere: the solution puts it 1 slot toward -x and 1 slot toward -y from D(1).",
        "rules": [
         "FR-5",
         "FR-11"
@@ -27185,10 +33515,509 @@
        ]
       },
       {
-       "text": "O(1) is elsewhere: the solution puts it 1 slot right of Z.",
+       "text": "O(1) is elsewhere: the solution puts it 1 slot toward +x from Z.",
        "rules": [
         "FR-5",
         "FR-16"
+       ]
+      },
+      {
+       "text": "A winning route from your current layout (different from the stored solution):",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "A at slot (0, 0).",
+       "rules": [
+        "FR-5",
+        "FR-11"
+       ]
+      },
+      {
+       "text": "Z at slot (2, 0).",
+       "rules": [
+        "FR-5",
+        "FR-12"
+       ]
+      },
+      {
+       "text": "D(1) at slot (0, 1).",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "O(1) at slot (1, 1).",
+       "rules": [
+        "FR-5",
+        "FR-16"
+       ]
+      },
+      {
+       "text": "T(1, fire) at slot (1, 0).",
+       "rules": [
+        "FR-5",
+        "FR-17"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-5.2",
+   "name": "two-rooms-off",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ]
+   },
+   "expect": {
+    "levelId": "deluxe-5.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(1)",
+     "x": 1,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 5 damage here over 5 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 5 damage here over 5 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place O(1)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 13 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-16",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place T(1, fire)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-17",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: O(1), T(1, fire), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-5.2",
+   "name": "two-rooms-off-budget-3",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 2,
+      "y": 1
+     }
+    ],
+    "maxNodes": 3
+   },
+   "expect": {
+    "levelId": "deluxe-5.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(1)",
+     "x": 1,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "In the solution: The Warrior takes 5 damage here over 5 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 5 damage here over 5 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place O(1)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 13 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-16",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place T(1, fire)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-17",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "1 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "D(1) is elsewhere: the solution puts it 1 slot toward +x from A.",
+       "rules": [
+        "FR-5",
+        "FR-13"
+       ]
+      },
+      {
+       "text": "Not placed yet: O(1), T(1, fire), Z.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "levelId": "deluxe-5.2",
+   "name": "prefix-three-budget-1",
+   "input": {
+    "placements": [
+     {
+      "id": "A:0",
+      "x": 0,
+      "y": 0
+     },
+     {
+      "id": "D:0",
+      "x": 1,
+      "y": 0
+     },
+     {
+      "id": "O:0",
+      "x": 4,
+      "y": 0
+     }
+    ],
+    "maxNodes": 1
+   },
+   "expect": {
+    "levelId": "deluxe-5.2",
+    "hasSolution": true,
+    "nextPick": {
+     "kind": "place",
+     "roomId": "T:0",
+     "room": "T(1, fire)",
+     "x": 2,
+     "y": 0,
+     "lines": [
+      {
+       "text": "No win found from this layout within the search limit.",
+       "rules": [
+        "FR-46",
+        "FR-47"
+       ]
+      },
+      {
+       "text": "Fallback, the stored solution: Next, place T(1, fire) 1 slot toward +x from D(1).",
+       "rules": [
+        "FR-5",
+        "FR-6",
+        "FR-17"
+       ]
+      },
+      {
+       "text": "Why: No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-17",
+        "FR-20",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "solution": {
+     "lines": [
+      {
+       "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
+       "rules": [
+        "FR-7",
+        "FR-31"
+       ]
+      },
+      {
+       "text": "Step 2 of 7 (Place A): Heroes spawn here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (10 of 13 other spots lose).",
+       "rules": [
+        "FR-11",
+        "FR-12",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 3 of 7 (Place D(1)): The Warrior takes 5 damage here over 5 entries. The Warrior dies here at step 12. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-13",
+        "FR-28",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 4 of 7 (Place O(1)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 13 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-16",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 5 of 7 (Place T(1, fire)): No hero enters it, but where it sits changes the heroes' path. Elsewhere it fails: the Warrior reaches Zorg at step 4 (4 of 4 other spots lose).",
+       "rules": [
+        "FR-6",
+        "FR-12",
+        "FR-17",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 6 of 7 (Place Z): Zorg's room: the heroes head here; no one may get in. Elsewhere it fails: the Warrior reaches Zorg at step 4 (3 of 4 other spots lose).",
+       "rules": [
+        "FR-12",
+        "FR-20",
+        "FR-43"
+       ]
+      },
+      {
+       "text": "Step 7 of 7 (Result): All heroes are dead by step 12 and no one reached Zorg.",
+       "rules": [
+        "FR-28",
+        "FR-43"
+       ]
+      }
+     ]
+    },
+    "runLog": {
+     "lines": [
+      {
+       "text": "No run yet. Place every room, then press Play or Step.",
+       "rules": [
+        "FR-8"
+       ]
+      }
+     ]
+    },
+    "compare": {
+     "lines": [
+      {
+       "text": "3 of 5 rooms are placed as in the stored solution.",
+       "rules": [
+        "FR-5",
+        "FR-6"
+       ]
+      },
+      {
+       "text": "Not placed yet: T(1, fire), Z.",
+       "rules": [
+        "FR-8"
        ]
       }
      ]

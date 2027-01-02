@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Help panel, layer 1 (proposed FR-48): records what the TS engine's
+// Help panel, (FR-48): records what the TS engine's
 // helpPanel() answers for a fixed set of boards and runs of every shipped
 // level, into apps/godot/tests/golden/help-panel.json. The Godot parity
 // test replays the same inputs through the GDScript port
@@ -119,6 +119,13 @@ for (const { id } of index) {
     const run = replay(level, stored.solution, layoutOf(level, placements), []);
     add(id, "other-layout-run", level, sol, { placements, turns: run.turns, running: true, outcome: run.outcome, scoreOutcome: run.scoreOutcome });
     add(id, "other-layout-build", level, sol, { placements });
+  }
+  // FR-48 re-search: two rooms down, the second one slot off in both axes.
+  if (order.length >= 3) {
+    const off = order.slice(0, 2).map((p, i) => (i === 1 ? { ...p, x: p.x + 1, y: p.y + 1 } : { ...p }));
+    add(id, "two-rooms-off", level, sol, { placements: off });
+    add(id, "two-rooms-off-budget-3", level, sol, { placements: off, maxNodes: 3 });
+    add(id, "prefix-three-budget-1", level, sol, { placements: order.slice(0, 3), maxNodes: 1 });
   }
 }
 

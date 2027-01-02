@@ -9,7 +9,9 @@
 import type { LevelDef } from "./level.js";
 import { enumerateSuppliedRooms, validateLayout, type DungeonLayout } from "./placement.js";
 import { scoreLevel } from "./constraints.js";
-import { searchTargetFreeCasts, TARGET_FREE_CAST_CAPS, verifySolution, type StoredSolution } from "./solution.js";
+import { verifySolution, type StoredSolution } from "./solution.js";
+import { canCastNow, castSpell, createRun, stepRun, type SimulationState } from "./simulation.js";
+import { SpellCastError } from "./spells.js";
 import type { HelpPlacement, HelpSolution } from "./help-panel.js";
 
 /** Node budget for one next-pick search (one node = one room placed in the search tree). */
@@ -37,21 +39,117 @@ function layoutOf(level: LevelDef, placements: HelpPlacement[]): DungeonLayout {
   } as DungeonLayout;
 }
 
+type Cast = { afterSteps: number; spellId: number };
+
+/**
+ * Canonical state key shared with the GDScript port: every field except the
+ * event log, the level and stepCount, object keys sorted, Maps as sorted
+ * [key, value] lists, integral numbers printed without a decimal point.
+ */
+export function canonicalKey(state: object): string {
+  const { events, level, stepCount, ...rest } = state as Record<string, unknown>;
+  void events;
+  void level;
+  void stepCount;
+  const norm = (v: unknown): unknown => {
+    if (v instanceof Map) return [...v.entries()].map(([a, b]) => [norm(a), norm(b)]).sort((a, b) => (JSON.stringify(a) < JSON.stringify(b) ? -1 : 1));
+    if (v instanceof Set) return [...v].map(norm).sort();
+    if (Array.isArray(v)) return v.map(norm);
+    if (v && typeof v === "object") {
+      const o: Record<string, unknown> = {};
+      for (const k of Object.keys(v as object).sort()) o[k] = norm((v as Record<string, unknown>)[k]);
+      return o;
+    }
+    return v;
+  };
+  return JSON.stringify(norm(rest));
+}
+
+/**
+ * FR-46 style cast search written so the GDScript port can copy it step for
+ * step: depth-first over "cast an unused spell now, or let the heroes act",
+ * identical unused spells tried once, branches that reach a state already
+ * stood on are dropped (the run is deterministic), bounded by maxRuns
+ * branches and maxSteps actions. Returns the first plan whose run ends in a
+ * run win (level rules are checked afterwards by the caller).
+ */
+export function portableCastSearch(level: LevelDef, layout: DungeonLayout, maxRuns = 3000, maxSteps = 300, stallSteps = 40): Cast[] | undefined {
+  let runs = 0;
+  const stood = new Set<string>();
+  const explored = new Set<string>();
+  const progress = (st: SimulationState) => {
+    let s = "";
+    for (const h of st.heroes) s += `${h.hp},${h.dead ? 1 : 0},${h.gold.length};`;
+    for (const [, g] of st.roomGold) s += `${g},`;
+    return s;
+  };
+  const dfs = (state: SimulationState, seq: Cast[]): Cast[] | undefined => {
+    let prog = progress(state);
+    let progAt = state.stepCount;
+    for (;;) {
+      if (state.outcome !== "in_progress") return state.outcome === "win" ? seq : undefined;
+      const here = canonicalKey(state);
+      if (stood.has(here)) return undefined;
+      stood.add(here);
+      if (state.stepCount >= maxSteps) return undefined;
+      const now = progress(state);
+      if (now !== prog) {
+        prog = now;
+        progAt = state.stepCount;
+      } else if (state.stepCount - progAt >= stallSteps) return undefined;
+      if (canCastNow(state)) {
+        const tried = new Set<string>();
+        for (let id = 0; id < state.spells.length; id++) {
+          const spell = state.spells[id]!;
+          if (spell.consumed) continue;
+          const key = JSON.stringify(spell.def);
+          if (tried.has(key)) continue;
+          tried.add(key);
+          if (runs >= maxRuns) return undefined;
+          runs += 1;
+          const { events: _ev, level: lv, ...rest } = state;
+          void _ev;
+          const next = { ...(structuredClone(rest) as Omit<SimulationState, "events" | "level">), level: lv, events: [] } as SimulationState;
+          try {
+            castSpell(next, { spellId: id });
+          } catch (err) {
+            if (err instanceof SpellCastError) continue;
+            throw err;
+          }
+          const fp = canonicalKey(next);
+          if (explored.has(fp)) continue;
+          explored.add(fp);
+          const found = dfs(next, [...seq, { afterSteps: next.stepCount, spellId: id }]);
+          if (found) return found;
+        }
+      }
+      const before = state.stepCount;
+      const { events } = stepRun(state);
+      if (events.length === 0 && state.stepCount === before) return undefined;
+    }
+  };
+  return dfs(createRun(level, layout), []);
+}
+
 /** Does this complete layout win, with or without spells? Returns the casts if so. */
-export function winningCasts(level: LevelDef, placements: HelpPlacement[]): { win: boolean; casts: Array<{ afterSteps: number; spellId: number }> } {
+export function winningCasts(level: LevelDef, placements: HelpPlacement[]): { win: boolean; casts: Cast[] } {
   const layout = layoutOf(level, placements);
   if (!validateLayout(level, layout).ok) return { win: false, casts: [] };
   const score = scoreLevel(level, layout, {});
   if (score.outcome === "win") return { win: true, casts: [] };
   if ((level.spells?.length ?? 0) === 0) return { win: false, casts: [] };
-  const r = searchTargetFreeCasts(level, layout, { ...TARGET_FREE_CAST_CAPS, maxRuns: 3000 });
-  if (!r.sequence) return { win: false, casts: [] };
-  const mk = (casts: StoredSolution["casts"]): StoredSolution => ({ levelId: level.id, orientation: 0, placements, casts });
+  const base = portableCastSearch(level, layout);
+  if (!base) return { win: false, casts: [] };
+  const mk = (casts: Cast[]): StoredSolution => ({
+    levelId: level.id,
+    orientation: 0,
+    placements,
+    casts: casts.map((c) => ({ afterSteps: c.afterSteps, cast: { spellId: c.spellId } })),
+  });
   // A run win is not always a level win (FR-43/FR-44 constraints, e.g. 4.3).
-  // The cast search returns the first run win; if a level rule breaks there,
-  // try moving each cast to a neighbouring step (bounded, deterministic).
-  const base = r.sequence;
-  const tries: Array<StoredSolution["casts"]> = [base];
+  // If a level rule breaks there, try moving each cast to a neighbouring
+  // step (bounded, deterministic).
+  const tries: Cast[][] = [base];
   for (let i = 0; i < base.length; i++) {
     for (const d of [-1, 1, -2, 2, -3, 3, 4, 5, 6, 7, 8]) {
       const at = base[i]!.afterSteps + d;
@@ -61,9 +159,7 @@ export function winningCasts(level: LevelDef, placements: HelpPlacement[]): { wi
   }
   for (const casts of tries) {
     const sorted = [...casts].sort((a, b) => a.afterSteps - b.afterSteps);
-    if (verifySolution(level, mk(sorted)).ok) {
-      return { win: true, casts: sorted.map((c) => ({ afterSteps: c.afterSteps, spellId: c.cast.spellId })) };
-    }
+    if (verifySolution(level, mk(sorted)).ok) return { win: true, casts: sorted };
   }
   return { win: false, casts: [] };
 }
