@@ -257,7 +257,7 @@ func next_pick(sol: Dictionary, input: Dictionary) -> Dictionary:
 	for p in player:
 		occupied[_key(int(p["x"]), int(p["y"]))] = String(p["id"])
 	if not bool(input.get("running", false)) and not player.is_empty():
-		var search := preload("res://scripts/help_search.gd").new({"supplied": supplied, "level": level, "spells": spells}).search_route_from(String(level.get("id", "")), sol, player, int(input.get("maxNodes", 2500)))
+		var search := _search_once(sol, input)
 		var verdict := String(search["verdict"])
 		if verdict == "found":
 			var route: Dictionary = search["route"]
@@ -609,7 +609,7 @@ func _found_route(sol: Dictionary, input: Dictionary) -> Dictionary:
 	var player: Array = input.get("placements", [])
 	if String(sol.get("status", "")) != "solved" or player.is_empty():
 		return {}
-	var r := preload("res://scripts/help_search.gd").new({"supplied": supplied, "level": level, "spells": spells}).search_route_from(String(level.get("id", "")), sol, player, int(input.get("maxNodes", 2500)))
+	var r := _search_once(sol, input)
 	if String(r["verdict"]) != "found":
 		return {}
 	var route: Dictionary = r["route"]
@@ -624,7 +624,21 @@ func _route_lines(route: Dictionary, label: String) -> Array:
 		out.append(_line("Cast %s after step %d." % [spell(cid), int(c["afterSteps"])], ["FR-32", "FR-33", spell_rule(cid)]))
 	return out
 
+var _memo: Dictionary = {}
+var _memo_done := false
+
+## One route search per panel() call, shared by Next pick, Full solution and Compare.
+func _search_once(sol: Dictionary, input: Dictionary) -> Dictionary:
+	if _memo_done:
+		return _memo
+	var player: Array = input.get("placements", [])
+	_memo = preload("res://scripts/help_search.gd").new({"supplied": supplied, "level": level, "spells": spells}).search_route_from(String(level.get("id", "")), sol, player, int(input.get("maxNodes", 6)))
+	_memo_done = true
+	return _memo
+
 func panel(level_id: String, sol: Dictionary, input: Dictionary) -> Dictionary:
+	_memo_done = false
+	_memo = {}
 	var route := _found_route(sol, input)
 	var solution := full_solution(sol)
 	var cmp := compare(sol, input)

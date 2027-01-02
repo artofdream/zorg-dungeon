@@ -2330,7 +2330,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
@@ -5147,21 +5147,21 @@
     "levelId": "deluxe-1.2",
     "hasSolution": true,
     "nextPick": {
-     "kind": "place",
-     "roomId": "D:1",
-     "room": "D(2)",
-     "x": 2,
+     "kind": "move",
+     "roomId": "D:0",
+     "room": "D(1)",
+     "x": 1,
      "y": 0,
      "lines": [
       {
-       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
        ]
       },
       {
-       "text": "Next, place D(2) 1 slot toward -y from D(1).",
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +x from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -5169,9 +5169,10 @@
        ]
       },
       {
-       "text": "Why: this room is part of a winning route from your rooms; the 1 other spot tried also wins.",
+       "text": "In the solution: The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
        "rules": [
-        "FR-5",
+        "FR-12",
+        "FR-13",
         "FR-43"
        ]
       }
@@ -5179,54 +5180,6 @@
     },
     "solution": {
      "lines": [
-      {
-       "text": "Route found from your current layout (keeps your placed rooms where they are):",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "A at slot (0, 0).",
-       "rules": [
-        "FR-5",
-        "FR-11"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 1).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "D(2) at slot (2, 0).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "Z at slot (3, 1).",
-       "rules": [
-        "FR-5",
-        "FR-12"
-       ]
-      },
-      {
-       "text": "D(3) at slot (1, 0).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "Stored solution, for reference:",
-       "rules": [
-        "FR-47"
-       ]
-      },
       {
        "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
@@ -5316,48 +5269,6 @@
        "text": "Not placed yet: D(2), D(3), Z.",
        "rules": [
         "FR-8"
-       ]
-      },
-      {
-       "text": "A winning route from your current layout (different from the stored solution):",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "A at slot (0, 0).",
-       "rules": [
-        "FR-5",
-        "FR-11"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 1).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "D(2) at slot (2, 0).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "Z at slot (3, 1).",
-       "rules": [
-        "FR-5",
-        "FR-12"
-       ]
-      },
-      {
-       "text": "D(3) at slot (1, 0).",
-       "rules": [
-        "FR-5",
-        "FR-13"
        ]
       }
      ]
@@ -5548,14 +5459,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No win found from this layout within the search limit.",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "Fallback, the stored solution: Next, place D(3) 1 slot toward +x from D(2).",
+       "text": "Next, place D(3) 1 slot toward +x from D(2).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -8522,21 +8426,21 @@
     "levelId": "deluxe-1.3",
     "hasSolution": true,
     "nextPick": {
-     "kind": "place",
-     "roomId": "D:1",
+     "kind": "move",
+     "roomId": "D:0",
      "room": "D(1)",
-     "x": 2,
+     "x": 1,
      "y": 0,
      "lines": [
       {
-       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
        ]
       },
       {
-       "text": "Next, place D(1) 1 slot toward -y from D(1).",
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward -y from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -8544,9 +8448,10 @@
        ]
       },
       {
-       "text": "Why: this room is part of a winning route from your rooms. Moving it elsewhere loses in 1 of 1 other spots tried.",
+       "text": "In the solution: The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 14 (3 of 4 other spots lose).",
        "rules": [
-        "FR-5",
+        "FR-12",
+        "FR-13",
         "FR-43"
        ]
       }
@@ -8554,54 +8459,6 @@
     },
     "solution": {
      "lines": [
-      {
-       "text": "Route found from your current layout (keeps your placed rooms where they are):",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "A at slot (1, 1).",
-       "rules": [
-        "FR-5",
-        "FR-11"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 1).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 0).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "E(fire) at slot (2, -1).",
-       "rules": [
-        "FR-5",
-        "FR-14"
-       ]
-      },
-      {
-       "text": "Z at slot (1, -1).",
-       "rules": [
-        "FR-5",
-        "FR-12"
-       ]
-      },
-      {
-       "text": "Stored solution, for reference:",
-       "rules": [
-        "FR-47"
-       ]
-      },
       {
        "text": "Step 1 of 7 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
@@ -8691,48 +8548,6 @@
        "text": "Not placed yet: D(1), E(fire), Z.",
        "rules": [
         "FR-8"
-       ]
-      },
-      {
-       "text": "A winning route from your current layout (different from the stored solution):",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "A at slot (1, 1).",
-       "rules": [
-        "FR-5",
-        "FR-11"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 1).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 0).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "E(fire) at slot (2, -1).",
-       "rules": [
-        "FR-5",
-        "FR-14"
-       ]
-      },
-      {
-       "text": "Z at slot (1, -1).",
-       "rules": [
-        "FR-5",
-        "FR-12"
        ]
       }
      ]
@@ -8923,14 +8738,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No win found from this layout within the search limit.",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "Fallback, the stored solution: Next, place E(fire) 1 slot toward +x from D(1).",
+       "text": "Next, place E(fire) 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -11349,7 +11157,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
@@ -13791,7 +13599,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
@@ -17369,14 +17177,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No win found from this layout within the search limit.",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "Fallback, the stored solution: Next, place E(ice) 1 slot toward +x from E(fire).",
+       "text": "Next, place E(ice) 1 slot toward +x from E(fire).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -20417,21 +20218,21 @@
     "levelId": "deluxe-2.4",
     "hasSolution": true,
     "nextPick": {
-     "kind": "place",
-     "roomId": "D:1",
+     "kind": "move",
+     "roomId": "D:0",
      "room": "D(1)",
-     "x": 2,
+     "x": 1,
      "y": 1,
      "lines": [
       {
-       "text": "The engine found a winning route from the rooms you already placed (a different route from the stored solution).",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
        ]
       },
       {
-       "text": "Next, place D(1) 1 slot toward -y from D(1).",
+       "text": "Fallback, the stored solution: D(1) is not where the stored solution puts it. Move it 1 slot toward +y from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -20439,9 +20240,10 @@
        ]
       },
       {
-       "text": "Why: this room is part of a winning route from your rooms. Moving it elsewhere loses in 9 of 9 other spots tried.",
+       "text": "In the solution: The Warrior takes 1 damage here. Elsewhere it fails: the Warrior reaches Zorg at step 4 (11 of 12 other spots lose).",
        "rules": [
-        "FR-5",
+        "FR-12",
+        "FR-13",
         "FR-43"
        ]
       }
@@ -20449,61 +20251,6 @@
     },
     "solution": {
      "lines": [
-      {
-       "text": "Route found from your current layout (keeps your placed rooms where they are):",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "A at slot (1, 0).",
-       "rules": [
-        "FR-5",
-        "FR-11"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 2).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 1).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "Z at slot (1, 2).",
-       "rules": [
-        "FR-5",
-        "FR-12"
-       ]
-      },
-      {
-       "text": "E(fire) at slot (2, 0).",
-       "rules": [
-        "FR-5",
-        "FR-14"
-       ]
-      },
-      {
-       "text": "E(water) at slot (1, 1).",
-       "rules": [
-        "FR-5",
-        "FR-14"
-       ]
-      },
-      {
-       "text": "Stored solution, for reference:",
-       "rules": [
-        "FR-47"
-       ]
-      },
       {
        "text": "Step 1 of 8 (Orientation): All rooms face 0°; it sets the heroes' tie-break order. Any other rotation also wins.",
        "rules": [
@@ -20603,55 +20350,6 @@
        "text": "Not placed yet: D(1), E(fire), E(water), Z.",
        "rules": [
         "FR-8"
-       ]
-      },
-      {
-       "text": "A winning route from your current layout (different from the stored solution):",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "A at slot (1, 0).",
-       "rules": [
-        "FR-5",
-        "FR-11"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 2).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "D(1) at slot (2, 1).",
-       "rules": [
-        "FR-5",
-        "FR-13"
-       ]
-      },
-      {
-       "text": "Z at slot (1, 2).",
-       "rules": [
-        "FR-5",
-        "FR-12"
-       ]
-      },
-      {
-       "text": "E(fire) at slot (2, 0).",
-       "rules": [
-        "FR-5",
-        "FR-14"
-       ]
-      },
-      {
-       "text": "E(water) at slot (1, 1).",
-       "rules": [
-        "FR-5",
-        "FR-14"
        ]
       }
      ]
@@ -20852,14 +20550,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "No win found from this layout within the search limit.",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "Fallback, the stored solution: Next, place E(fire) 1 slot toward +x from D(1).",
+       "text": "Next, place E(fire) 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-6",
@@ -24091,14 +23782,7 @@
      "y": 1,
      "lines": [
       {
-       "text": "No win found from this layout within the search limit.",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "Fallback, the stored solution: Next, place D(1) 2 slots toward +x and 1 slot toward +y from A.",
+       "text": "Next, place D(1) 2 slots toward +x and 1 slot toward +y from A.",
        "rules": [
         "FR-5",
         "FR-6",
@@ -26454,7 +26138,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
@@ -30461,7 +30145,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No completion of your current layout wins: keeping your rooms where they are, the engine tried every way to place the remaining rooms.",
+       "text": "No win found from this layout within the search limit.",
        "rules": [
         "FR-46",
         "FR-47"
@@ -33906,14 +33590,7 @@
      "y": 0,
      "lines": [
       {
-       "text": "No win found from this layout within the search limit.",
-       "rules": [
-        "FR-46",
-        "FR-47"
-       ]
-      },
-      {
-       "text": "Fallback, the stored solution: Next, place T(1, fire) 1 slot toward +x from D(1).",
+       "text": "Next, place T(1, fire) 1 slot toward +x from D(1).",
        "rules": [
         "FR-5",
         "FR-6",

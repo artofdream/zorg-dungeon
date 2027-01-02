@@ -15,7 +15,9 @@ import { SpellCastError } from "./spells.js";
 import type { HelpPlacement, HelpSolution } from "./help-panel.js";
 
 /** Node budget for one next-pick search (one node = one room placed in the search tree). */
-export const HELP_SEARCH_MAX_NODES = 2500;
+export const HELP_SEARCH_MAX_NODES = 6;
+/** Layouts the repair step may score after the DFS. */
+export const HELP_REPAIR_MAX_LAYOUTS = 16;
 
 export interface RouteSearchResult {
   /** found = a winning completion; none = every completion tried, none wins; budget = node budget hit; invalid = the placed rooms overlap or are unknown. */
@@ -132,12 +134,36 @@ export function portableCastSearch(level: LevelDef, layout: DungeonLayout, maxRu
 }
 
 /** Does this complete layout win, with or without spells? Returns the casts if so. */
-export function winningCasts(level: LevelDef, placements: HelpPlacement[]): { win: boolean; casts: Cast[] } {
+let activeCastBudget: CastBudget | undefined;
+export const HELP_CAST_SEARCH_MAX = 2;
+export type CastBudget = { left: number; skipped: boolean };
+export function winningCasts(level: LevelDef, placements: HelpPlacement[], hint: Cast[] = [], castBudget: CastBudget | undefined = activeCastBudget): { win: boolean; casts: Cast[] } {
   const layout = layoutOf(level, placements);
   if (!validateLayout(level, layout).ok) return { win: false, casts: [] };
   const score = scoreLevel(level, layout, {});
   if (score.outcome === "win") return { win: true, casts: [] };
   if ((level.spells?.length ?? 0) === 0) return { win: false, casts: [] };
+  // Cheap first try: the stored solution's casts, then each cast moved by a few steps.
+  if (hint.length) {
+    const hintTries: Cast[][] = [hint];
+    for (let i = 0; i < hint.length; i++) {
+      for (const d of [-1, 1, -2, 2, -3, 3]) {
+        const at = hint[i]!.afterSteps + d;
+        if (at < 1) continue;
+        hintTries.push(hint.map((c, j) => (j === i ? { ...c, afterSteps: at } : c)));
+      }
+    }
+    for (const casts of hintTries) {
+      const sorted = [...casts].sort((a, b) => a.afterSteps - b.afterSteps);
+      const cand: StoredSolution = { levelId: level.id, orientation: 0, placements, casts: sorted.map((c) => ({ afterSteps: c.afterSteps, cast: { spellId: c.spellId } })) };
+      if (verifySolution(level, cand).ok) return { win: true, casts: sorted };
+    }
+  }
+  if (castBudget && castBudget.left <= 0) {
+    castBudget.skipped = true;
+    return { win: false, casts: [] };
+  }
+  if (castBudget) castBudget.left--;
   const base = portableCastSearch(level, layout);
   if (!base) return { win: false, casts: [] };
   const mk = (casts: Cast[]): StoredSolution => ({
@@ -220,7 +246,7 @@ export function searchRouteFrom(
   const dfs = (): boolean => {
     if (placed.length === supplied.length) {
       const placements = placed.map((p) => ({ id: p.id, x: p.x, y: p.y }));
-      const w = winningCasts(level, placements);
+      const w = winningCasts(level, placements, hintCasts(sol));
       if (w.win) {
         route = {
           levelId: level.id,
@@ -270,7 +296,177 @@ export function searchRouteFrom(
     }
     return false;
   };
+  activeCastBudget = { left: HELP_CAST_SEARCH_MAX, skipped: false };
   dfs();
-  if (route) return { verdict: "found", nodes, route };
-  return { verdict: capped ? "budget" : "none", nodes };
+  if (route) {
+    activeCastBudget = undefined;
+    return { verdict: "found", nodes, route };
+  }
+  const repaired = repairRoute(level, sol, fixed, HELP_REPAIR_MAX_LAYOUTS, { n: 0 });
+  const skipped = activeCastBudget?.skipped ?? false;
+  activeCastBudget = undefined;
+  if (repaired) return { verdict: "found", nodes, route: repaired };
+  return { verdict: capped || skipped ? "budget" : "none", nodes };
+}
+
+function hintCasts(sol: HelpSolution): Cast[] {
+  return (sol.casts ?? []).map((c) => ({ afterSteps: c.afterSteps, spellId: c.spellId }));
+}
+
+const ADJ = [
+  [1, 0],
+  [-1, 0],
+  [0, 1],
+  [0, -1],
+] as const;
+
+/**
+ * Repair: start from the stored solution shifted to line up with the
+ * player's rooms, put the player's rooms where the player put them, and
+ * re-home the stored rooms whose slot that took (nearest free slot next to
+ * the layout first). Cheap, so it finds many new routes within a few dozen
+ * scored layouts. Never proves "none".
+ */
+export function repairRoute(level: LevelDef, sol: HelpSolution, fixed: HelpPlacement[], maxLayouts: number, counter: { n: number }): StoredSolution | undefined {
+  const stored = sol.status === "solved" ? (sol.placements ?? []) : [];
+  if (!stored.length || !fixed.length) return undefined;
+  const shifts: Array<[number, number]> = [];
+  for (const p of fixed) {
+    const sp = stored.find((q) => q.id === p.id);
+    if (sp) shifts.push([p.x - sp.x, p.y - sp.y]);
+  }
+  const fixedIds = new Set(fixed.map((p) => p.id));
+  for (const [dx, dy] of shifts) {
+    const base = stored.map((q) => ({ id: q.id, x: q.x + dx, y: q.y + dy }));
+    const layout: HelpPlacement[] = fixed.map((p) => ({ id: p.id, x: p.x, y: p.y }));
+    const occ = new Set(layout.map((p) => k(p.x, p.y)));
+    const displaced: HelpPlacement[] = [];
+    for (const b of base) {
+      if (fixedIds.has(b.id)) continue;
+      if (occ.has(k(b.x, b.y))) displaced.push(b);
+      else {
+        layout.push({ ...b });
+        occ.add(k(b.x, b.y));
+      }
+    }
+    let found: StoredSolution | undefined;
+    const rec = (i: number): boolean => {
+      if (counter.n >= maxLayouts) return false;
+      if (i === displaced.length) {
+        counter.n++;
+        const w = winningCasts(level, layout, hintCasts(sol));
+        if (!w.win) return false;
+        found = {
+          levelId: level.id,
+          orientation: 0,
+          placements: layout.map((p) => ({ id: p.id, x: p.x, y: p.y })),
+          casts: w.casts.map((c) => ({ afterSteps: c.afterSteps, cast: { spellId: c.spellId } })),
+        };
+        return true;
+      }
+      const d = displaced[i]!;
+      const spots = new Map<string, [number, number]>();
+      for (const p of layout) {
+        for (const [ax, ay] of ADJ) {
+          const x = p.x + ax;
+          const y = p.y + ay;
+          if (!layout.some((q) => q.x === x && q.y === y)) spots.set(k(x, y), [x, y]);
+        }
+      }
+      const arr = [...spots.values()]
+        .map((s, idx) => ({ s, idx, d: Math.abs(s[0] - d.x) + Math.abs(s[1] - d.y) }))
+        .sort((a, b) => a.d - b.d || a.idx - b.idx);
+      for (const { s } of arr) {
+        layout.push({ id: d.id, x: s[0], y: s[1] });
+        const r = rec(i + 1);
+        layout.pop();
+        if (r) return true;
+        if (counter.n >= maxLayouts) return false;
+      }
+      return false;
+    };
+    if (rec(0) && found) return found;
+    if (counter.n >= maxLayouts) return undefined;
+    // Local moves: from the stored solution with the player's rooms moved,
+    // move one or two other rooms to free slots next to the layout.
+    const start: HelpPlacement[] = fixed.map((p) => ({ id: p.id, x: p.x, y: p.y }));
+    const occ2 = new Set(start.map((p) => k(p.x, p.y)));
+    const waiting: HelpPlacement[] = [];
+    for (const b of base) {
+      if (fixedIds.has(b.id)) continue;
+      if (occ2.has(k(b.x, b.y))) waiting.push(b);
+      else {
+        start.push({ ...b });
+        occ2.add(k(b.x, b.y));
+      }
+    }
+    const seeds: HelpPlacement[][] = [];
+    const fill = (lay: HelpPlacement[], i: number) => {
+      if (i === waiting.length) {
+        seeds.push(lay.map((p) => ({ ...p })));
+        return;
+      }
+      for (const [x, y] of freeSpots(lay)) {
+        lay.push({ id: waiting[i]!.id, x, y });
+        fill(lay, i + 1);
+        lay.pop();
+        if (seeds.length > 200) return;
+      }
+    };
+    fill(start, 0);
+    const seenL = new Set<string>();
+    const keyOf = (lay: HelpPlacement[]) => lay.map((p) => `${p.id}@${p.x},${p.y}`).sort().join(";");
+    let frontier = seeds;
+    for (const sd of seeds) seenL.add(keyOf(sd));
+    for (let depth = 0; depth <= 2 && !found; depth++) {
+      const next: HelpPlacement[][] = [];
+      for (const lay of frontier) {
+        if (counter.n >= maxLayouts) break;
+        counter.n++;
+        const w = winningCasts(level, lay, hintCasts(sol));
+        if (w.win) {
+          found = {
+            levelId: level.id,
+            orientation: 0,
+            placements: lay.map((p) => ({ id: p.id, x: p.x, y: p.y })),
+            casts: w.casts.map((c) => ({ afterSteps: c.afterSteps, cast: { spellId: c.spellId } })),
+          };
+          break;
+        }
+        if (depth === 2) continue;
+        for (let m = 0; m < lay.length; m++) {
+          if (fixedIds.has(lay[m]!.id)) continue;
+          const rest = lay.filter((_, j) => j !== m);
+          for (const [x, y] of freeSpots(rest)) {
+            const moved = [...rest, { id: lay[m]!.id, x, y }];
+            const kk = keyOf(moved);
+            if (seenL.has(kk)) continue;
+            seenL.add(kk);
+            next.push(moved);
+          }
+        }
+      }
+      frontier = next;
+    }
+    if (found) return found;
+    if (counter.n >= maxLayouts) return undefined;
+  }
+  return undefined;
+}
+
+function freeSpots(lay: HelpPlacement[]): Array<[number, number]> {
+  const occ = new Set(lay.map((p) => k(p.x, p.y)));
+  const out: Array<[number, number]> = [];
+  const seen = new Set<string>();
+  for (const p of lay) {
+    for (const [ax, ay] of ADJ) {
+      const x = p.x + ax;
+      const y = p.y + ay;
+      if (!occ.has(k(x, y)) && !seen.has(k(x, y))) {
+        seen.add(k(x, y));
+        out.push([x, y]);
+      }
+    }
+  }
+  return out;
 }

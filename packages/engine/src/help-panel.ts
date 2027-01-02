@@ -291,7 +291,7 @@ export function playerCasts(turns: HelpEvent[][]): Array<{ afterSteps: number; s
   return out;
 }
 
-function nextPick(level: LevelDef, sol: HelpSolution, input: HelpInput, n: Names): HelpNextPick {
+function nextPick(level: LevelDef, sol: HelpSolution, input: HelpInput, n: Names, memo?: Memo): HelpNextPick {
   if (sol.status !== "solved") {
     return { kind: "no_solution", lines: [line(NO_SOLUTION, ["FR-46", "FR-47"])] };
   }
@@ -302,7 +302,7 @@ function nextPick(level: LevelDef, sol: HelpSolution, input: HelpInput, n: Names
   const occupied = new Map(player.map((p) => [key(p.x, p.y), p.id]));
 
   if (!input.running && player.length > 0) {
-    const search = searchRouteFrom(level, sol, player, input.maxNodes ?? HELP_SEARCH_MAX_NODES);
+    const search = searchOnce(level, sol, input, memo);
     if (search.verdict === "found" && search.route) {
       const route = search.route;
       const storedShifted = sameRoute(route.placements, sol.placements ?? []) &&
@@ -639,9 +639,20 @@ function compare(sol: HelpSolution, input: HelpInput, n: Names): { lines: HelpLi
 
 /** Layer 1 help for one level and the player's current board and run. */
 /** The route the next-pick search found from the player's rooms, when it differs from the stored solution. */
-function foundRoute(level: LevelDef, sol: HelpSolution, input: HelpInput): StoredSolution | null {
-  if (sol.status !== "solved" || input.placements.length === 0) return null;
+type Memo = { done: boolean; value: ReturnType<typeof searchRouteFrom> | null };
+function searchOnce(level: LevelDef, sol: HelpSolution, input: HelpInput, memo?: Memo): ReturnType<typeof searchRouteFrom> {
+  if (memo?.done && memo.value) return memo.value;
   const r = searchRouteFrom(level, sol, input.placements, input.maxNodes ?? HELP_SEARCH_MAX_NODES);
+  if (memo) {
+    memo.done = true;
+    memo.value = r;
+  }
+  return r;
+}
+
+function foundRoute(level: LevelDef, sol: HelpSolution, input: HelpInput, memo?: Memo): StoredSolution | null {
+  if (sol.status !== "solved" || input.placements.length === 0) return null;
+  const r = searchOnce(level, sol, input, memo);
   if (r.verdict !== "found" || !r.route) return null;
   const same = sameRoute(r.route.placements, sol.placements ?? []) &&
     JSON.stringify(r.route.casts.map((c) => [c.afterSteps, c.cast.spellId])) === JSON.stringify((sol.casts ?? []).map((c) => [c.afterSteps, c.spellId]));
@@ -657,7 +668,8 @@ function routeLines(route: StoredSolution, n: Names, label: string): HelpLine[] 
 
 export function helpPanel(level: LevelDef, sol: HelpSolution, input: HelpInput): HelpPanel {
   const n = namesOf(level);
-  const route = foundRoute(level, sol, input);
+  const memo: { done: boolean; value: ReturnType<typeof searchRouteFrom> | null } = { done: false, value: null };
+  const route = foundRoute(level, sol, input, memo);
   const solution = fullSolution(sol);
   const cmp = compare(sol, input, n);
   if (route) {
@@ -667,7 +679,7 @@ export function helpPanel(level: LevelDef, sol: HelpSolution, input: HelpInput):
   return {
     levelId: level.id,
     hasSolution: sol.status === "solved",
-    nextPick: nextPick(level, sol, input, n),
+    nextPick: nextPick(level, sol, input, n, memo),
     solution,
     runLog: runLog(input, n),
     compare: cmp,

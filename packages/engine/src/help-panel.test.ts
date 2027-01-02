@@ -166,3 +166,86 @@ describe("help panel layer 1", () => {
     }
   });
 });
+
+// FR-48 follow-up (accepted 2027-01-02): next pick searches a winning route
+// from the player's current layout, bounded by node/layout budgets.
+describe("help panel next pick from the player's layout (FR-48)", () => {
+  const godot = JSON.parse(readFileSync(join(repoRoot, "apps/godot/levels/solutions.json"), "utf8")).levels as Record<
+    string,
+    { status: string; placements: HelpPlacement[]; casts: Array<{ afterSteps: number; spellId: number }>; steps: Array<{ kind: string; roomId?: string }> }
+  >;
+  function board(id: string) {
+    const { level, sol } = load(id) as { level: ReturnType<typeof parseLevel>; sol: ReturnType<typeof storedToHelpSolution> };
+    const g = godot[id]!;
+    if (sol.status === "solved") {
+      sol.placements = g.placements;
+      sol.casts = g.casts;
+    }
+    const order = g.steps.filter((s) => s.kind === "place").map((s) => g.placements.find((p) => p.id === s.roomId)!);
+    return { level, sol: sol as typeof sol & { placements: HelpPlacement[] }, order, g };
+  }
+
+  it("finds a new winning route that keeps the player's rooms, and labels it as different from the stored solution", () => {
+    let found = 0;
+    for (const id of Object.keys(godot)) {
+      if (godot[id]!.status !== "solved") continue;
+      const { level, sol, g } = board(id);
+      const golden = JSON.parse(readFileSync(join(repoRoot, `apps/godot/tests/golden/${id}.json`), "utf8"));
+      const other = golden.cases.find((c: { name: string; validation?: { ok: boolean } }) => c.name !== "stored-solution" && c.validation?.ok);
+      if (!other) continue;
+      const panel = helpPanel(level, sol, { placements: other.placements.map((p: HelpPlacement) => ({ id: p.id, x: p.x, y: p.y })) });
+      if (!panel.nextPick.lines[0]!.text.startsWith("The engine found a winning route")) continue;
+      found++;
+      // The player's rooms stay where they are in the route shown on Full solution.
+      const routeLines = panel.solution.lines;
+      expect(routeLines[0]!.text).toMatch(/^Route found from your current layout/);
+      expect(routeLines.some((l) => l.text === "Stored solution, for reference:")).toBe(true);
+      for (const p of other.placements as HelpPlacement[]) {
+        expect(routeLines.some((l) => l.text === `${l.text.split(" at slot ")[0]} at slot (${p.x}, ${p.y}).` && l.text.includes(`(${p.x}, ${p.y})`))).toBe(true);
+      }
+      void g;
+    }
+    expect(found).toBeGreaterThan(0);
+  });
+
+  it("says so honestly when the search limit is hit, and falls back to the stored solution with a label", () => {
+    const { level, sol, order } = board("deluxe-2.4");
+    const off = order.slice(0, 2).map((p, i) => (i === 1 ? { ...p, x: p.x + 1, y: p.y + 1 } : { ...p }));
+    const panel = helpPanel(level, sol, { placements: off });
+    expect(panel.nextPick.lines[0]!.text).toBe("No win found from this layout within the search limit.");
+    expect(panel.nextPick.lines[1]!.text.startsWith("Fallback, the stored solution: ")).toBe(true);
+  });
+
+  it("a tiny node budget gives the same honest budget answer", () => {
+    const { level, sol, order } = board("deluxe-1.3");
+    const off = order.slice(0, 2).map((p, i) => (i === 1 ? { ...p, x: p.x + 1, y: p.y + 1 } : { ...p }));
+    const panel = helpPanel(level, sol, { placements: off, maxNodes: 1 });
+    expect(panel.nextPick.lines[0]!.text).toBe("No win found from this layout within the search limit.");
+  });
+
+  it("says no completion wins when every completion was tried", () => {
+    const { level, sol } = board("deluxe-1.1");
+    const golden = JSON.parse(readFileSync(join(repoRoot, "apps/godot/tests/golden/help-panel.json"), "utf8"));
+    const c = golden.cases.find((x: { levelId: string; name: string }) => x.levelId === "deluxe-1.1" && x.name === "one-misplaced");
+    const panel = helpPanel(level, sol, c.input);
+    expect(panel.nextPick.lines[0]!.text.startsWith("No completion of your current layout wins")).toBe(true);
+  });
+
+  it("keeps saying there is no stored solution for 5.5 and 5.8 without searching", () => {
+    for (const id of ["deluxe-5.5", "deluxe-5.8"]) {
+      const { level, sol } = load(id) as { level: ReturnType<typeof parseLevel>; sol: ReturnType<typeof storedToHelpSolution> };
+      const t0 = performance.now();
+      const panel = helpPanel(level, sol, { placements: [{ id: "A:0", x: 0, y: 0 }] });
+      expect(panel.nextPick.kind).toBe("no_solution");
+      expect(performance.now() - t0).toBeLessThan(200);
+    }
+  });
+
+  it("uses neutral +x/+y wording instead of right/left/above/below", () => {
+    const { level, sol, order } = board("deluxe-1.2");
+    const panel = helpPanel(level, sol, { placements: order.slice(0, 2) });
+    const text = panel.nextPick.lines.map((l) => l.text).join(" ");
+    expect(text).toMatch(/toward [+-][xy]/);
+    expect(text).not.toMatch(/\b(right|left|above|below) of\b/);
+  });
+});
