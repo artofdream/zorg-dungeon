@@ -451,7 +451,7 @@ func on_board_press(pos: Vector2) -> void:
 		else:
 			# A tap on a refused spot: same cue as a refused drop. The room
 			# stays selected in its tray slot, so the next tap can retry.
-			reject(selected, slot, _why_not(slot), false)
+			reject(selected, slot, _why_not(slot), true)
 		return
 	if slot != null:
 		var here: String = _occupant.call(slot)

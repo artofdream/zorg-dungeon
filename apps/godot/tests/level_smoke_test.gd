@@ -1792,8 +1792,12 @@ func _board_ux(engine: Node) -> void:
 	_check(not level.ghost.visible, "refused drop: the ghost hides after the shake")
 	# Tap-to-place on a refused spot gets the same cue.
 	level.selected = "Z:0"
+	var tap_btn: Button = level.board_build.slot_button("Z:0")
+	tap_btn.self_modulate = Color.WHITE
 	level.board_build.on_board_press(occupied)
 	_check(not level.placed.has("Z:0") and rejected.size() == 3 and level.toast.visible, "tap on a refused spot: same cue, nothing placed")
+	_check(not level.board_build.slot_button("Z:0").self_modulate.is_equal_approx(Color.WHITE) and level.selected == "Z:0",
+		"tap on a refused spot: the tray slot flashes and the room stays selected")
 	level.selected = ""
 	# Moving a placed room off the board snaps it back to its slot.
 	level._place("Z:0", Vector2i(1, 0))
