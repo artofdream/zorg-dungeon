@@ -407,7 +407,7 @@ const SITE_GROUPS = [
     id: "play", label: "How to play", fr: "Comment jouer",
     intro: "For players and parents. Watch a walkthrough, or read the short picture guide first.",
     pages: [
-      { id: "howto", href: "how-to-play.html", label: "Video walkthroughs", fr: "Vidéos : comment jouer", icon: "🎬",
+      { id: "howto", href: "how-to-play.html", frHref: "fr/how-to-play.html", label: "Video walkthroughs", fr: "Vidéos : comment jouer", icon: "🎬",
         summary: "Two captioned video walkthroughs — the web Maker and the Godot version — with screenshots and the rule IDs behind each step." },
       { id: "learn", href: "learn.html", frHref: "fr/learn.html", label: "Learn the rules", fr: "Apprendre les règles", icon: "🧒",
         summary: "Short sentences and pictures for a first-timer. Place rooms, start the fight, keep heroes off Zorg. Formal IDs stay in a grown-up note.",
@@ -824,6 +824,7 @@ writePage("how-to-play.html", {
   title: "How to play (videos)",
   current: "howto",
   content: howToHtml,
+  localeAlt: { en: "how-to-play.html", fr: "fr/how-to-play.html" },
   footerExtra: "Video credits · Voice: Piper text-to-speech, en_GB cori (public domain) · Music: generated synth pad · Footage: this repo's own builds (CC0 game art).",
 });
 
@@ -911,9 +912,9 @@ function assertFrCompanion(md, label, { kidJargonSplit = null } = {}) {
 }
 
 function frInlineFix(html) {
-  // From fr/*.html, every root page needs ../ except the FR twins (guide, learn, journeys).
+  // From fr/*.html, every root page needs ../ except the FR twins (guide, learn, journeys, how-to-play).
   return html.replace(/href="(?!https?:|#|\.\.\/|\/)([^"]+?\.html)(#[^"]*)?"/g, (m, page, hash = "") =>
-    ["guide.html", "learn.html", "journeys.html"].includes(page) ? m : `href="../${page}${hash}"`,
+    ["guide.html", "learn.html", "journeys.html", "how-to-play.html"].includes(page) ? m : `href="../${page}${hash}"`,
   );
 }
 
@@ -973,6 +974,68 @@ writePage("fr/journeys.html", {
     content: frJourneysHtml,
     lang: "fr",
     localeAlt: { en: "../journeys.html", fr: "journeys.html" },
+});
+
+// 1d1. French How to play — video walkthroughs with French narration + captions (companion)
+const frHowToMd = readDoc("docs/fr/HOW_TO_PLAY.md");
+assertFrCompanion(frHowToMd, "docs/fr/HOW_TO_PLAY.md");
+if (!/^## Vidéos$/m.test(frHowToMd)) {
+  throw new Error("knowledge build: docs/fr/HOW_TO_PLAY.md must keep a '## Vidéos' section");
+}
+const frVideosLine = frHowToMd.match(/^::videos ([\w ]+)$/m);
+const frHowToVideos = {
+  web: { file: "guide-web-fr", short: "Maker web", length: "5:14", label: "Comment jouer — Maker web (vidéo sous-titrée en français)" },
+  godot: { file: "guide-godot-fr", short: "Version Godot", length: "6:03", label: "Comment jouer — version Godot (vidéo sous-titrée en français)" },
+};
+for (const key of Object.keys(frHowToVideos)) {
+  if (!frVideosLine || !frVideosLine[1].split(/\s+/).includes(key)) {
+    throw new Error(`knowledge build: docs/fr/HOW_TO_PLAY.md must embed ${key} in the ::videos line`);
+  }
+}
+if (/^::video /m.test(frHowToMd)) {
+  throw new Error("knowledge build: docs/fr/HOW_TO_PLAY.md embeds a video twice — link back to #videos instead");
+}
+for (const id of ["FR-5", "FR-31", "NFR-1"]) {
+  if (!frHowToMd.includes(`[[${id}]]`)) {
+    throw new Error(`knowledge build: docs/fr/HOW_TO_PLAY.md must cite [[${id}]]`);
+  }
+}
+if (!/SIWIS/.test(frHowToMd)) {
+  throw new Error("knowledge build: docs/fr/HOW_TO_PLAY.md must credit SIWIS / University of Edinburgh");
+}
+let frHowToHtml = markdownToHtml(frHowToMd.replace(/^::videos ([\w ]+)$/m, "HOWTOVIDEOS"));
+const frVideoFigures = [];
+for (const key of frVideosLine[1].split(/\s+/)) {
+  const v = frHowToVideos[key];
+  if (!v) throw new Error(`knowledge build: unknown video "${key}" in docs/fr/HOW_TO_PLAY.md`);
+  for (const ext of [".mp4", ".vtt", "-poster.jpg"]) {
+    if (!existsSync(join(howToMediaSrc, v.file + ext))) {
+      throw new Error(`knowledge build: missing media/how-to-play/${v.file}${ext}`);
+    }
+  }
+  frVideoFigures.push(`<figure class="doc-video" id="video-${key}"><video controls preload="metadata" playsinline poster="../media/how-to-play/${v.file}-poster.jpg" aria-label="${escapeHtml(v.label)}">
+  <source src="../media/how-to-play/${v.file}.mp4" type="video/mp4">
+  <track kind="captions" srclang="fr" label="Français" src="../media/how-to-play/${v.file}.vtt" default>
+  <p>Votre navigateur ne peut pas lire cette vidéo. <a href="../media/how-to-play/${v.file}.mp4">Télécharger le MP4</a>.</p>
+</video><figcaption><strong>${escapeHtml(v.short)} (${escapeHtml(v.length)})</strong> · <a href="../media/how-to-play/${v.file}.mp4">MP4</a> · <a href="../media/how-to-play/${v.file}.vtt">sous-titres</a></figcaption></figure>`);
+}
+frHowToHtml = frHowToHtml.replace("<p>HOWTOVIDEOS</p>", `<div class="video-grid">\n${frVideoFigures.join("\n")}\n</div>`);
+if (/HOWTOVIDEO/.test(frHowToHtml)) {
+  throw new Error("knowledge build: docs/fr/HOW_TO_PLAY.md video placeholder not replaced");
+}
+frHowToHtml = frInlineFix(frHowToHtml).replace(/src="media\//g, 'src="../media/');
+for (const m of frHowToHtml.matchAll(/src="\.\.\/(media\/how-to-play\/[^"]+)"/g)) {
+  if (!existsSync(join(__dirname, "..", m[1]))) {
+    throw new Error(`knowledge build: docs/fr/HOW_TO_PLAY.md references missing ${m[1]}`);
+  }
+}
+writePage("fr/how-to-play.html", {
+  title: "Comment jouer (vidéos)",
+  current: "howto",
+  content: frHowToHtml,
+  lang: "fr",
+  localeAlt: { en: "../how-to-play.html", fr: "how-to-play.html" },
+  footerExtra: "Crédits vidéo · Voix : synthèse vocale Piper, fr_FR siwis (CC BY 4.0, SIWIS / University of Edinburgh) · Musique : nappe de synthé générée · Images : builds de ce dépôt (graphismes CC0).",
 });
 
 // 2. Spec Page — companion banner only; GAME_SPEC.md body is not rewritten

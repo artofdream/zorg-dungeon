@@ -1,0 +1,237 @@
+WEBVTT
+
+1
+00:00:00.600 --> 00:00:03.629
+Comment jouer à Zorg's Dungeon Maker, dans le Maker web.
+
+2
+00:00:08.980 --> 00:00:12.690
+Voici la version web de Zorg's Dungeon Maker, appelée le Maker.
+
+3
+00:00:12.690 --> 00:00:16.460
+Tu construis un donjon, puis les héros le traversent tout seuls.
+
+4
+00:00:17.580 --> 00:00:22.900
+Ton rôle : arrêter chaque héros avant qu'il atteigne la salle de Zorg, que le Maker appelle la sortie.
+
+5
+00:00:24.340 --> 00:00:27.110
+L'encadré « How to play » le résume en quatre étapes.
+
+6
+00:00:36.880 --> 00:00:37.699
+Tu débutes ?
+
+7
+00:00:37.699 --> 00:00:40.430
+Appuie sur « Start here », Difficulté 1.
+
+8
+00:00:40.430 --> 00:00:43.640
+Tu peux aussi générer un donjon d'entraînement.
+
+9
+00:00:44.511 --> 00:00:47.585
+Plus bas, les niveaux sont groupés par Difficulté.
+
+10
+00:00:47.585 --> 00:00:50.721
+Chaque carte montre les héros que tu vas affronter.
+
+11
+00:00:54.121 --> 00:00:56.220
+Appuyons sur « Start here ».
+
+12
+00:00:56.220 --> 00:00:59.742
+Ce bouton ouvre Foundations, le premier niveau.
+
+13
+00:01:05.299 --> 00:01:10.649
+À gauche, les héros, ici un Guerrier avec cinq PV, et les salles que ce niveau te donne.
+
+14
+00:01:12.555 --> 00:01:14.049
+Au milieu, le plateau.
+
+15
+00:01:14.049 --> 00:01:18.665
+Pour les débutants, « Start here » a déjà placé les salles en ligne.
+
+16
+00:01:19.016 --> 00:01:23.725
+À droite, « Validation » indique si le donjon est légal, et « Fight » regroupe les commandes.
+
+17
+00:01:30.680 --> 00:01:33.299
+Clique sur une salle posée pour la reprendre.
+
+18
+00:01:33.299 --> 00:01:36.210
+Elle retourne dans la liste, prête à être reposée.
+
+19
+00:01:36.560 --> 00:01:38.830
+Clique sur une case pour la poser.
+
+20
+00:01:38.830 --> 00:01:44.840
+Les salles doivent partager un côté entier, pas un coin : « Start fight » reste désactivé.
+
+21
+00:01:45.189 --> 00:01:50.037
+Reprends-la et pose-la sur une case verte marquée « Next », à côté de la salle de feu.
+
+22
+00:01:50.037 --> 00:01:52.010
+Les salles sont maintenant reliées.
+
+23
+00:01:55.078 --> 00:01:58.492
+« Doors face » règle le sens des portes de toutes les salles.
+
+24
+00:01:58.492 --> 00:02:01.908
+Il suit la salle de départ, et la flèche lumineuse le montre.
+
+25
+00:02:04.530 --> 00:02:10.150
+Si tu te perds, « Place rooms in a line » aligne le départ, les autres salles, puis la sortie.
+
+26
+00:02:15.114 --> 00:02:18.504
+Quand la disposition est légale, appuie sur « Start fight ».
+
+27
+00:02:19.829 --> 00:02:21.430
+« Step » laisse agir un héros.
+
+28
+00:02:21.430 --> 00:02:26.769
+« What happened » raconte l'histoire : le Guerrier entre dans le donjon, puis marche vers la droite.
+
+29
+00:02:31.089 --> 00:02:34.012
+La liste « Heroes » montre les PV de chaque héros.
+
+30
+00:02:34.012 --> 00:02:39.039
+La salle de danger inflige deux dégâts, et les cases de feu un dégât à chaque passage.
+
+31
+00:02:44.704 --> 00:02:46.326
+« Run » joue la suite.
+
+32
+00:02:46.326 --> 00:02:48.833
+Le Guerrier tombe avant la sortie.
+
+33
+00:02:48.833 --> 00:02:49.939
+Tu l'as arrêté.
+
+34
+00:02:49.939 --> 00:02:50.824
+C'est gagné.
+
+35
+00:02:52.245 --> 00:02:56.815
+Le « Technical log » montre les événements bruts du moteur, si tu es curieux.
+
+36
+00:03:07.774 --> 00:03:11.114
+Ensuite, Low Blow, dans le groupe « No Difficulty ».
+
+37
+00:03:11.114 --> 00:03:15.354
+Un Guerrier avec quatre PV, une salle de danger et un sort Attack.
+
+38
+00:03:19.931 --> 00:03:25.598
+Si nous plaçons les salles en ligne et appuyons seulement sur « Run », la salle de danger ne suffit pas.
+
+39
+00:03:25.598 --> 00:03:27.941
+Le Guerrier atteint la sortie, et tu perds.
+
+40
+00:03:34.492 --> 00:03:38.412
+Et si plus rien ne peut changer, le combat se termine par une impasse.
+
+41
+00:03:44.413 --> 00:03:46.369
+Appuie sur « Back to Maker ».
+
+42
+00:03:46.369 --> 00:03:48.257
+Tes salles restent en place.
+
+43
+00:03:48.257 --> 00:03:50.213
+Puis relance « Start fight ».
+
+44
+00:03:50.809 --> 00:03:53.423
+Les sorts ne se lancent qu'entre deux pas terminés.
+
+45
+00:03:53.423 --> 00:03:56.959
+Appuie donc une fois sur « Step » : le Guerrier entre dans le donjon.
+
+46
+00:03:57.820 --> 00:04:01.048
+Choisis Attack, puis appuie sur le bouton « Cast ».
+
+47
+00:04:01.048 --> 00:04:03.960
+Chaque héros encore en vie subit trois dégâts.
+
+48
+00:04:06.086 --> 00:04:08.076
+Le sort est maintenant utilisé.
+
+49
+00:04:08.076 --> 00:04:10.516
+Chaque sort ne fonctionne qu'une fois.
+
+50
+00:04:11.117 --> 00:04:12.599
+Appuie sur « Run ».
+
+51
+00:04:12.599 --> 00:04:15.487
+La salle de danger achève le travail.
+
+52
+00:04:15.487 --> 00:04:16.267
+Tu gagnes.
+
+53
+00:04:26.732 --> 00:04:32.362
+De retour sur la page de campagne, « Generate » crée un donjon d'entraînement de Difficulté un à quatre.
+
+54
+00:04:32.362 --> 00:04:34.202
+« Regenerate » en tire un nouveau.
+
+55
+00:04:40.474 --> 00:04:44.787
+« Learn the rules » et « Player guide » ouvrent de courtes pages d'aide.
+
+56
+00:04:44.787 --> 00:04:46.584
+E N et F R changent la langue.
+
+57
+00:04:54.403 --> 00:04:58.390
+Le Maker web n'a pas de bouton « Show a solution » ni de caméra 3D.
+
+58
+00:04:58.390 --> 00:05:01.663
+Ils sont dans la version Godot, qui a son propre guide.
+
+59
+00:05:04.496 --> 00:05:11.176
+Voilà le Maker web. Construis un donjon, lance le combat et arrête chaque héros. Bonne chance !
